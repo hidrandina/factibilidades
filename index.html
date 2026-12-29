@@ -121,7 +121,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V8.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V8.2</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -139,14 +139,28 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
 <dialog id="menu6"><div class="head flex"><h2>Menú principal</h2><button class="end" onclick="menu6.close()">✕</button></div>
 <article><button id="refresh" onclick="menu6.close();reloadData()">Actualizar</button>
 <button hidden id="people" onclick="menu6.close();people()">Personal</button></article></dialog>
-<dialog id="cfg6"><div class="head flex"><h2>Configuración del enlace</h2><button class="end" onclick="cfg6.close()">✕</button></div>
+<style>
+ #cfg6{width:min(94vw,580px);height:auto;min-height:0;background:white}
+ #cfg6 article{min-height:0;height:auto;padding:22px;background:white}
+ #cfg6 h2{font:700 21px "Segoe UI",sans-serif}
+ #cfg6 label{margin:0;font-size:15px;color:#10423e}
+ #cfg6 textarea{font:15px/1.5 monospace;display:block;width:100%;resize:vertical;min-height:106px;border:1px solid #a5bfbb;border-radius:9px;padding:11px;margin:8px 0;word-break:break-all;background:#f6faf9;color:#123e39}
+ #cfg6 small{color:#546b6a;font-size:13px}
+ #cfg6 button{justify-content:center;min-height:44px}
+ #cfg6 .row82{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #info6{margin:14px 0;line-height:1.4;font-size:14px}
+ #cfg6 #prev82{color:#006b5b;border:none;background:transparent;text-decoration:underline;margin:8px auto 0}
+ @media(max-width:460px){#cfg6 article{padding:16px}#cfg6 .row82{grid-template-columns:1fr}#cfg6 textarea{font-size:16px}}
+</style>
+<dialog id="cfg6" aria-labelledby="urlTitle82"><div class="head flex"><h2 id="urlTitle82">Conexión del sistema</h2><button type="button" class="end" aria-label="Cerrar" onclick="$('cfg6').close()">✕</button></div>
 <article>
-<label>URL de Apps Script<input id="direct6" readonly onclick="this.select()"></label>
-<p>Implementación publicada del servidor de Factibilidades.</p>
-<label>Enlace corto de GitHub Pages<input type="url" id="short6" readonly onclick="this.select()"></label>
-<p>Comparte esta dirección si prefieres el enlace corto.</p>
-<div class="flex botones6"><button onclick="copy6()">Copiar enlace de Apps Script</button><button id="copyShort8" onclick="copy6(true)">Copiar enlace corto</button></div>
-<p id="info6" role="status"></p></article></dialog>
+<label for="direct6">URL de Apps Script</label>
+<textarea id="direct6" rows="3" inputmode="url" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></textarea>
+<small>Pega la dirección completa de la aplicación web que termina en <b>/exec</b>.</small>
+<p id="info6" role="status" aria-live="polite"></p>
+<div class="row82"><button id="test82">Probar conexión</button><button class="primary" id="save82" disabled>Guardar cambios</button></div>
+<button id="prev82" hidden>Recuperar URL anterior</button>
+</article></dialog>
 <main id="content" hidden><div class="flex top"><div><h1>Gestión de expedientes</h1><p>Factibilidad de Banco de Medidores · Recepción e inspecciones</p></div><button id="nuevo" class="end primary" onclick="openRow(-1,'new')">＋ Nuevo expediente</button></div><div id="cards" class="cards"></div>
 <div class="panel"><div class="filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" aria-label="Buscar" placeholder="Buscar por expediente, boleta, solicitante o suministro…" oninput="render(0)"><select id="filter" aria-label="Petitorio" onchange="render(0)"></select><button onclick="reset()">Limpiar</button></div>
 <div class="table"><table><thead><tr><th>Acciones</th><th>Expediente</th><th>Solicitante</th><th>Petitorio</th><th>Última boleta</th><th>Boletas</th><th>Inspecciones</th><th>Estado</th></tr></thead><tbody id="list"></tbody></table></div><div class="flex foot" id="page"></div></div>
@@ -352,11 +366,17 @@ function token7(value){
  sesion7=value||'';
  try{if(sesion7)sessionStorage.setItem(FBM_KEY,sesion7);else sessionStorage.removeItem(FBM_KEY);}catch(_){}
 }
+let endpoint82=FBM_DEFAULT_URL;
+const valida82=url=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,200}\/exec$/.test(url);
 function gateway7(action,payload={},auth=sesion7){
- if(action!=='login'&&!auth)return Promise.reject(Error('Debes iniciar sesión.'));
+ const probe=action==='ping82';
+ const target=probe?payload.url:['route82','config82','set82','check82'].includes(action)?FBM_DEFAULT_URL:endpoint82;
+ if(!valida82(target))return Promise.reject(Error('Revisa la URL de Apps Script.'));
+ if(probe||action==='route82')auth='';
+ if(!probe&&action!=='route82'&&action!=='login'&&!auth)return Promise.reject(Error('Debes iniciar sesión.'));
  if(navigator.onLine===false)return Promise.reject(Error('Sin conexión a Internet.'));
  const requestId='fbm_'+uuid();
- if(NATIVO8)return new Promise((ok,bad)=>{
+ if(NATIVO8&&!probe)return new Promise((ok,bad)=>{
    let done=false;
    const timeout=setTimeout(()=>finish({message:'Sin respuesta. Actualiza antes de repetir una operación.'}),95000);
    function finish(r){
@@ -371,15 +391,15 @@ function gateway7(action,payload={},auth=sesion7){
       .solicitudFactibilidadesV8({requestId,action,sessionToken:auth,payload:JSON.stringify(payload)});}
    catch(err){finish(err);}
  });
- if(location.origin!=='https://hidrandina.github.io'||window.top!==window.self)return Promise.reject(Error('Abre el enlace publicado de Factibilidades.'));
+ if(!NATIVO8&&(location.origin!=='https://hidrandina.github.io'||window.top!==window.self))return Promise.reject(Error('Abre el enlace publicado de Factibilidades.'));
  return new Promise((ok,bad)=>{
    const frame=document.createElement('iframe');frame.name=requestId;frame.title='Comunicación segura';frame.hidden=true;
-   const form=document.createElement('form');form.method='POST';form.action=FBM_DEFAULT_URL;form.target=requestId;form.hidden=true;
+   const form=document.createElement('form');form.method='POST';form.action=target;form.target=requestId;form.hidden=true;
    for(const [k,v] of Object.entries({requestId,action,sessionToken:auth,payload:JSON.stringify(payload)})){
       const el=document.createElement('input');el.type='hidden';el.name=k;el.value=v;form.append(el);
    }
    let done=false;
-   const timer=setTimeout(()=>finish(Error('Sin respuesta del servidor. Revisa la conexión y la implementación publicada. Si estabas guardando, actualiza antes de repetir.')),95000);
+   const timer=setTimeout(()=>finish(Error('Sin respuesta del servidor. Revisa la conexión y la implementación publicada. Si estabas guardando, actualiza antes de repetir.')),probe?18000:action==='route82'?9000:95000);
    function finish(err,data){
       if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',receive);window.removeEventListener('offline',offline);form.remove();frame.remove();
       err?bad(err):ok(data);
@@ -460,6 +480,11 @@ async function renovar8(e){
 async function iniciar7(){
  if(!NATIVO8&&window.top!==window.self){document.body.textContent='';return;}
  if(!NATIVO8&&location.origin!=='https://hidrandina.github.io'){cerrarLocal7('Abre el enlace publicado de Factibilidades para ingresar.');$('loginBtn7').disabled=true;return;}
+ if(!NATIVO8){
+   const release=progreso($('loginBtn7'));
+   try{const r=await gateway7('route82',{},'');if(valida82(r.url))endpoint82=r.url;}
+   catch(_){endpoint82=FBM_DEFAULT_URL;}finally{release()}
+ }
  if(!sesion7){cerrarLocal7();return;}
  const stop=progreso($('loginBtn7'));loginMsg7('Validando sesión…');
  try{activar7(await servicio());}
@@ -470,17 +495,51 @@ async function salir6(){
  const old=sesion7;cerrarLocal7('Sesión cerrada.');
  if(old){try{await gateway7('logout',{},old);}catch(_){}}
 }
-function config6(){
+let ruta82=null,ticket82=null;
+const field82=$('direct6'),dialog82=$('cfg6');
+function estado82(msg,error=false){
+ $('info6').textContent=msg;$('info6').style.color=error?'#a32c22':'#006754';
+}
+function botones82(){
+ $('save82').disabled=!(ticket82&&ticket82.url===field82.value.trim()&&ruta82&&ticket82.url!==ruta82.url);
+ $('prev82').hidden=!(ruta82&&ruta82.anterior);
+ $('test82').disabled=!ruta82;
+ field82.readOnly=!ruta82;
+}
+dialog82.oncancel=e=>{if(busy)e.preventDefault()};
+field82.onfocus=()=>field82.select();
+field82.oninput=()=>{ticket82=null;estado82('Prueba la conexión antes de guardar.');botones82()};
+$('prev82').onclick=()=>{field82.value=ruta82.anterior;field82.oninput();estado82('URL anterior recuperada. Prueba la conexión y guarda para aplicarla.')};
+async function config6(){
  if(busy||!data.admin)return;
- $('direct6').value=data.sesion.url||FBM_DEFAULT_URL;
- $('short6').parentElement.hidden=NATIVO8;$('short6').parentElement.nextElementSibling.hidden=NATIVO8;
- $('copyShort8').hidden=NATIVO8;$('short6').value=FBM_PAGE;$('info6').textContent='';$('cfg6').showModal();
+ ruta82=null;ticket82=null;field82.value='';botones82();estado82('Consultando dirección actual…');dialog82.showModal();
+ const stop=progreso($('settings6'));
+ try{ruta82=await gateway7('config82');field82.value=ruta82.url;estado82('Dirección actual. Puedes reemplazarla aquí.')}
+ catch(e){estado82('Revisa que la implementación original tenga la versión 8.2. '+e.message,true)}
+ finally{stop();botones82()}
 }
-async function copy6(corto=false){
- const el=$(corto?'short6':'direct6');el.select();
- try{await navigator.clipboard.writeText(el.value);$('info6').textContent='Enlace copiado.'}
- catch(_){$('info6').textContent='Mantén pulsada la dirección para copiarla.'}
-}
+$('test82').onclick=async()=>{
+ if(busy||!ruta82)return;
+ const url=field82.value.trim();ticket82=null;botones82();
+ if(!valida82(url))return estado82('Usa una URL de script.google.com que termine en /exec, sin parámetros.',true);
+ const stop=progreso($('test82'));estado82('Verificando el proyecto de Factibilidades…');
+ try{
+   const result=await gateway7('ping82',{url},'');
+   const check={url,ticket:result.ticket,rev:ruta82.rev};
+   await gateway7('check82',check);
+   ticket82=check;estado82(url===ruta82.url?'Conexión correcta. Esta URL ya está activa.':'Conexión correcta. Ya puedes guardar.');
+ }catch(e){estado82('No se verificó la conexión. Revisa la URL y la publicación V8.2 del mismo proyecto.',true)}
+ finally{stop();botones82()}
+};
+$('save82').onclick=async()=>{
+ if(busy||!ticket82||field82.value.trim()!==ticket82.url)return;
+ if(!confirm('¿Usar esta URL para todos los usuarios al abrir Factibilidades?'))return;
+ const stop=progreso($('save82'));
+ try{ruta82=await gateway7('set82',ticket82);endpoint82=ruta82.url;field82.value=ruta82.url;
+ estado82('Cambios guardados. En otros dispositivos, vuelve a abrir la aplicación.')}
+ catch(e){estado82(e.message,true)}
+ finally{ticket82=null;stop();botones82()}
+};
 async function credenciales7(o,btn){
  if(!data.admin||busy||!confirm('¿Generar una nueva clave para '+o.name+'? La clave anterior dejará de funcionar.'))return;
  const stop=progreso(btn);

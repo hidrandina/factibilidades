@@ -513,7 +513,9 @@ $('prev82').onclick=()=>{field82.value=ruta82.anterior;field82.oninput();estado8
 async function config6(){
  if(busy||!data.admin)return;
  ruta82=null;ticket82=null;field82.value='';botones82();estado82('Consultando dirección actual…');dialog82.showModal();
- const stop=progreso($('settings6'));
+ const boton=$('settings6');
+ busy=true;boton.disabled=true;boton.setAttribute('aria-busy','true');
+ const stop=()=>{busy=false;boton.disabled=false;boton.removeAttribute('aria-busy')};
  try{ruta82=await gateway7('config82');field82.value=ruta82.url;estado82('Dirección actual. Puedes reemplazarla aquí.')}
  catch(e){estado82('Revisa que la implementación original tenga la versión 8.2. '+e.message,true)}
  finally{stop();botones82()}

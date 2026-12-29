@@ -114,9 +114,9 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="loginBtn7" class="primary" type="submit">Ingresar</button>
   </form>
   <form id="renew8" method="post" onsubmit="return false" hidden>
-   <p>Primer ingreso. Crea una contraseña de 15 a 128 caracteres que solo tú conozcas.</p>
-   <label>Nueva contraseña<input type="password" id="new8" minlength="15" maxlength="128" autocomplete="new-password" required></label>
-   <label>Repite la nueva contraseña<input type="password" id="again8" minlength="15" maxlength="128" autocomplete="new-password" required></label>
+   <p>Primer ingreso. Crea una contraseña de 10 a 128 caracteres que solo tú conozcas.</p>
+   <label>Nueva contraseña<input type="password" id="new8" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+   <label>Repite la nueva contraseña<input type="password" id="again8" minlength="10" maxlength="128" autocomplete="new-password" required></label>
    <button id="change8" class="primary" type="submit">Guardar contraseña</button>
    <button id="back8" type="button">Cancelar</button>
   </form>
@@ -447,7 +447,7 @@ async function ingresar7(e){
 async function renovar8(e){
  e.preventDefault();if(busy||!pendiente8)return;
  const valor=$('new8').value;
- if(valor.length<15||valor.length>128||!valor.trim())return loginMsg7('Usa entre 15 y 128 caracteres.');
+ if(valor.length<10||valor.length>128||!valor.trim())return loginMsg7('Usa entre 10 y 128 caracteres.');
  if(valor!==$('again8').value)return loginMsg7('Las contraseñas no coinciden.');
  loginMsg7('');const stop=progreso($('change8'));
  try{

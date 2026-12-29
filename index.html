@@ -121,7 +121,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V8.2</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V8.3</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -455,7 +455,8 @@ async function ingresar7(e){
  if(!usuario||!clave)return loginMsg7('Ingresa tu usuario y contraseña.');
  loginMsg7('');const stop=progreso($('loginBtn7'));
  try{
-   const p={usuario,clave:await clave8(usuario,clave)};
+   const [prueba]=await Promise.all([clave8(usuario,clave),rutaInicio83()]);
+   const p={usuario,clave:prueba};
    const v=await gateway7('login',p,'');
    if(v.renovar){
      pendiente8=p;$('loginForm7').hidden=true;$('renew8').hidden=false;return;
@@ -480,15 +481,17 @@ async function renovar8(e){
 async function iniciar7(){
  if(!NATIVO8&&window.top!==window.self){document.body.textContent='';return;}
  if(!NATIVO8&&location.origin!=='https://hidrandina.github.io'){cerrarLocal7('Abre el enlace publicado de Factibilidades para ingresar.');$('loginBtn7').disabled=true;return;}
- if(!NATIVO8){
-   const release=progreso($('loginBtn7'));
-   try{const r=await gateway7('route82',{},'');if(valida82(r.url))endpoint82=r.url;}
-   catch(_){endpoint82=FBM_DEFAULT_URL;}finally{release()}
- }
  if(!sesion7){cerrarLocal7();return;}
- const stop=progreso($('loginBtn7'));loginMsg7('Validando sesión…');
- try{activar7(await servicio());}
- catch(e){cerrarLocal7(e.message)}finally{stop();}
+ $('loginForm7').hidden=true;
+ loginMsg7('Validando sesión…',true);
+ try{await rutaInicio83();activar7(await servicio());}
+ catch(e){cerrarLocal7(e.message)}
+ finally{$('loginForm7').hidden=false;}
+}
+async function rutaInicio83(){
+ if(NATIVO8)return;
+ try{const r=await gateway7('route82',{},'');if(valida82(r.url))endpoint82=r.url;}
+ catch(_){endpoint82=FBM_DEFAULT_URL;}
 }
 async function salir6(){
  if(busy||!confirm('¿Cerrar la sesión de Factibilidades?'))return;

@@ -121,7 +121,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V8.3</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V8.4</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -504,22 +504,25 @@ function estado82(msg,error=false){
  $('info6').textContent=msg;$('info6').style.color=error?'#a32c22':'#006754';
 }
 function botones82(){
- $('save82').disabled=!(ticket82&&ticket82.url===field82.value.trim()&&ruta82&&ticket82.url!==ruta82.url);
+ $('save82').disabled=!ruta82||!valida82(field82.value.trim())||field82.value.trim()===ruta82.url;
  $('prev82').hidden=!(ruta82&&ruta82.anterior);
  $('test82').disabled=!ruta82;
  field82.readOnly=!ruta82;
 }
 dialog82.oncancel=e=>{if(busy)e.preventDefault()};
 field82.onfocus=()=>field82.select();
-field82.oninput=()=>{ticket82=null;estado82('Prueba la conexión antes de guardar.');botones82()};
-$('prev82').onclick=()=>{field82.value=ruta82.anterior;field82.oninput();estado82('URL anterior recuperada. Prueba la conexión y guarda para aplicarla.')};
+field82.oninput=()=>{ticket82=null;botones82();const v=field82.value.trim();if(!ruta82)return;
+ if(v===ruta82.url)estado82('Esta URL ya está guardada. No hay cambios pendientes.');
+ else if(!valida82(v))estado82('Pega la URL completa de Apps Script terminada en /exec, sin parámetros.',true);
+ else estado82('Nueva dirección. Al guardar se comprobará la conexión automáticamente.')};
+$('prev82').onclick=()=>{field82.value=ruta82.anterior;field82.oninput();estado82('URL anterior recuperada. Pulsa Guardar cambios para aplicarla.')};
 async function config6(){
  if(busy||!data.admin)return;
  ruta82=null;ticket82=null;field82.value='';botones82();estado82('Consultando dirección actual…');dialog82.showModal();
  const boton=$('settings6');
  busy=true;boton.disabled=true;boton.setAttribute('aria-busy','true');
  const stop=()=>{busy=false;boton.disabled=false;boton.removeAttribute('aria-busy')};
- try{ruta82=await gateway7('config82');field82.value=ruta82.url;estado82('Dirección actual. Puedes reemplazarla aquí.')}
+ try{ruta82=await gateway7('config82');field82.value=ruta82.url;estado82('Esta URL ya está guardada. Pega una distinta para habilitar Guardar cambios.')}
  catch(e){estado82('Revisa que la implementación original tenga la versión 8.2. '+e.message,true)}
  finally{stop();botones82()}
 }
@@ -532,15 +535,24 @@ $('test82').onclick=async()=>{
    const result=await gateway7('ping82',{url},'');
    const check={url,ticket:result.ticket,rev:ruta82.rev};
    await gateway7('check82',check);
-   ticket82=check;estado82(url===ruta82.url?'Conexión correcta. Esta URL ya está activa.':'Conexión correcta. Ya puedes guardar.');
+   ticket82={...check,fecha:Date.now()};estado82(url===ruta82.url?'Conexión correcta. Esta URL ya está activa.':'Conexión correcta. Ya puedes guardar.');
  }catch(e){estado82('No se verificó la conexión. Revisa la URL y la publicación V8.2 del mismo proyecto.',true)}
  finally{stop();botones82()}
 };
 $('save82').onclick=async()=>{
- if(busy||!ticket82||field82.value.trim()!==ticket82.url)return;
+ const url=field82.value.trim();
+ if(busy||!ruta82||url===ruta82.url||!valida82(url))return;
  if(!confirm('¿Usar esta URL para todos los usuarios al abrir Factibilidades?'))return;
  const stop=progreso($('save82'));
- try{ruta82=await gateway7('set82',ticket82);endpoint82=ruta82.url;field82.value=ruta82.url;
+ try{
+ if(!ticket82||ticket82.url!==url||Date.now()-ticket82.fecha>=240000){
+   estado82('Comprobando la conexión antes de guardar…');
+   const result=await gateway7('ping82',{url},'');
+   if(!result||!result.ticket)throw Error('No se pudo verificar la nueva dirección.');
+   ticket82={url,ticket:result.ticket,rev:ruta82.rev};
+ }
+ estado82('Guardando la dirección…');
+ ruta82=await gateway7('set82',{url,ticket:ticket82.ticket,rev:ruta82.rev});endpoint82=ruta82.url;field82.value=ruta82.url;
  estado82('Cambios guardados. En otros dispositivos, vuelve a abrir la aplicación.')}
  catch(e){estado82(e.message,true)}
  finally{ticket82=null;stop();botones82()}

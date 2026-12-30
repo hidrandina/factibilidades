@@ -121,7 +121,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.1</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -224,14 +224,20 @@ if(data.admin)icons+='<button class="danger" title="Eliminar" aria-label="Elimin
 let link=(key,v)=>'<button class="link" onclick="'+act(key)+'">'+v+'</button>';
 return '<td><div class="tools">'+icons+'</div></td><td>'+link('view',esc(r.id))+'</td><td><b>'+esc(r.name)+'</b><small>'+esc(r.addr)+'</small></td><td>'+r.type+'</td><td>'+(b?esc(b.num):'Sin boleta')+'<small>'+(b?date(b.received):'')+'</small></td><td>'+link('bills',r.b.length)+'</td><td>'+(na?'No aplica':link('visits',r.ins.length))+'</td><td><span class="tag '+(r.state===states[0]?'amber':'green')+'">'+r.state+'</span></td>'}
 
+function carta91(a){
+ const h=block('Carta UIA N.º '+a.num);
+ h.parentNode.style.cssText='margin-inline-start:4%;border-left:4px solid #007264;max-width:96%;box-sizing:border-box';
+ h.style.gridTemplateColumns='minmax(0,1fr)';
+ text9(h,'Emisión '+date(a.when),a.note);file9(a,h,false);return h
+}
 function opcionesEliminar(){
  const b=d.b[d.b.length-1],f=d.ins[d.ins.length-1];
- const g=block('Selecciona qué deseas eliminar');
- g.style.gridTemplateColumns='1fr';
+ let g=block('Selecciona qué deseas eliminar');
+ text9(g,'Revisa los documentos vinculados antes de eliminar.');
  function opcion(text,kind,billId,visitId){
   g.append(action(text,()=>{
    const full=kind==='exp';
-   const advertencia=full?'Se borrarán los datos del expediente, todas sus boletas, fichas y vínculos. Se conservará el historial.':
+   const advertencia=full?'Se eliminará todo el expediente, incluida la boleta inicial '+(b?.num||'')+', sus derivaciones y las cartas UIA ('+d.letters.map(a=>a.num).join(', ')+'). Se conservará el historial.':
    kind==='billFile'?'Se enviará el archivo a la papelera de Drive. La boleta seguirá registrada.':kind.endsWith('File')?'Se retirará solo el adjunto seleccionado.':'Se actualizará el expediente.';
    $('bodyForm').textContent='';
    const h=block(text);h.style.gridTemplateColumns='1fr';
@@ -251,15 +257,30 @@ function opcionesEliminar(){
   },'danger'));
  }
  const k=types.indexOf(d.type);
- for(const a of d.letters)if(d.letters.length===1&&+d.t[k===5?1:k===9?3:0]>20)text9(g,'Carta '+a.num+' protegida. Debe quedar al menos una carta UIA.');else opcion('Eliminar carta UIA · '+a.num,'letter',a.id);
  for(const x of d.b){
- const o=tail9(d.ins.filter(y=>y.billId===x.id));
- if(o){opcion('Eliminar '+label9(o)+' · Ficha '+o.num+' · Boleta '+x.num,'visit',x.id,o.id);text9(g,'Boleta '+x.num+' y archivo protegidos por sus visitas.')}
- else if(x.file)opcion('Quitar archivo de boleta '+x.num,'billFile',x.id);
- else if(x===b&&x.seq>1)opcion('Eliminar boleta '+x.num+' y sus derivaciones','bill',x.id)
+ g=block((x.seq===1?'Boleta inicial':'Boleta adicional')+' · '+x.num);g.style.gridTemplateColumns='minmax(0,1fr)';
+ text9(g,'Emisión '+date(x.created),x.note);file9(x,g,false);
+ const visits=d.ins.filter(y=>y.billId===x.id),o=tail9(visits);
+ const lock=x.seq===1&&(d.letters.length||d.b.length>1);
+ if(lock)text9(g,'🔒 Boleta inicial y archivo protegidos por '+[d.letters.length?'cartas UIA':'',d.b.length>1?'boletas adicionales':''].filter(Boolean).join(' y ')+'.');
+ if(o)text9(g,'🔒 Retira primero las visitas vinculadas.');
+ else if(!lock&&x.file)opcion('Quitar archivo de boleta '+x.num,'billFile',x.id);
+ else if(!lock&&x===b&&x.seq>1)opcion('Eliminar boleta '+x.num+' y sus derivaciones','bill',x.id);
+ if(x.seq===1)for(const a of d.letters){
+ g=carta91(a);
+ if(d.letters.length===1&&+d.t[k===5?1:k===9?3:0]>20)text9(g,'🔒 Para más de 20 kW debe conservarse al menos una carta UIA.');
+ else opcion('Eliminar carta UIA '+a.num+' y su archivo','letter',a.id)
  }
- if(!d.ins.length&&d.b.length<=1&&!b?.file)opcion('Eliminar expediente, boleta inicial, cartas UIA y derivaciones','exp');
- else text9(g,'Para eliminar el expediente retira las visitas, los archivos de boleta y las boletas adicionales.')
+ for(const y of visits){
+ g=block(label9(y)+' · Ficha '+y.num+' · Boleta '+x.num);g.style.gridTemplateColumns='minmax(0,1fr)';
+ if(y===o)opcion('Eliminar '+label9(y)+' · Ficha '+y.num+' · Boleta '+x.num,'visit',x.id,y.id);
+ else text9(g,'🔒 Elimina primero la última reinspección.')
+ }
+ }
+ g=block('Expediente '+d.id);g.style.gridTemplateColumns='minmax(0,1fr)';
+ if(d.ins.length||d.b.length>1)text9(g,'Retira primero las visitas y las boletas adicionales.');
+ else if(b?.file&&!d.letters.length)text9(g,'Primero quita el archivo de la boleta inicial.');
+ else opcion('Eliminar expediente completo con sus documentos y derivaciones','exp');
 }
 function people(){$('bodyForm').oninput=$('bodyForm').onchange=null;
  if(busy||!data.admin)return;
@@ -335,11 +356,12 @@ function detail9(edit){
  const g=block('Datos del expediente');
  text9(g,d.name,d.addr,d.phone,d.mail,d.supply&&'Suministro '+d.supply,date(d.registered));
  tech[types.indexOf(d.type)].forEach((l,i)=>text9(g,l,d.t[i]+''));
- for(const a of d.letters){const h=block('Carta UIA · '+a.num);text9(h,date(a.when),a.note);file9(a,h,false)}
+
  }
  for(const b of d.b){
  const g=block((b.seq===1?'Boleta inicial':'Boleta adicional')+' · '+b.num);
  fields9(g,b,[num9,['created','Fecha de emisión','date'],received9,note9],edit);file9(b,g,edit);track9(b,g);
+ if(b.seq===1){if(edit)letters9();else for(const a of d.letters)carta91(a)}
  for(const o of d.ins.filter(x=>x.billId===b.id))visit9(o,b,edit)
  }
 }
@@ -420,7 +442,7 @@ if(select){
  const first=label.lastChild.options[0];first.value='';first.text='Selecciona una conexión';first.disabled=true;
 }
 h.append(label)})}
-type.lastChild.oninput=null;type.lastChild.onchange=e=>{if((e.target.value===types[3]&&d.ins.length)||(exempt(d)&&d.b.length>1)){e.target.value=d.type;return warn('El petitorio es incompatible con el historial registrado.')}if(d.t.some(x=>String(x??'').trim())&&!confirm('¿Cambiar el petitorio y limpiar sus datos técnicos?')){e.target.value=d.type;return}d.type=e.target.value;d.t=[];technical();warn('')};technical();letters9();if(fresh)billForm()}
+type.lastChild.oninput=null;type.lastChild.onchange=e=>{if((e.target.value===types[3]&&d.ins.length)||(exempt(d)&&d.b.length>1)){e.target.value=d.type;return warn('El petitorio es incompatible con el historial registrado.')}if(d.t.some(x=>String(x??'').trim())&&!confirm('¿Cambiar el petitorio y limpiar sus datos técnicos?')){e.target.value=d.type;return}d.type=e.target.value;d.t=[];technical();warn('')};technical();if(fresh){billForm();letters9()}}
 function billForm(){
 let o=d.b[d.b.length-1],g=block(d.b.length===1?'Primera boleta':exempt(d)?'Boleta adicional':'Boleta adicional');
 g.classList.add('newgrid');g.append(field(o,'num','N.º de boleta'),field(o,'created','Fecha de emisión','date'),field(o,'received','Fecha de recepción','date'),field(o,'note','Comentario','area',false));attach(o,g);g.lastChild.classList.add('wide');

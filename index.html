@@ -276,6 +276,29 @@ dialog.modal98{width:min(470px,94vw)}.modal98 article{white-space:pre-line;max-h
 @media(max-width:560px){
  #bodyForm .resumen910{padding:10px 12px;flex-wrap:wrap;gap:6px}
 }
+dialog.hist911,dialog.ok911{box-shadow:0 16px 60px #052d3940;overflow-wrap:anywhere;color:#143d42}
+dialog.hist911{width:min(610px,94vw)}
+.hist911 .cap911{display:flex;align-items:center;justify-content:space-between;background:#103f41;color:white;padding:16px 20px;gap:10px}
+.hist911 h2,.ok911 h2{margin:0;font-size:20px;line-height:1.25;color:inherit}
+.hist911 .cap911 small{display:block;color:#ddf4f1;font-size:13px;margin-top:4px}
+.hist911 .cap911 button{background:transparent;color:white;border:1px solid #ffffff80;width:36px;height:36px;justify-content:center;padding:0;font-size:22px;flex:none}
+.hist911 ol{margin:0;padding:18px 20px;max-height:58vh;overflow:auto;list-style:none}
+.hist911 li{position:relative;padding-left:43px}
+.hist911 li:not(:last-child){padding-bottom:20px}
+.hist911 li:not(:last-child):before{content:'';position:absolute;top:30px;bottom:0;left:15px;border-left:2px solid #cbdedb}
+.hist911 .seq911{position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;background:#edf2f4;border-radius:50%;font-weight:700;color:#43616b}
+.hist911 li:first-child .seq911{background:#006c60;color:white}
+.hist911 .date911{display:flex;align-items:center;gap:10px;min-height:32px;font-size:16px;font-weight:700;flex-wrap:wrap}
+.hist911 .date911 span{font-size:12px;background:#def4eb;color:#00604d;border-radius:18px;padding:3px 10px}
+.hist911 dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 0;border:1px solid #dbe6e7;background:#f7fafb;border-radius:10px;padding:12px 15px}
+.hist911 dt{color:#506871;font-size:13px}.hist911 dd{margin:2px 0 0;font-weight:600}
+.hist911 .note911{grid-column:1/-1;border-top:1px solid #dfe8ea;padding-top:8px}.hist911 .note911 dd{white-space:pre-wrap;font-weight:400}
+.hist911 footer{display:flex;justify-content:flex-end;padding:10px 20px;border-top:1px solid #dae3e4}
+dialog.ok911{width:min(390px,92vw);padding:24px;text-align:center;border-top:5px solid #007365}
+.ok911 svg{display:block;margin:0 auto 12px}.ok911 p{margin:8px 0 20px;color:#415b64;white-space:pre-line}
+.ok911 button.primary{margin:auto;min-width:120px;justify-content:center}
+dialog.ok911.warning911{border-color:#a26108}
+@media(max-width:480px){.hist911 dl{grid-template-columns:1fr}.hist911 ol,.hist911 .cap911{padding:14px}.hist911 h2{font-size:17px}}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -295,7 +318,7 @@ dialog.modal98{width:min(470px,94vw)}.modal98 article{white-space:pre-line;max-h
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.10</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.11</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -509,7 +532,7 @@ function opcionesEliminar(){
      warn('');const stop=progreso(h.lastChild);
      try{
        const res=await gateway7('delete',p);
-       aplicar(res.data,false);dlg.close();aviso(res.mensaje,res.alerta);
+       aplicar(res.data,false);dlg.close();aviso(res.mensaje,res.alerta);resultado911(res.alerta?'Revisa el resultado de la operación':'Eliminación completada',res.mensaje||d.id,!!res.alerta);
        $('notice').scrollIntoView({block:'nearest'});
      }catch(e){warn(e.message||String(e))}finally{stop()}
    },'danger'));
@@ -578,12 +601,7 @@ function letters9(){
 function track9(b,g){
  const a=tail9(b.history);if(!a){text9(g,'Sin derivación registrada');return}
  text9(g,a.who,a.person,date(a.when),a.note);
- g.append(action('Historial ('+b.history.length+')',()=>{
- const z=document.createElement('dialog');z.style.cssText='width:min(640px,92vw);padding:24px;border:0;border-radius:16px';document.body.append(z);
- z.append(action('Cerrar historial',()=>z.close()));
- for(const x of b.history)text9(z,x.seq+'. '+x.who,x.person,date(x.when),x.note);
- z.onclose=()=>z.remove();z.showModal()
- }))
+ g.append(action('Historial ('+b.history.length+')',()=>history98(b),'minor hist98'))
 }
 function detail9(edit){
  if(!edit)return cascade92(false);
@@ -718,8 +736,35 @@ function modal98(title,content,yes=''){
  })
 }
 function history98(b){
- modal98('Historial de derivaciones · Boleta '+b.num,b.history.slice().reverse().map((a,i)=>
- '<section><b>'+esc([a.who,a.person].filter(Boolean).join(' · '))+'</b><small>'+date(a.when)+(i?'':' · Vigente')+'</small><div>'+esc(a.note||'Sin comentario')+'</div></section>').join(''))
+ const z=document.createElement('dialog'),list=b.history.slice().reverse();
+ z.className='hist911';z.setAttribute('aria-label','Historial de derivaciones');
+ z.innerHTML='<div class="cap911"><div><h2>Historial de derivaciones</h2><small>'+esc(d.id)+' · Boleta N.º '+esc(b.num)+' · '+list.length+(list.length===1?' registro':' registros')+'</small></div></div><ol></ol><footer></footer>';
+ const x=action('×',()=>z.close());x.setAttribute('aria-label','Cerrar historial');z.firstChild.append(x);
+ z.querySelector('ol').innerHTML=list.map((a,i)=>{
+ const field=(label,value,cl='')=>'<div class="'+cl+'"><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>';
+ return '<li><span class="seq911">'+esc(a.seq||list.length-i)+'</span><div class="date911">'+esc(a.when?date(a.when):'Fecha sin registrar')+(i?'':'<span>Vigente</span>')+'</div><dl>'+field('Ejecutor',a.who||'Sin registrar')+(a.person?field('Técnico responsable',a.person):'')+field('Comentario',a.note||'Sin comentario','note911')+'</dl></li>'
+ }).join('');
+ z.lastChild.append(action('Cerrar',()=>z.close(),'end'));
+ z.onclose=()=>z.remove();document.body.append(z);z.showModal()
+}
+function resultado911(title,detail,warning=false){
+ const z=document.createElement('dialog');
+ z.className='ok911'+(warning?' warning911':'');z.setAttribute('aria-labelledby','titulo911');z.setAttribute('aria-describedby','texto911');
+ z.innerHTML='<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="'+(warning?'#fff1d3':'#def5ec')+'"/><path stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" '+(warning?'stroke="#925600" d="M26 14v15M26 36v1"':'stroke="#007365" d="M14 26l8 8 16-17"')+'/></svg><h2 id="titulo911"></h2><p id="texto911"></p>';
+ z.querySelector('h2').textContent=title;z.querySelector('p').textContent=detail;
+ z.append(action('Aceptar',()=>z.close(),'primary'));z.onclose=()=>z.remove();document.body.append(z);z.showModal()
+}
+function guardado911(resp){
+ const b=tail9(d.b||[]),v=tail9(d.ins||[]),id=resp.id||d.id||'',boleta=b?.num?'Boleta N.º '+b.num:'';
+ const ref=[id,boleta].filter(Boolean).join(' · ');
+ switch(task){
+ case 'person':return resultado911('Datos del personal guardados',d.name);
+ case 'visit':return resultado911(v?.order>1?'Reinspección registrada':'Inspección registrada',ref+'\nFicha N.º '+v.num);
+ case 'bill':return resultado911('Boleta registrada',ref);
+ case 'assign':return resultado911('Derivación registrada',ref+'\n'+[d.assignment.who,d.assignment.who==='Hidrandina'?data.staff?.find(x=>x.id===d.assignment.tech)?.name:''].filter(Boolean).join(' · '));
+ case 'new':return resultado911('Expediente registrado',ref+'\n'+d.name);
+ default:return resultado911('Cambios guardados',[id,d.name].filter(Boolean).join(' · '))
+ }
 }
 function assign98(b){
  const box=$('bodyForm');box.textContent='';dirty98=false;
@@ -979,7 +1024,7 @@ async function renovar8(e){
    const nueva=await clave8(pendiente8.usuario,valor);
    const res=await gateway7('login',{...pendiente8,nueva},'');
    if(!res.actualizada)throw Error('Vuelve a ingresar con tu contraseña vigente.');
-   cerrarLocal7();loginMsg7('Contraseña actualizada. Ingresa con tu nueva contraseña.',true);
+   cerrarLocal7();resultado911('Contraseña actualizada','Ingresa con tu nueva contraseña.');
  }catch(err){cerrarLocal7(err.message)}finally{stop();$('loginPass7').focus();}
 }
 async function iniciar7(){
@@ -1057,7 +1102,7 @@ $('save82').onclick=async()=>{
  }
  estado82('Guardando la dirección…');
  ruta82=await gateway7('set82',{url,ticket:ticket82.ticket,rev:ruta82.rev});endpoint82=ruta82.url;field82.value=ruta82.url;
- estado82('Cambios guardados. En otros dispositivos, vuelve a abrir la aplicación.')}
+ estado82('Cambios guardados.');resultado911('Conexión actualizada','Se guardó la nueva dirección. Vuelve a abrir la aplicación en los demás dispositivos.')}
  catch(e){estado82(e.message,true)}
  finally{ticket82=null;stop();botones82()}
 };
@@ -1066,7 +1111,7 @@ async function credenciales7(o,btn){
  const stop=progreso(btn);
  try{
   const res=await gateway7('credentials',{id:o.id});
-  const box=$('credBody7');box.textContent='';
+  const box=$('credBody7');box.textContent='';text9(box,'Se generó una nueva contraseña para '+o.name+'.');
   for(const [label,value] of [['Usuario',res.usuario],['Contraseña asignada',res.clave]]){
     const l=document.createElement('label');l.textContent=label;
     const input=document.createElement('input');input.value=value;input.readOnly=true;input.onclick=()=>input.select();l.append(input);box.append(l);
@@ -1157,8 +1202,7 @@ for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.g
  try{
   const resp=await servicio(await solicitud());
   aplicar(resp.data,task==='new');dlg.close();
-  const messages={person:'Datos del personal actualizados.',visit:tail9(d.ins||[])?.order>1?'Reinspección registrada.':'Inspección registrada.',bill:'Boleta registrada.',assign:'Derivación registrada.',new:'Expediente registrado.',edit:'Cambios guardados.'};
- aviso((messages[task]||'Cambios guardados.')+(task!=='person'&&resp.id?' · '+resp.id:''));
+  aviso('');guardado911(resp);
  }catch(err){warn(err.message||String(err))}finally{stop()}
 };
 dlg.oncancel=e=>{if(busy||task==='edit'||task==='assign'){e.preventDefault();cerrar97()}};

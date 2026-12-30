@@ -172,6 +172,52 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
 .inspection95 .heading95{padding-left:30px}
 #form .inspection95 .grid>label>*{padding:3px;font-size:16px;max-width:100%}
 }
+.edit97{color:#133e40;overflow-wrap:anywhere}
+.edit97 [hidden]{display:none!important}
+.head97,.bar97,.history97{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.name97{font-weight:700;font-size:18px}.pill97{background:#fff1cd;color:#855600;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.card97,.tree97{border:1px solid #cddedb;border-radius:11px;margin-top:12px;overflow:hidden;background:white}
+.part97+.part97,.child97{border-top:1px solid #dfebe9}
+.bar97{display:grid;grid-template-columns:1.1fr 1.05fr 38px 1.35fr 87px;padding:10px 14px 10px 50px;position:relative}
+.base97 .bar97{grid-template-columns:190px 1fr 87px;padding:8px 14px}
+.parent97 .bar97{background:#e3f3ef;box-shadow:inset 4px 0 #007467}
+.parent97 .first97{margin-left:-32px}
+.label97{font-size:16px;font-weight:700}
+.base97 .label97{font-size:14px}
+.sub97,.comment97,.info97{white-space:pre-line;font-size:13px;color:#516970}
+.child97{position:relative}
+.child97:before,.child97 .bar97:before{content:'';position:absolute;left:25px;top:0;border-left:2px solid #91bdb6}
+.child97:before{height:100%}
+.tree97>.child97:last-child:before,.letters97:last-child>.child97:last-child:before{display:none}
+.child97 .bar97:before{height:50%;width:15px;border-bottom:2px solid #91bdb6;border-radius:0 0 0 6px}
+#form .bar97 button{display:inline-flex;justify-content:center;align-items:center;gap:5px;font-size:13px;padding:7px;min-height:36px;color:#00695e}
+#form .bar97 .look97{color:#115c88}
+.bar97 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#form .bar97 button.busy{background:#165da4;font-size:0;gap:0}
+#form .on97 .toggle97{color:white;background:#165da4;border-color:#165da4}
+.on97 .bar97{background:#d8eaff;color:#103f73;box-shadow:inset 4px 0 #1865ae}
+.on97 .label97:after{content:'En edición';display:inline-block;margin-left:6px;border-radius:10px;padding:2px 7px;background:white;color:#124e89;font:600 11px "Segoe UI",Arial,sans-serif}
+#form .panel97{padding:12px 15px;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:#eff6ff;color:#143d68;box-shadow:inset 4px 0 #1865ae}
+#form .child97 .panel97{padding-left:50px}
+#form .panel97>*{grid-column:span 2;min-width:0}
+#form .panel97>label{display:block;font-size:13px}
+#form .panel97>label>*{display:block;height:38px;min-height:0;margin-top:4px;padding:7px;border-color:#aecbe6}
+#form .panel97>label>textarea{height:48px;resize:vertical}
+#form .panel97.pairs97>*,#form .panel97>.upload95,#form .panel97>label:nth-child(4):nth-last-child(n+2):not(.unused97){grid-column:span 3}
+#form .base97 .panel97>label:nth-child(n){grid-column:span 2}
+#form .panel97>.history97,#form .panel97>.add97{grid-column:1/-1}
+.history97{font-size:13px;flex-wrap:wrap}
+@media(max-width:730px){
+#form .panel97,#form .child97 .panel97{grid-template-columns:minmax(0,1fr);padding:10px}
+#form .edit97 .panel97>*:nth-child(n){grid-column:1/-1}
+#form .edit97 .panel97>label>*{font-size:16px}
+.bar97,.base97 .bar97{grid-template-columns:minmax(0,1fr) 40px 40px;gap:4px 6px;padding:10px 8px 10px 30px}
+.base97 .bar97{grid-template-columns:minmax(0,1fr) 40px}
+.parent97 .bar97,.base97 .bar97{padding-left:12px}.parent97 .first97{margin-left:0}
+.first97,.info97,.comment97{grid-column:1}.look97{grid-area:1/2/3/3}.toggle97{grid-area:1/-2/3/-1}.toggle97 span{display:none}
+.child97:before,.child97 .bar97:before{left:10px}
+#form .bar97 button{height:40px}
+}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -191,7 +237,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.5</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.7</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -236,7 +282,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
 <div class="table"><table><thead><tr><th>Acciones</th><th>Expediente</th><th>Solicitante</th><th>Petitorio</th><th>Última boleta</th><th>Boletas</th><th>Inspecciones</th><th>Estado</th></tr></thead><tbody id="list"></tbody></table></div><div class="flex foot" id="page"></div></div>
 
 </main><div style="width:96%;max-width:1640px;margin:auto"><p role="status" id="notice"></p><p id="status"></p></div>
-<dialog id="dlg"><form id="form" novalidate><div class="flex head"><h2 id="title"></h2><button class="end" type="button" aria-label="Cerrar" onclick="dlg.close()">✕</button></div><nav id="nav"></nav><article id="bodyForm"></article><footer class="flex"><span id="msg" role="alert"></span><button class="end" type="button" onclick="dlg.close()">Cancelar</button><button class="primary" id="save">Guardar cambios</button></footer></form></dialog>
+<dialog id="dlg"><form id="form" novalidate><div class="flex head"><h2 id="title"></h2><button class="end" type="button" aria-label="Cerrar" onclick="cerrar97()">✕</button></div><nav id="nav"></nav><article id="bodyForm"></article><footer class="flex"><span id="msg" role="alert"></span><button class="end" type="button" onclick="cerrar97()">Cancelar</button><button class="primary" id="save">Guardar cambios</button></footer></form></dialog>
 <script>
 function copiarDatos8(v){return JSON.parse(JSON.stringify(v))}
 const $=id=>document.getElementById(id),dlg=$('dlg'),esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),date=s=>s.split('-').reverse().join('/'),opt=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+'>'+esc(x)+'</option>').join('');
@@ -263,6 +309,7 @@ el.required=required;el.value=v;el.oninput=()=>{obj[key]=el.value};a.append(el);
 function block(title){let f=document.createElement('fieldset');f.innerHTML='<legend>'+esc(title)+'</legend><div class="grid"></div>';$('bodyForm').append(f);return f.lastChild}
 function action(label,fn,cls=''){let el=document.createElement('button');el.type='button';el.textContent=label;el.onclick=fn;el.className=cls;return el}
 function attach(o,g){
+ const original97=o.file?.id?o.file:null;
  const wrap=document.createElement('div');wrap.className='upload95';
  wrap.innerHTML='<strong>Adjunto · PDF o imagen de hasta 5 MB</strong><div class="tools95"><label><input type="file" accept=".pdf,image/png,image/jpeg,image/webp" aria-label="Seleccionar archivo"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg><span></span></label></div><small role="status"></small>';
  const tools=wrap.querySelector('.tools95'),file=wrap.querySelector('input'),name=wrap.querySelector('span'),status=wrap.querySelector('small');
@@ -271,7 +318,7 @@ function attach(o,g){
  btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+path+'</svg>';tools.append(btn);return btn
  }
  const view=icon('Ver archivo','<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',()=>{
- const f=o.file;if(!f)return;
+ const f=o.file;if(!f)return;if(f.id)return abrirAdjunto7(f,view);
  limpiarArchivo7();archivo7=URL.createObjectURL(f);
  const dl=$('download7');dl.href=archivo7;dl.download=f.name;
  const node=document.createElement(f.type==='application/pdf'?'iframe':'img');
@@ -280,14 +327,14 @@ function attach(o,g){
  $('fileName7').textContent=f.name;$('fileBody7').append(node);$('file7').showModal()
  });
  const trash=icon('Quitar archivo seleccionado','<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',()=>{
- delete o.file;file.value='';draw();warn('');status.textContent='Se retiró el adjunto del formulario.';file.focus()
+ if(original97)o.file=original97;else delete o.file;file.value='';draw();warn('');status.textContent=original97?'Se conserva el archivo original.':'Se retiró el adjunto del formulario.';file.focus()
  });
- function draw(){view.hidden=trash.hidden=!o.file;name.textContent=o.file?o.file.name:'Adjuntar archivo';name.title=name.textContent}
+ function draw(){view.hidden=!o.file;trash.hidden=!o.file||!!o.file.id;name.textContent=o.file?o.file.name:'Adjuntar archivo';name.title=name.textContent}
  file.onchange=()=>{
  const a=file.files[0];if(!a)return;status.textContent='';
  const error=!a.size?'El archivo está vacío. Selecciona otro.':a.size>5242880?'El archivo supera los 5 MB. Selecciona uno de menor tamaño.':!['application/pdf','image/png','image/jpeg','image/webp'].includes(a.type)?'Selecciona un archivo PDF, JPG, PNG o WebP.':'';
  if(error){file.value='';return warn(error+(o.file?' Se conserva el archivo anterior.':''))}
- o.file=a;warn('');draw()
+ o.file=a;warn('');draw();if(original97)status.textContent='El nuevo archivo sustituirá al anterior al guardar.'
  };draw();g.append(wrap)
 }
 function warn(s){$('msg').textContent=s}
@@ -501,6 +548,103 @@ function visit9(o,b,edit){
  }else{h.parentNode.classList.add("childEdit92");text9(h,o.who,o.person)}
  fields9(h,o,[['num','N.º de ficha'],['when','Fecha de inspección','date'],['result','Factible',['','Sí','No']],note9],edit);file9(o,h,edit)
 }
+let edit97=null;
+function cerrar97(){
+ if(busy)return;
+ if(task==='edit'&&edit97?.dirty&&!confirm('Hay cambios sin guardar. ¿Deseas descartarlos y cerrar el expediente?'))return;
+ dlg.close()
+}
+function edicion97(){
+ const box=$('bodyForm');box.textContent='';registration(false);
+ const [general,technical]=box.querySelectorAll('fieldset');
+ const root=document.createElement('div');root.className='edit97';box.append(root);
+ const el=(p,c,t)=>{const x=document.createElement('div');x.className=c;if(t)x.textContent=t;p.append(x);return x};
+ const head=el(root,'head97'),identity=el(head,''),name=el(identity,'name97'),address=el(identity,'sub97'),state=el(head,'pill97');
+ const card=el(root,'card97'),parts=[],ui={dirty:false};edit97=ui;
+ const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
+ const lens=icon('<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>');
+ const pencil=icon('<path d="M4 16L17 3l4 4L8 20l-5 1z M14 6l4 4"/>');
+ const check=icon('<path d="M4 12l5 5L20 6"/>');
+ const power=()=>{const k=types.indexOf(d.type);return +d.t[k===5?1:k===9?3:0]>20};
+ let current=null,add;
+ function refresh(){
+ name.textContent=d.name;address.textContent=[d.addr,d.type].filter(Boolean).join(' · ');state.textContent=d.state;
+ for(const p of parts)p.update();
+ if(add)add.hidden=!power()&&!d.letters.length
+ }
+ function open(p){
+ current=p;refresh();
+ for(const x of parts){
+ const on=p===x;x.wrap.classList.toggle('on97',on);x.panel.hidden=!on;
+ x.btn.innerHTML=(on?check:pencil)+'<span>'+(on?'Listo':'Editar')+'</span>';
+ x.btn.setAttribute('aria-expanded',String(on));x.btn.title=(on?'Listo · ':'Editar · ')+x.label.textContent;x.btn.setAttribute('aria-label',x.btn.title)
+ }
+ if(p&&dlg.open)p.wrap.scrollIntoView({block:'nearest'})
+ }
+ function part(parent,kind,title,summary,obj,panel){
+ const wrap=el(parent,'part97 '+kind),bar=el(wrap,'bar97'),first=el(bar,'first97'),label=el(first,'label97',title);
+ const sub=el(first,'sub97'),info=el(bar,'info97');
+ let look,comment;
+ if(obj){
+ look=action('',()=>{if(obj.file?.id)abrirAdjunto7(obj.file,look);else panel.querySelector('.tools95 button')?.click()},'minor look97');
+ look.innerHTML=lens;look.title='Ver archivo · '+title;look.setAttribute('aria-label',look.title);bar.append(look);comment=el(bar,'comment97')
+ }
+ const btn=action('',()=>open(current===p?null:p),'minor toggle97');bar.append(btn);
+ if(!panel)panel=el(wrap,'grid');else wrap.append(panel);
+ panel.classList.add('panel97');panel.hidden=true;
+ const p={wrap,panel,label,btn,update(){
+ const [line,details,note]=summary();info.textContent=details;sub.textContent=line;
+ if(obj){look.style.visibility=obj.file?'visible':'hidden';comment.textContent=note||''}
+ }};parts.push(p);return p
+ }
+ part(card,'base97','Datos del expediente',()=>['',[(d.phone||'').trim()?'Tel. '+d.phone:'Sin teléfono',d.mail||'Sin correo electrónico'].join(' · ')],null,general.querySelector('.grid'));
+ const tp=part(card,'base97','Datos técnicos',()=>['',tech[types.indexOf(d.type)].map((l,j)=>l==='Potencia (kW)'?d.t[j]+' kW':l.startsWith('Cajas')?d.t[j]+' '+l.toLowerCase():l+' '+(d.t[j]??'')).join(' · ')],null,technical.querySelector('.grid'));
+ general.remove();technical.remove();
+ const updateTech=tp.update;tp.update=()=>{tp.wrap.hidden=!tech[types.indexOf(d.type)].length;updateTech()};
+ function inputs(p,o,defs){
+ fields9(p.panel,o,defs,true);attach(o,p.panel);
+ if(defs.length===3)p.panel.classList.add('pairs97')
+ }
+ for(const b of d.b){
+ const group=el(root,'tree97'),a=tail9(b.history);
+ const bp=part(group,'parent97',b.seq===1?'Boleta principal':'Boleta adicional',()=>['N.º '+b.num,'Emisión '+date(b.created)+'\nRecepción '+date(b.received),[a?.who,a?.person,b.note].filter(Boolean).join(' · ')],b);
+ inputs(bp,b,[num9,['created','Fecha de emisión','date'],received9,note9]);
+ if(b.history.length){const hist=el(bp.panel,'history97');track9(b,hist)}
+ if(b.seq===1){
+ const letters=el(group,'letters97');
+ function carta(o){
+ const cp=part(letters,'child97','Carta UIA',()=>['N.º '+(o.num||'Pendiente'),'Emisión '+(o.when?date(o.when):'—'),o.note],o);
+ inputs(cp,o,[['num','N.º de carta UIA'],['when','Fecha de emisión','date'],note9]);
+ if(!o.id)cp.panel.append(action('Descartar carta',()=>{
+ if(!confirm('¿Deseas descartar esta carta sin guardar?'))return;
+ d.letters.splice(d.letters.indexOf(o),1);parts.splice(parts.indexOf(cp),1);cp.wrap.remove();open(null)
+ },'minor'));return cp
+ }
+ d.letters.forEach(carta);
+ add=action('+ Agregar carta UIA',()=>{const o={};d.letters.push(o);ui.dirty=true;warn('');open(carta(o))},'minor add97');
+ bp.panel.append(add)
+ }
+ for(const o of d.ins.filter(v=>v.billId===b.id)){
+ const vp=part(group,'child97',label9(o),()=>['Ficha N.º '+o.num,['Visita '+date(o.when),[o.who,o.person].filter(Boolean).join(' · ')].join('\n'),['Factible · '+(o.result||'—'),o.note].filter(Boolean).join('\n')],o);
+ inputs(vp,o,[['num','N.º de ficha'],['when','Fecha de inspección','date'],['result','Factible',['','Sí','No']],note9])
+ }
+ }
+ ui.validate=()=>{
+ if(power()&&!d.letters.length&&add){add.click();warn('Registra una carta UIA y adjunta su archivo para continuar.');return false}
+ for(const p of parts){
+ const bad=p.panel.querySelector(':invalid');
+ if(bad){open(p);warn('Revisa los campos de '+p.label.textContent+'.');bad.reportValidity();return false}
+ }
+ const missing=d.letters.findIndex(x=>!x.file);
+ if(missing>=0){open(parts.filter(x=>x.label.textContent==='Carta UIA')[missing]);warn('Adjunta el documento de la carta UIA antes de guardar.');return false}
+ return true
+ };
+ root.addEventListener('input',()=>{ui.dirty=true;warn('')});
+ root.addEventListener('change',()=>{ui.dirty=true;refresh()});
+ root.addEventListener('click',e=>{if(e.target.closest('.tools95 button:last-child')){ui.dirty=true;refresh()}});
+ open(null)
+}
+
 async function openRow(i,key){
  if(busy)return;
  let box=$('bodyForm');
@@ -515,7 +659,7 @@ async function openRow(i,key){
  save.hidden=true;save.textContent='Guardar cambios';save.previousElementSibling.textContent='Cerrar';
  if(i>=0)text9(box,d.name,d.addr,d.type,d.state);
  if(key==='edit'||key==='new'){
- save.hidden=false;registration(key==='new');if(key==='edit')detail9(true);else save.textContent='Registrar expediente'
+ save.hidden=false;if(key==='edit')edicion97();else{registration(true);save.textContent='Registrar expediente'}
  }else if(key==='remove')opcionesEliminar();
  else if(key==='bill'){
  const g=block('¿Qué deseas adicionar?'),a=tail9(b?.history||[]),vis=d.ins.filter(x=>x.billId===b?.id);
@@ -868,6 +1012,7 @@ if(task==='visit'){
  if(!v.when)return warn('Selecciona la fecha de inspección.');
  if(!v.result)return warn('Indica si el suministro es factible.');
  }
+ if(task==='edit'&&!edit97.validate())return;
  let error=valid();if(error)return warn(error[1]);
 for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.grid[hidden]');if(grid)grid.parentNode.querySelector('legend button')?.click()}
  if(!e.target.reportValidity())return;
@@ -882,8 +1027,8 @@ for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.g
  aviso((messages[task]||'Cambios guardados.')+(task!=='person'&&resp.id?' · '+resp.id:''));
  }catch(err){warn(err.message||String(err))}finally{stop()}
 };
-dlg.oncancel=e=>{if(busy)e.preventDefault()};
-dlg.onclose=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[]};
+dlg.oncancel=e=>{if(busy||task==='edit'){e.preventDefault();cerrar97()}};
+dlg.onclose=()=>{edit97=null;urls.forEach(u=>URL.revokeObjectURL(u));urls=[]};
 $('loginLogo7').src=$('duke').querySelector('img').src;
 $('loginForm7').onsubmit=ingresar7;
 $('show8').onclick=()=>mostrar8($('loginPass7').type==='password');

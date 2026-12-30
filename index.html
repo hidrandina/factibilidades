@@ -408,6 +408,25 @@ dialog.backup14{width:min(1020px,96%);background:#f5f8fb;color:#163961;font:14px
 @media(max-width:720px){.grid14{grid-template-columns:1fr}.wrap14{padding:9px}.backup14 .note14,.backup14 .end14{padding:10px;gap:5px}.backup14 .end14 button{width:100%}.backup14 .dates14{gap:5px}.backup14 .top14{position:sticky;top:0;z-index:2}.grid14 input[type=date]{padding:3px;font-size:12px}}
 .backup14 .note14 b{margin-right:5px}.grid14 input:not([type=date]){margin-right:6px}.grid14 section>label{gap:4px}
 #backupBtn14[hidden]{display:none!important}
+dialog.backup14 .wrap14{padding:12px}
+.backup14 .top14{padding:10px 16px}
+.backup14 .note14,.backup14 .end14{padding:8px 12px;gap:8px}
+.backup14 .grid14{gap:10px;margin:10px 0}
+.backup14 .grid14 section{padding:0 10px 8px}
+.backup14 .grid14 h3{padding:7px 12px;margin:0 -10px 6px}
+.backup14 .grid14 section>label,.backup14 .grid14 section>div:not(.dates14){padding:5px 9px;margin:4px 0 0;min-height:0;line-height:1.3;border-radius:6px}
+.backup14 .grid14 section>label:has(input:checked){background:#e6f1ff;border-color:#92b7db;color:#124f8e}
+.backup14 .grid14 section>label span{font-weight:600}
+.backup14 .grid14 input:not([type=date]){width:16px;height:16px;margin:0 5px 0 0}
+.backup14 .grid14 .dates14{margin:6px 0;gap:10px}
+.backup14 .grid14 input[type=date]{margin:3px 0 0;padding:5px 7px;height:34px;min-height:0}
+.backup14 .grid14 p{margin-top:6px;line-height:1.3}
+.backup14 .grid14 .source142{display:flex!important;flex-wrap:wrap;gap:3px 10px;justify-content:space-between;min-height:45px!important}
+.backup14 .end14 a{color:#13579f;font-weight:600;text-decoration:underline}
+.backup14 .end14 [hidden]{display:none!important}
+.backup14 .end14 [role=status]{overflow-wrap:anywhere}
+@media(max-width:720px){dialog.backup14 .wrap14{padding:8px}.backup14 .grid14{gap:7px;margin:7px 0}.backup14 .grid14 input[type=date]{padding:3px}.backup14 .grid14 .source142{min-height:0!important}.backup14 .top14{font-size:13px}.backup14 .note14{display:block}}
+.backup14 .end14 a{margin-right:9px}.backup14 .grid14 input[type=radio]{padding:0;flex-shrink:0}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -427,7 +446,7 @@ dialog.backup14{width:min(1020px,96%);background:#f5f8fb;color:#163961;font:14px
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V14.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V14.2</small>
  </div>
 </section>
 
@@ -684,32 +703,68 @@ function tabla141(tables,p){
  return zip14(Object.entries(book),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
 }
 
+async function validar142(blob,libro=true,tabla=false){
+ const fallo=()=>{throw Error('El archivo está vacío o incompleto. Vuelve a preparar el respaldo.')};
+ if(!blob||blob.size<100)fallo();
+ const read=async(a,b)=>new DataView(await blob.slice(a,b).arrayBuffer());
+ if((await read(0,4)).getUint32(0,true)!==0x04034b50)fallo();
+ const start=Math.max(0,blob.size-65557),tail=await read(start,blob.size);
+ let end=tail.byteLength-22;
+ while(end>=0&&(tail.getUint32(end,true)!==0x06054b50||end+22+tail.getUint16(end+20,true)!==tail.byteLength))end--;
+ if(end<0)fallo();
+ const off=tail.getUint32(end+16,true),count=tail.getUint16(end+10,true);
+ if(!count||off+tail.getUint32(end+12,true)!==start+end)fallo();
+ const cd=await read(off,start+end),decoder=new TextDecoder(),files=new Set();
+ let i=0;
+ for(let n=0;n<count;n++){
+  if(i+46>cd.byteLength||cd.getUint32(i,true)!==0x02014b50)fallo();
+  const len=cd.getUint16(i+28,true),next=i+46+len+cd.getUint16(i+30,true)+cd.getUint16(i+32,true);
+  if(next>cd.byteLength||cd.getUint32(i+42,true)+30+len+cd.getUint32(i+20,true)>off)fallo();
+  if(cd.getUint32(i+24,true)>0)files.add(decoder.decode(new Uint8Array(cd.buffer,i+46,len)));
+  i=next;
+ }
+ if(i!==cd.byteLength)fallo();
+ if(libro){
+  for(const f of ['[Content_Types].xml','xl/workbook.xml','xl/worksheets/sheet1.xml','_rels/.rels'])if(!files.has(f))fallo();
+  if(tabla&&!files.has('xl/tables/table1.xml'))fallo()
+ }else if(![...files].some(f=>f.endsWith('.xlsx')))fallo()
+}
+
 function backup14(){
  if(busy||!data.admin||document.querySelector('.backup14'))return;
  const z=document.createElement('dialog');z.className='backup14';z.setAttribute('aria-labelledby','title14');
  z.innerHTML=`<div class="top14"><div><strong id="title14">Copias de seguridad</strong><br>Factibilidades · Banco de Medidores</div><button aria-label="Cerrar">×</button></div>
- <div class="wrap14"><div class="note14"><b>Respaldo local</b> La descarga se guarda en tu equipo. No se crean copias en Google Drive.</div>
+ <div class="wrap14"><div class="note14"><b>Respaldo local</b> Descarga en tu equipo sin crear copias en Google Drive.</div>
  <div class="grid14">
  <section><h3>1. Formato del respaldo</h3>
- <label><input type="radio" name="format14" value="original"><span>Copia original de Google Sheets<small>Libro completo en Excel con todas sus hojas.</small></span></label>
- <label><input type="radio" name="format14" value="excel" checked><span>Excel profesional consolidado<small>Datos por hoja con filtros y encabezados fijos.</small></span></label>
- <label><input type="radio" name="format14" value="tabla"><span>Excel profesional en formato tabla<small>Una fila por acción, agrupada por expediente del más reciente al más antiguo.</small></span></label></section>
+ <label><input type="radio" name="format14" value="original"><span>Copia original de Google Sheets</span></label>
+ <label><input type="radio" name="format14" value="excel" checked><span>Excel profesional consolidado</span></label>
+ <label><input type="radio" name="format14" value="tabla"><span>Excel profesional en formato tabla</span></label></section>
  <section><h3>2. Origen de los datos</h3>
- <div><small>Base de datos</small>BD_Factibilidades_Otros</div>
- <div><small>Carpeta de adjuntos</small>Archivos_Factibilidades_Otros</div></section>
+ <div class="source142"><small>Base de datos</small>BD_Factibilidades_Otros</div>
+ <div class="source142"><small>Carpeta de adjuntos</small>Archivos_Factibilidades_Otros</div></section>
  <section><h3>3. Registro del expediente</h3>
  <div class="dates14"><label>Desde<input type="date"></label><label>Hasta<input type="date"></label></div>
  <p id="help14"></p></section>
- <section><h3>4. Archivos adjuntos</h3><label><input type="checkbox"><span>Incluir archivos adjuntos<small>ZIP con el Excel y los archivos por expediente.</small></span></label>
- <p>Hasta 10 MB por archivo y 300 MB en adjuntos. Para descargas grandes, usa una computadora.</p></section></div>
- <div class="end14"><span role="status">Sin fechas se incluyen todos los registros.</span><button class="primary">Preparar y descargar respaldo</button></div></div>`;
+ <section><h3>4. Archivos adjuntos</h3><label><input type="checkbox"><span>Incluir archivos adjuntos<small>ZIP con el Excel y los adjuntos por expediente.</small></span></label>
+ <p>Máximo de 10 MB por archivo y 300 MB en total.</p></section></div>
+ <div class="end14"><span role="status">Sin fechas se incluyen todos los registros.</span><a hidden class="retry142">Volver a descargar</a><button class="primary">Preparar y descargar respaldo</button></div></div>`;
  document.body.append(z);
  const [close,btn]=z.querySelectorAll('button'),[orig,cons,flat,from,to,attach]=z.querySelectorAll('input'),status=z.querySelector('[role=status]');
- z.oncancel=e=>{if(busy)e.preventDefault()};z.onclose=()=>z.remove();close.onclick=()=>z.close();
+ const retry=z.querySelector('.retry142');
+ function clearDownload(){
+  if(retry.hasAttribute('href')){
+   const url=retry.href;setTimeout(()=>URL.revokeObjectURL(url),60000);
+   retry.removeAttribute('href')
+  }
+  retry.hidden=true
+ }
+ z.oncancel=e=>{if(busy)e.preventDefault()};z.onclose=()=>{clearDownload();z.remove()};close.onclick=()=>z.close();
  function refresh(){
+  clearDownload();
   from.disabled=to.disabled=orig.checked;
-  $('help14').textContent=orig.checked?'La copia original abarca todas las fechas.':'El intervalo incluye ambos días y los documentos vinculados a cada expediente.';
-  status.textContent=(attach.checked?'ZIP · ':flat.checked?'Tabla · ':'Excel · ')+(orig.checked||(!from.value&&!to.value)?'Todos los registros':'Período seleccionado');
+  $('help14').textContent=orig.checked?'La copia original abarca todas las fechas.':'Sin fechas se incluyen todos los expedientes.';
+  status.textContent=(attach.checked?'ZIP · ':flat.checked?'Una fila por acción · ':orig.checked?'Libro original · ':'Una hoja por tabla · ')+(orig.checked||(!from.value&&!to.value)?'Todos los registros':'Período seleccionado');
  }
  z.onchange=refresh;refresh();z.showModal();
  btn.onclick=async()=>{
@@ -717,19 +772,16 @@ function backup14(){
   const p={op:'preparar',mode:orig.checked?'original':'excel',from:orig.checked?'':from.value,to:orig.checked?'':to.value,attach:attach.checked};
   if(!from.reportValidity()||!to.reportValidity())return;
   if(p.from&&p.to&&p.from>p.to){status.textContent='La fecha final debe ser igual o posterior a la inicial.';to.focus();return}
-  const asTable=flat.checked;
+  clearDownload();const asTable=flat.checked;
   const stop=progreso(btn),un64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
   const clean=v=>String(v||'Archivo').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/^[. ]+|[. ]+$/g,'')||'Archivo';
   try{
    status.textContent='Preparando el libro de Factibilidades…';
    const base='BD_Factibilidades_Otros_'+(asTable?'tabla':p.mode)+'_',ext=p.attach?'.zip':'.xlsx';
-   let handle;
-   if(window.top===window&&window.showSaveFilePicker&&window.isSecureContext){
-    try{handle=await window.showSaveFilePicker({suggestedName:base+new Date().toISOString().replace(/\D/g,'').slice(0,14)+ext})}catch(e){if(e.name!=='SecurityError')throw e}
-   }
    const r=await gateway7('backup14',p),name=base+r.stamp;
    if(r.files.reduce((n,f)=>n+f.size,0)>300*1024*1024)throw Error('Los adjuntos superan 300 MB. Usa el consolidado por períodos más cortos o descarga solo el libro.');
    let blob=p.mode==='original'?new Blob([un64(r.bytes)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}):asTable?tabla141(r.tables,p):excel14(r.tables,p);
+   await validar142(blob,true,asTable);
    if(p.attach){
     const parts=[[name+'.xlsx',new Uint8Array(await blob.arrayBuffer())]];
     for(const [i,f] of r.files.entries()){
@@ -740,15 +792,20 @@ function backup14(){
      parts.push(['Archivos_Factibilidades_Otros/'+f.path.map(clean).join('/')+'/'+(i+1)+'_'+clean(f.name),bytes])
     }
     if(r.warnings.length)parts.push(['INCIDENCIAS.txt','Archivos omitidos\r\n'+r.warnings.join('\r\n')]);
-    blob=zip14(parts)
+    blob=zip14(parts);await validar142(blob,false)
    }
    if(!z.open)return;
-   if(handle){const writer=await handle.createWritable();await writer.write(blob);await writer.close()}
-   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+ext;z.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-   const msg=(handle?'Archivo guardado en tu equipo.':'Descarga iniciada. Verifica la carpeta de descargas.')+(p.attach?' Adjuntos incluidos: '+r.files.length+'.':'');
+   retry.download=name.replace(/[^a-zA-Z0-9_-]/g,'_')+ext;
+   retry.href=URL.createObjectURL(blob);retry.hidden=false;
+   const size=(blob.size/1024).toLocaleString('es-PE',{maximumFractionDigits:1});
+   const msg='Descarga solicitada ('+size+' KB).'+(p.attach?' Adjuntos incluidos: '+r.files.length+'.':'');
    status.textContent=msg;
-   resultado911(r.warnings.length?'Respaldo con archivos omitidos':'Respaldo preparado',msg+(r.warnings.length?' Revisa las '+r.warnings.length+' incidencias en INCIDENCIAS.txt.':''),!!r.warnings.length)
-  }catch(e){status.textContent=e.name==='AbortError'?'Descarga cancelada.':'No se completó el respaldo. '+e.message}
+   retry.click();
+   resultado911(r.warnings.length?'Respaldo con archivos omitidos':'Respaldo preparado',msg+(r.warnings.length?' Revisa INCIDENCIAS.txt en el ZIP.':' Revisa las descargas del navegador.'),!!r.warnings.length)
+  }catch(e){
+   status.textContent='No se completó el respaldo. '+e.message;
+   if(z.open)resultado911('No se completó el respaldo',String(e.message||'Vuelve a intentarlo.'),true)
+  }
   finally{stop();from.disabled=to.disabled=orig.checked}
  }
 }

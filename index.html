@@ -325,6 +325,19 @@ dialog.ok911.warning911{border-color:#a26108}
 #form .pa101 button{flex:1;min-height:40px}
 }
 #form .pa101 button.minor{color:#125a89;background:#eef6fd;border-color:#c6deef}
+
+#query102{display:grid;grid-template-columns:155px 155px minmax(190px,2fr) minmax(150px,1fr) auto auto;align-items:end;gap:10px;padding:15px}
+#query102 label{display:block;font-size:13px;font-weight:600;color:#183d43;min-width:0}
+#query102 input,#query102 select,#query102 button{width:100%;min-width:0;height:41px;font:inherit;font-size:14px;box-sizing:border-box;padding:8px 10px}
+#query102 input,#query102 select{display:block;margin-top:5px;background:white;font-weight:400}
+#query102 button{justify-content:center;font-weight:600}
+#query102 .primary{min-width:130px}
+#query102 button svg{width:18px;height:18px}
+#query102 button.busy svg{display:none}
+#cards button:disabled{opacity:1;cursor:default}
+#page:empty{display:none}
+@media(max-width:1080px){#query102{grid-template-columns:repeat(4,minmax(0,1fr))}#query102 label:nth-child(3),#query102 label:nth-child(4){grid-column:span 2}}
+@media(max-width:650px){#query102{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}#query102 input,#query102 select{padding:6px;font-size:16px}#query102 .primary{min-width:0}}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -344,7 +357,7 @@ dialog.ok911.warning911{border-color:#a26108}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V10.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V10.2</small>
  </div>
 </section>
 
@@ -389,7 +402,13 @@ dialog.ok911.warning911{border-color:#a26108}
 <button id="prev82" hidden>Recuperar URL anterior</button>
 </article></dialog>
 <main id="content" hidden><div class="flex top"><div><h1>Gestión de expedientes</h1><p>Factibilidad de Banco de Medidores · Recepción e inspecciones</p></div><button id="nuevo" class="end primary" onclick="openRow(-1,'new')">＋ Nuevo expediente</button></div><div id="cards" class="cards"></div>
-<div class="panel"><div class="filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" aria-label="Buscar" placeholder="Buscar por expediente, solicitante, dirección, boleta o ficha…" oninput="render(0)"><select id="filter" aria-label="Petitorio" onchange="render(0)"></select><button onclick="reset()">Limpiar</button></div>
+<div class="panel"><div id="query102" role="search" aria-label="Consulta por fecha de registro">
+<label>Fecha de inicio<input id="from102" type="date" title="Inicio del registro de expedientes"></label>
+<label>Fecha de fin<input id="to102" type="date" title="Fin del registro de expedientes"></label>
+<label>Búsqueda<input type="search" id="q" placeholder="Expediente, solicitante, dirección, boleta o ficha"></label>
+<label>Petitorio<select id="filter"></select></label>
+<button type="button" class="primary" id="consult102" onclick="consult102()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Consultar</button>
+<button type="button" onclick="reset()">Limpiar</button></div>
 <div class="table"><table><thead><tr><th>Acciones</th><th>Expediente</th><th>Solicitante</th><th>Petitorio</th><th>Última boleta</th><th>Boletas</th><th>Inspecciones</th><th>Estado</th></tr></thead><tbody id="list"></tbody></table></div><div class="flex foot" id="page"></div></div>
 
 </main><div style="width:96%;max-width:1640px;margin:auto"><p role="status" id="notice"></p><p id="status"></p></div>
@@ -401,13 +420,42 @@ const types=['Banco de medidores','Suministro provisional individual','Suministr
 $('filter').innerHTML=opt(['Todos los petitorios',...types]);
 
 let task,data={rows:[],staff:[]},mode=0,pageN=0,idx,d,urls=[],busy=false,token;
-function reset(){mode=0;$('q').value='';$('filter').selectedIndex=0;render(0)}
+let queried102=false;
+function clear102(){
+ queried102=false;mode=0;pageN=0;data.rows=[];aviso('');render(0);
+}
+function reset(){
+ for(const k of ['q','from102','to102'])$(k).value='';
+ $('filter').selectedIndex=0;clear102()
+}
+$('query102').oninput=$('query102').onchange=()=>{if(queried102)clear102();else aviso('')};
+$('q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();consult102()}};
+async function consult102(){
+ if(busy)return;
+ const first=$('from102'),last=$('to102');
+ if(!first.reportValidity()||!last.reportValidity())return;
+ if(first.value&&last.value&&first.value>last.value){aviso('La fecha de fin debe ser igual o posterior a la fecha de inicio.',true);last.focus();return}
+ clear102();
+ const stop=progreso($('consult102'));
+ try{
+ const v=await servicio();
+ queried102=true;aplicar(v,false)
+ }catch(e){queried102=false;if(sesion7){clear102();aviso(e.message||'No se pudo completar la consulta. Intenta nuevamente.',true)}}
+ finally{stop()}
+}
 function render(p=pageN){
 const term912=norm($('q').value.trim());
  const match912=x=>norm(x??'').includes(term912);
- let a=data.rows.filter(r=>(!$('filter').selectedIndex||r.type===$('filter').value)&&(!term912||match912(r.id)||match912(r.name)||match912(r.addr)||r.b.some(x=>match912(x.num))||r.ins.some(x=>match912(x.num))));
+ const from=$('from102').value,to=$('to102').value;
+ let a=!queried102?[]:data.rows.filter(r=>(!from||r.registered>=from)&&(!to||r.registered<=to)&&(!$('filter').selectedIndex||r.type===$('filter').value)&&(!term912||match912(r.id)||match912(r.name)||match912(r.addr)||r.b.some(x=>match912(x.num))||r.ins.some(x=>match912(x.num))));
 $('cards').innerHTML=['Expedientes','Pendientes','Atendidos'].map((x,i)=>'<button class="'+(mode===i?'active':'')+'" onclick="mode='+i+';render(0)"><span class="icon '+['','amber','green'][i]+'"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+['M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M2 10H22','M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M12 6V12L16 14','M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M7 12L11 16L17 9'][i]+'"/></svg></span><div>'+x+'<b>'+a.filter(r=>!i||r.state===states[i-1]).length+'</b></div></button>').join('');
-if(mode)a=a.filter(r=>r.state===states[mode-1]);pageN=Math.max(0,Math.min(p,Math.ceil(a.length/10)-1));let start=pageN*10;
+if(!queried102){
+ $('cards').querySelectorAll('button').forEach(b=>{b.disabled=true;b.querySelector('b').textContent='—'});
+ $('list').innerHTML='<tr><td colspan="8">Elige un rango de fechas de registro o deja los filtros vacíos y pulsa Consultar.</td></tr>';
+ $('page').textContent='';$('status').textContent='';return
+ }
+ $('status').textContent='Resultados de la consulta · '+a.length+' expediente'+(a.length===1?'':'s');
+ if(mode)a=a.filter(r=>r.state===states[mode-1]);pageN=Math.max(0,Math.min(p,Math.ceil(a.length/10)-1));let start=pageN*10;
 let html=a.slice(start,start+10).map(rowHTML);let rows=$('list');let sc=rows.parentNode.parentNode.scrollLeft;
 if(!html.length)rows.innerHTML='<tr><td colspan="8">'+(data.rows.length?'Sin coincidencias. Prueba con otro filtro.':(permite10('new')?'Usa Nuevo expediente para registrar la primera boleta.':'No hay expedientes disponibles.'))+'</td></tr>';
 else{if(rows.querySelector('[colspan]'))rows.innerHTML='';while(rows.children.length>html.length)rows.lastChild.remove();
@@ -1106,7 +1154,7 @@ async function iniciar7(){
  if(!sesion7){cerrarLocal7();return;}
  $('loginForm7').hidden=true;
  loginMsg7('Validando sesión…',true);
- try{await rutaInicio83();activar7(await servicio());}
+ try{await rutaInicio83();activar7(await gateway7('list',{inicio102:true}));}
  catch(e){cerrarLocal7(e.message)}
  finally{$('loginForm7').hidden=false;}
 }
@@ -1220,15 +1268,14 @@ function aplicar(v,nuevo){
  if(!v||JSON.stringify(v.tipos)!==JSON.stringify(types))throw Error('Revisa la versión del formulario y del catálogo.');
  data=v;cabecera6(v);$('people').hidden=!v.admin;$('content').hidden=false;
  if(nuevo)reset();else render();
- $('status').textContent='Actualizado el '+new Date().toLocaleString('es-PE')+' · '+data.rows.length+' expedientes';
 }
 function aviso(s,err=false){$('notice').textContent=s;$('notice').className=err?'err':''}
 async function reloadData(){
  if(busy)return;
- const stop=progreso($('refresh'));aviso('Consultando expedientes…');
- try{const v=await servicio();aplicar(v,false);aviso('')}
- catch(e){if(sesion7){$('enlinea').textContent='Error de consulta';aviso((e.message||String(e))+' Pulsa Actualizar para volver a intentarlo.',true)}}
- finally{stop()}
+ if(queried102)return consult102();
+ const stop=progreso($('refresh'));
+ try{aplicar(await gateway7('list',{inicio102:true}),false);aviso('Datos generales actualizados. Pulsa Consultar para ver expedientes.')}
+ catch(e){if(sesion7)aviso(e.message,true)}finally{stop()}
 }
 function adjunto(f){
  return new Promise((ok,fail)=>{
@@ -1257,7 +1304,7 @@ for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.g
  warn('');const stop=progreso($('save'));
  try{
   const resp=await servicio(await solicitud());
-  aplicar(resp.data,task==='new');if(task!=='person')dlg.close();
+  aplicar(resp.data,false);if(task!=='person')dlg.close();
   aviso('');guardado911(resp);if(task==='person')queueMicrotask(people);
  }catch(err){warn(err.message||String(err))}finally{stop()}
 };

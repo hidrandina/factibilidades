@@ -392,7 +392,7 @@ dialog.env11{width:96vw;max-width:1240px;overflow-wrap:anywhere;position:fixed;t
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V12.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V12.2</small>
  </div>
 </section>
 
@@ -627,25 +627,36 @@ function envOpen11(hist=false,bill='',boleta=null,exp=''){
    const refresh=btn(foot,'Actualizar',direct,'end');
    btn(foot,'Cerrar',()=>z.close(),'');
    const wait=el(body,'p','','Consultando los envíos de esta boleta…');
-   run(refresh,{op:'history',bill},list=>{
+   const assignments=boleta.history.filter(a=>a.who==='Contratista').reverse();
+   const key=v=>String(v??'').trim().toLowerCase();
+   run(refresh,{op:'history',bill,exp,assignments:assignments.map(a=>a.id)},list=>{
      wait.remove();
      const t=grid(body,['Derivación','Trabajo','Paquete','Elaboración','Estado','Fecha de envío','Destinatario','Detalle']);
      const groups=new Map();
-     for(const x of list)for(const l of x.links||[]){
-       if(!groups.has(l.assignment))groups.set(l.assignment,[]);
-       groups.get(l.assignment).push({...x,work:l.work})
+     for(const x of list){
+       // Mantener visible el paquete incluso cuando el servicio devuelve solo su cabecera.
+       const links=x.links?.length?x.links:[{}];
+       for(const l of links){
+         const id=key(l.assignment);
+         if(!groups.has(id))groups.set(id,[]);
+         groups.get(id).push({...x,work:l.work})
+       }
      }
      function show(a,x){
        const tr=row(t,[a?'N.º '+a.seq+' · '+date(a.when):'—',x?.work||'—',x?.num||'—',x?date(x.made.slice(0,10))+' · '+x.made.slice(11,16):'—',x?.state||'Sin paquete',x?.sent?date(x.sent):'—',x?.mail||'—']);
        const state=tr.children[4];state.style.fontWeight='700';state.style.color=x?.state==='Enviado'?'#006650':x?.state==='Anulado'?'#a02b25':'#845700';
        const cell=el(tr,'td');if(x)btn(cell,'Ver paquete',b=>details(b,x));else cell.textContent='—'
      }
-     for(const a of boleta.history.slice().reverse().filter(v=>v.who==='Contratista')){
-       const rows=groups.get(a.id)||[];
-       if(!rows.length)show(a,null);
-       rows.forEach(x=>show(a,x));groups.delete(a.id)
+     const missing=[];
+     for(const a of assignments){
+       const id=key(a.id),rows=groups.get(id)||[];
+       if(!rows.length)missing.push(a);
+       rows.forEach(x=>show(a,x));groups.delete(id)
      }
-     for(const rows of groups.values())rows.forEach(x=>show(null,x));
+     if(groups.size){
+       for(const rows of groups.values())rows.forEach(x=>show(null,x));
+       el(body,'p','','Se encontró el paquete de la boleta. Abre Ver paquete para revisar el trabajo. No se pudo verificar la derivación exacta.');
+     }else missing.forEach(a=>show(a,null));
      if(!list.length)el(body,'p','','La boleta fue derivada al contratista. No hay paquetes registrados para esta boleta. Si ya enviaste el correo, evita reenviarlo.');
      else if(list.some(x=>x.state==='Preparado'))el(body,'p','','Preparado indica que falta registrar la confirmación del envío por correo.');
    }).finally(()=>wait.remove())

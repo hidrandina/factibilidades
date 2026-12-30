@@ -140,6 +140,38 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
  .compactUIA .name92{grid-column:1/3}
  .compactUIA .note92{grid-column:2/-1}
 }
+.upload95{font-size:13px;min-width:0;align-self:start}
+.tools95{display:flex;align-items:center;gap:6px;margin-top:5px}
+#form .tools95 label{display:flex;position:relative;flex:1;justify-content:center;align-items:center;gap:6px;background:white;color:#00685c;min-width:0;border:1px dashed #6aa69e;border-radius:8px;height:48px;padding:6px;cursor:pointer}
+.tools95 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#form .tools95 input{position:absolute;width:1px;height:1px;opacity:0;padding:0}
+.tools95 label:focus-within{outline:2px solid teal}
+.tools95 svg{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;flex:none}
+#form .tools95 button{display:grid;place-items:center;color:#145a86;width:42px;height:44px;padding:0;background:white;border:1px solid #c9dada}
+#form .tools95 button:last-child{color:#ad2523;background:#fff4f2;border-color:#efcac4}
+#form .tools95 button[hidden]{display:none}
+.upload95 small:empty{display:none}
+#fileName7{overflow-wrap:anywhere;min-width:0}
+#bodyForm .group95{margin:8px 0}
+.group95 .row92{padding-top:7px;padding-bottom:7px}
+.group95 .parent92 .end92{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.group95 .end92 button{flex-shrink:0}
+#bodyForm .inspection95{background:#f6faf9;border-top:1px solid #d2e4df;min-width:0}
+.inspection95 .heading95{display:flex;justify-content:space-between;align-items:center;padding:10px 15px 7px 54px;gap:8px;position:relative;flex-wrap:wrap;font-size:13px}
+.heading95 strong{font-size:16px;color:#00685c}
+#bodyForm .inspection95 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 14px 14px 54px;gap:10px}
+.inspection95 .grid>*{grid-column:span 2;min-width:0}
+.inspection95 .grid>*:nth-child(n+4){grid-column:span 3}
+#form .inspection95 .grid>label{display:block;font-size:13px}
+#form .inspection95 .grid>label>*{display:block;height:38px;min-height:0;margin-top:5px;padding:6px 8px}
+#form .inspection95 .grid>label>textarea{height:48px}
+@media(max-width:780px){
+#bodyForm .inspection95 .grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 10px 10px;gap:8px}
+.inspection95 .grid>*:nth-child(n){grid-column:1/-1}
+.inspection95 .grid>*:nth-child(-n+2){grid-column:auto}
+.inspection95 .heading95{padding-left:30px}
+#form .inspection95 .grid>label>*{padding:3px;font-size:16px;max-width:100%}
+}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -159,7 +191,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.4</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.5</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -231,9 +263,33 @@ el.required=required;el.value=v;el.oninput=()=>{obj[key]=el.value};a.append(el);
 function block(title){let f=document.createElement('fieldset');f.innerHTML='<legend>'+esc(title)+'</legend><div class="grid"></div>';$('bodyForm').append(f);return f.lastChild}
 function action(label,fn,cls=''){let el=document.createElement('button');el.type='button';el.textContent=label;el.onclick=fn;el.className=cls;return el}
 function attach(o,g){
-let l=document.createElement('label');l.textContent='Archivo PDF o imagen · hasta 5 MB';let file=document.createElement('input');file.type='file';file.accept='.pdf,image/png,image/jpeg,image/webp';file.onchange=()=>{let a=file.files[0];if(!a)return;if(!a.size||a.size>5242880){file.value='';return warn('Elige un archivo de hasta 5 MB.')}if(!['application/pdf','image/png','image/jpeg','image/webp'].includes(a.type)){file.value='';return warn('Selecciona un PDF o una imagen JPG, PNG o WebP.')}o.file=a;warn('');draw()};let div=document.createElement('div');
-function draw(){div.textContent='';if(o.file){let url=URL.createObjectURL(o.file);urls.push(url);let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Ver · '+o.file.name;div.append(a,action('Quitar archivo',()=>{delete o.file;file.value='';draw()},'minor'))}else div.textContent='Sin archivo'}
-draw();l.append(file,div);g.append(l)}
+ const wrap=document.createElement('div');wrap.className='upload95';
+ wrap.innerHTML='<strong>Adjunto · PDF o imagen de hasta 5 MB</strong><div class="tools95"><label><input type="file" accept=".pdf,image/png,image/jpeg,image/webp" aria-label="Seleccionar archivo"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg><span></span></label></div><small role="status"></small>';
+ const tools=wrap.querySelector('.tools95'),file=wrap.querySelector('input'),name=wrap.querySelector('span'),status=wrap.querySelector('small');
+ function icon(title,path,fn){
+ const btn=action('',fn,'minor');btn.title=title;btn.setAttribute('aria-label',title);
+ btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+path+'</svg>';tools.append(btn);return btn
+ }
+ const view=icon('Ver archivo','<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',()=>{
+ const f=o.file;if(!f)return;
+ limpiarArchivo7();archivo7=URL.createObjectURL(f);
+ const dl=$('download7');dl.href=archivo7;dl.download=f.name;
+ const node=document.createElement(f.type==='application/pdf'?'iframe':'img');
+ node.title=node.alt=f.name;node.src=archivo7;
+ node.onerror=()=>{$('fileBody7').textContent='No se pudo mostrar el archivo. Descárgalo para revisarlo.'};
+ $('fileName7').textContent=f.name;$('fileBody7').append(node);$('file7').showModal()
+ });
+ const trash=icon('Quitar archivo seleccionado','<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',()=>{
+ delete o.file;file.value='';draw();warn('');status.textContent='Se retiró el adjunto del formulario.';file.focus()
+ });
+ function draw(){view.hidden=trash.hidden=!o.file;name.textContent=o.file?o.file.name:'Adjuntar archivo';name.title=name.textContent}
+ file.onchange=()=>{
+ const a=file.files[0];if(!a)return;status.textContent='';
+ const error=!a.size?'El archivo está vacío. Selecciona otro.':a.size>5242880?'El archivo supera los 5 MB. Selecciona uno de menor tamaño.':!['application/pdf','image/png','image/jpeg','image/webp'].includes(a.type)?'Selecciona un archivo PDF, JPG, PNG o WebP.':'';
+ if(error){file.value='';return warn(error+(o.file?' Se conserva el archivo anterior.':''))}
+ o.file=a;warn('');draw()
+ };draw();g.append(wrap)
+}
 function warn(s){$('msg').textContent=s}
 const conexiones=['Monofásica','Trifásica'];
 function valid(){
@@ -315,7 +371,7 @@ function cascade92(remove,op){
  else el(cell,'sub92','Carta vinculada')
  }
  for(const o of vis){
- const cell=line(o,label9(o),'Ficha N.º '+o.num,'Visita '+date(o.when),false,[o.received&&'Recepción '+date(o.received),o.who,o.person].filter(Boolean).join(' · '));
+ const cell=line(o,label9(o),'Ficha N.º '+o.num,'Visita '+date(o.when),false,[o.who,o.person].filter(Boolean).join(' · '));
  if(o.result)el(cell,'','Factible · '+o.result);
  if(remove){if(o===tail9(vis))cmd(cell,'Eliminar','Eliminar '+label9(o)+' · Ficha '+o.num+' · Boleta '+b.num,'visit',b.id,o.id);
  else lock(cell,'Retira la última reinspección primero')}
@@ -434,8 +490,16 @@ function detail9(edit){
 }
 function visit9(o,b,edit){
  const h=block(label9(o)+' · Boleta '+b.num);
- h.parentNode.classList.add("childEdit92");text9(h,o.who,o.person);
- fields9(h,o,[['num','N.º de ficha'],['when','Fecha de inspección','date'],received9,['result','Factible',['','Sí','No']],note9],edit);file9(o,h,edit)
+ if(task==='visit'&&edit&&!o.id){
+ const group=$('bodyForm').querySelector('.group92:last-of-type')||Array.from($('bodyForm').querySelectorAll('.group92')).pop();
+ const panel=document.createElement('div');panel.className='inspection95';
+ const title=document.createElement('div');title.className='heading95 child92';
+ const t=document.createElement('strong');t.textContent=label9(o);title.append(t,[o.who,o.person].filter(Boolean).join(' · '));
+ const old=h.parentNode;panel.append(title,h);old.remove();group.classList.add('group95');group.append(panel);
+ $('save').textContent=o.order===1?'Guardar inspección':'Guardar reinspección';
+ requestAnimationFrame(()=>{h.querySelector('input')?.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})})
+ }else{h.parentNode.classList.add("childEdit92");text9(h,o.who,o.person)}
+ fields9(h,o,[['num','N.º de ficha'],['when','Fecha de inspección','date'],['result','Factible',['','Sí','No']],note9],edit);file9(o,h,edit)
 }
 async function openRow(i,key){
  if(busy)return;
@@ -798,7 +862,13 @@ function adjunto(f){
 }
 $('form').onsubmit=async e=>{
 e.preventDefault();if($('save').hidden||$('save').disabled)return;
-let error=valid();if(error)return warn(error[1]);
+if(task==='visit'){
+ const v=tail9(d.ins);
+ if(!String(v.num||'').trim())return warn('Ingresa el número de ficha para continuar.');
+ if(!v.when)return warn('Selecciona la fecha de inspección.');
+ if(!v.result)return warn('Indica si el suministro es factible.');
+ }
+ let error=valid();if(error)return warn(error[1]);
 for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.grid[hidden]');if(grid)grid.parentNode.querySelector('legend button')?.click()}
  if(!e.target.reportValidity())return;
  if(task==='assign'&&d.assignment.who==='Hidrandina'&&!d.assignment.tech)return warn('Selecciona un técnico habilitado en Personal.');
@@ -808,7 +878,8 @@ for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.g
  try{
   const resp=await servicio(await solicitud());
   aplicar(resp.data,task==='new');dlg.close();
-  aviso(task==='person'?'Personal actualizado.':resp.id+' guardado.');
+  const messages={person:'Datos del personal actualizados.',visit:tail9(d.ins||[])?.order>1?'Reinspección registrada.':'Inspección registrada.',bill:'Boleta registrada.',assign:'Derivación registrada.',new:'Expediente registrado.',edit:'Cambios guardados.'};
+ aviso((messages[task]||'Cambios guardados.')+(task!=='person'&&resp.id?' · '+resp.id:''));
  }catch(err){warn(err.message||String(err))}finally{stop()}
 };
 dlg.oncancel=e=>{if(busy)e.preventDefault()};

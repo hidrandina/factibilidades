@@ -71,7 +71,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
 #duke .meta b{margin-left:14px}
 @media(max-width:850px){#duke .barra .tit{margin:10px 0 0}#duke .meta strong{margin-top:4px}#duke .meta b{margin-left:auto}}
 
-#login7{min-height:100vh;min-height:100dvh;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);padding:26px 16px;background:linear-gradient(155deg,#103f3a 0%,#0b5049 42%,#eef4f3 42.1%)}
+#login7{min-height:100vh;min-height:100dvh;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);padding:26px 16px;background:#123e39}
 .loginCard7{width:min(100%,426px);min-width:0;background:#fff;border:1px solid #deeae7;border-radius:19px;padding:30px 34px 24px;box-shadow:0 16px 50px #062e3424}
 .brand8{display:flex;align-items:center;color:#22655e;font-size:12px;letter-spacing:1.8px;font-weight:bold}
 #loginLogo7{width:130px;margin-right:14px;max-width:45%;background:#123e39;padding:9px 12px;border-radius:8px;object-fit:contain}
@@ -458,7 +458,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V14.4</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V14.6</small>
  </div>
 </section>
 
@@ -474,8 +474,25 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
  <div class="meta"><div>Autor: Ing. Johnny Camacho Mori</div><b id="enlinea">Conectando…</b><strong id="cuenta"></strong></div>
 </header>
 <dialog id="menu6"><div class="head flex"><h2>Menú principal</h2><button class="end" onclick="menu6.close()">✕</button></div>
-<article><button class="active11" id="home11" onclick="menu6.close();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5H10L12 8H21V20H3Z"/></svg>Gestión de expedientes</button><div id="ops11"><b>ENVÍOS AL CONTRATISTA</b><button id="make11" onclick="menu6.close();envOpen11()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11L22 2L14 22L11 13ZM11 13L22 2"/></svg>Crear paquete</button><button id="hist11" onclick="menu6.close();envOpen11(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Consultar paquetes</button></div><div id="analytics13"><b>ANÁLISIS</b><button onclick="menu6.close();dashboard13('')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M8 16v-5m5 5V4m5 12V8"/></svg>Panel ejecutivo</button></div><b>HERRAMIENTAS</b><button id="refresh" onclick="menu6.close();reloadData()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 9A9 9 0 1 0 20 17M21 3V9H15"/></svg>Actualizar</button><button hidden id="backupBtn14" onclick="menu6.close();backup14()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>Copias de seguridad</button><button id="people" onclick="menu6.close();people()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21V18Q12 10 20 18V21Z"/></svg>Personal</button></article></dialog>
+<article><button class="active11" id="home11" onclick="menu6.close();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5H10L12 8H21V20H3Z"/></svg>Gestión de expedientes</button><div id="ops11"><b>ENVÍOS AL CONTRATISTA</b><button id="make11" onclick="menu6.close();envOpen11()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11L22 2L14 22L11 13ZM11 13L22 2"/></svg>Crear paquete</button><button id="hist11" onclick="menu6.close();envOpen11(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Consultar paquetes</button></div><div id="analytics13"><b>ANÁLISIS</b><button onclick="menu6.close();dashboard13('')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M8 16v-5m5 5V4m5 12V8"/></svg>Panel ejecutivo</button></div><b>HERRAMIENTAS</b><button id="refresh" onclick="menu6.close();reloadData()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 9A9 9 0 1 0 20 17M21 3V9H15"/></svg>Actualizar</button><button hidden id="backupBtn14" onclick="menu6.close();backup14()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>Copias de seguridad</button><button id="people" onclick="menu6.close();people()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21V18Q12 10 20 18V21Z"/></svg>Personal</button><div class="menuExit146"><button type="button" id="exitMenu146" onclick="salir6()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>Salir</button></div></article></dialog>
+<dialog id="exit146" class="ok911" aria-labelledby="exitTitle146" aria-describedby="exitText146">
+<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fbe7e5"/><path d="M23 14H15V38H23M22 26H37M31 20L37 26L31 32" fill="none" stroke="#a04445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 id="exitTitle146">Cerrar sesión</h2>
+<p id="exitText146">¿Deseas salir de FACTIBILIDADES - VENTAS? Para volver a ingresar, deberás iniciar sesión nuevamente.</p>
+<div class="exitActions146"><button type="button" id="cancelExit146" autofocus onclick="$('exit146').close()">Cancelar</button><button type="button" id="confirmExit146" class="primary" onclick="confirmarSalida146()">Cerrar sesión</button></div>
+</dialog>
 <style>
+#menu6 .menuExit146{margin-top:14px;padding-top:9px;border-top:1px solid #ffffff40}
+#menu6 article #exitMenu146{color:#ffd3d3}
+#menu6 article #exitMenu146:hover{background:#ffffff15;box-shadow:inset 4px 0 #ecb2af}
+dialog#exit146{width:min(400px,92vw);border-top-color:#a04445;padding:26px;text-align:center;background:white}
+#exit146>svg{width:52px;height:52px;margin:0 auto 14px}
+#exit146 .exitActions146{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:325px){#exit146 .exitActions146{grid-template-columns:1fr}}
+#exit146 .exitActions146 button{min-width:0;justify-content:center;margin:0}
+#exit146 .exitActions146 .primary{background:#006c60;color:white}
+#exit146 .exitActions146 .primary:hover{background:#005b50}
+
  #cfg6{width:min(94vw,580px);height:auto;min-height:0;background:white}
  #cfg6 article{min-height:0;height:auto;padding:22px;background:white}
  #cfg6 h2{font:700 21px "Segoe UI",sans-serif}
@@ -1692,7 +1709,7 @@ function servicio(arg){return gateway7(arg?'save':'list',arg||{});}
 function loginMsg7(s,ok=false){$('loginMsg7').classList.toggle('ok8',ok);$('loginMsg7').textContent=s;}
 function cerrarLocal7(msg=''){
  token7('');data={rows:[],staff:[]};d=null;task=null;idx=-1;mode=0;pageN=0;
- document.querySelectorAll('.env11,.dash13,.backup14').forEach(z=>z.close());for(const name of ['dlg','menu6','cfg6','file7']){const el=$(name);if(el.open)el.close();}
+ document.querySelectorAll('.env11,.dash13,.backup14').forEach(z=>z.close());for(const name of ['exit146','dlg','menu6','cfg6','file7']){const el=$(name);if(el.open)el.close();}
  limpiarArchivo7();
  for(const name of ['list','cards','page','bodyForm','title','notice','status','cuenta','msg'])$(name).textContent='';
  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
@@ -1772,9 +1789,14 @@ async function rutaInicio83(){
  try{const r=await gateway7('route82',{},'');if(valida82(r.url))endpoint82=r.url;}
  catch(_){endpoint82=FBM_DEFAULT_URL;}
 }
-async function salir6(){
- if(busy||!confirm('¿Cerrar la sesión de FACTIBILIDADES - VENTAS?'))return;
- const old=sesion7;cerrarLocal7('Sesión cerrada.');
+function salir6(){
+ if(busy||!sesion7||$('exit146').open)return;
+ $('exit146').showModal();
+}
+async function confirmarSalida146(){
+ if(busy||!$('exit146').open||!sesion7)return;
+ const old=sesion7;cerrarLocal7('Sesión cerrada correctamente.');
+ loginMsg7('Sesión cerrada correctamente.',true);
  if(old){try{await gateway7('logout',{},old);}catch(_){}}
 }
 let ruta82=null,ticket82=null;

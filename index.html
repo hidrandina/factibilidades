@@ -218,6 +218,43 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
 .child97:before,.child97 .bar97:before{left:10px}
 #form .bar97 button{height:40px}
 }
+.assign98,.modal98{overflow-wrap:anywhere;color:#133f40}
+.assign98 .tree97{margin-top:14px}
+.line98{display:grid;grid-template-columns:1.1fr 1fr 40px 1.6fr;gap:14px;align-items:center;padding:11px 16px 11px 52px;position:relative;font:13px/1.4 "Segoe UI",Arial,sans-serif;color:#506970;white-space:pre-line}
+.line98 b{display:block;color:#123e40;font-size:15px}
+.parent98{background:#e2f3ef;box-shadow:inset 4px 0 #007767}
+.parent98>div:first-child{margin-left:-34px}
+#form .line98 button{font-size:13px;padding:8px;color:#135e60;gap:5px;width:auto}
+#form button.look98{color:#145d8b;padding:9px}
+#form .line98 button.busy{background:#165da4;color:white}
+#form .line98 .look98.busy{font-size:0;gap:0}
+.assign98 svg,#save svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.child98{border-top:1px solid #e1ebea}
+.child98:before{content:'';position:absolute;top:0;left:25px;height:50%;width:16px;border:solid #90bcb5;border-width:0 0 2px 2px;border-radius:0 0 0 6px}
+.child98:not(:last-child):after{content:'';position:absolute;top:50%;bottom:0;left:25px;border-left:2px solid #90bcb5}
+.current98{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.current98 small,.modal98 small{display:block;margin-bottom:2px;font-size:12px}
+.note98{width:100%}.no98{color:#8b5315}.yes98{color:#00695c}
+.panel98{margin-top:14px;border:1px solid #bdd7ef;border-left:4px solid #1865ae;background:#eff6ff;border-radius:10px;overflow:hidden;color:#143d68}
+.panel98>.head97{background:#d8eaff;padding:9px 15px;color:#103f73;font-size:13px;flex-wrap:wrap}
+.panel98 b{font-size:16px}
+.fields98{padding:12px 15px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.fields98.three98{grid-template-columns:repeat(3,minmax(0,1fr))}
+#form .fields98 label{display:block;font-size:13px;font-weight:600}
+#form .fields98 [hidden]{display:none!important}
+#form .fields98 label>*{display:block;width:100%;height:39px;min-height:0;margin-top:4px;font-size:14px;font-weight:400;padding:7px;border-color:#b4cde6}
+.fields98 label:last-child{grid-column:1/-1}
+#form .fields98 label textarea{height:52px;resize:vertical}
+dialog.modal98{width:min(470px,94vw)}.modal98 article{white-space:pre-line;max-height:55vh;overflow:auto;padding:18px}
+.modal98 section{border-left:3px solid #80b8ac;padding:5px 12px;margin-bottom:12px}
+.modal98 section:first-child{border-color:#007669}.modal98 footer{justify-content:flex-end;gap:8px}
+@media(max-width:735px){
+.line98{grid-template-columns:1fr 42px;gap:4px;padding:10px 10px 10px 32px}
+.line98>div{grid-column:1}.line98>div:nth-child(3){grid-area:1/2/3/3}.line98>div:last-child{grid-column:1/-1}
+.parent98{padding-left:13px}.parent98>div:first-child{margin:0}.child98:before,.child98:after{left:11px!important}
+.fields98,.fields98.three98{grid-template-columns:minmax(0,1fr);padding:10px}
+#form .fields98 label>*{font-size:16px}.panel98>.head97{padding:9px}.panel98 b{font-size:15px}
+}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -237,7 +274,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.7</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.8</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -549,8 +586,9 @@ function visit9(o,b,edit){
  fields9(h,o,[['num','N.º de ficha'],['when','Fecha de inspección','date'],['result','Factible',['','Sí','No']],note9],edit);file9(o,h,edit)
 }
 let edit97=null;
-function cerrar97(){
+async function cerrar97(){
  if(busy)return;
+ if(task==='assign'&&dirty98&&!await modal98('Cambios sin guardar','¿Deseas descartar los cambios de esta derivación?','Descartar cambios'))return;
  if(task==='edit'&&edit97?.dirty&&!confirm('Hay cambios sin guardar. ¿Deseas descartarlos y cerrar el expediente?'))return;
  dlg.close()
 }
@@ -645,6 +683,82 @@ function edicion97(){
  open(null)
 }
 
+let dirty98=false;
+function modal98(title,content,yes=''){
+ return new Promise(resolve=>{
+ const z=document.createElement('dialog');z.className='modal98';
+ z.innerHTML='<div class="head flex"><h2>'+esc(title)+'</h2></div><article>'+content+'</article><footer class="flex"></footer>';
+ const f=z.lastChild;
+ f.append(action(yes?'Cancelar':'Volver',()=>z.close(),'end'));
+ if(yes)f.append(action(yes,()=>z.close('ok'),'primary'));
+ z.onclose=()=>{z.remove();resolve(z.returnValue==='ok')};
+ document.body.append(z);z.showModal()
+ })
+}
+function history98(b){
+ modal98('Historial de derivaciones · Boleta '+b.num,b.history.slice().reverse().map((a,i)=>
+ '<section><b>'+esc([a.who,a.person].filter(Boolean).join(' · '))+'</b><small>'+date(a.when)+(i?'':' · Vigente')+'</small><div>'+esc(a.note||'Sin comentario')+'</div></section>').join(''))
+}
+function assign98(b){
+ const box=$('bodyForm');box.textContent='';dirty98=false;
+ const root=document.createElement('div');box.append(root);root.className='assign98';
+ root.innerHTML='<div class="head97"><div><div class="name97">'+esc(d.name)+'</div><div class="sub97">'+esc([d.addr,d.type].filter(Boolean).join(' · '))+'</div></div><span class="pill97">● '+esc(d.state)+'</span></div>';
+ if(!b||exempt(d)){warn('Este expediente no admite derivaciones.');return}
+ const svg=shape=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+shape+'"/></svg>';
+ for(const x of d.b){
+ const tree=document.createElement('div');tree.className='tree97';root.append(tree);
+ function row(v,title,num,meta,main=false){
+ const bar=document.createElement('div');bar.className='line98 '+(main?'parent98':'child98');tree.append(bar);
+ bar.innerHTML='<div><b>'+esc(title)+'</b>'+esc(num)+'</div><div>'+esc(meta)+'</div><div></div><div></div>';
+ if(v.file?.id){
+ const btn=action('',()=>abrirAdjunto7(v.file,btn),'minor look98');
+ btn.title='Ver archivo · '+title+' '+num;btn.setAttribute('aria-label',btn.title);
+ btn.innerHTML=svg('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6');bar.children[2].append(btn)
+ }else{bar.children[2].textContent='—';bar.children[2].title='Sin adjunto'}
+ return bar.lastChild
+ }
+ const cell=row(x,x.seq===1?'Boleta principal':'Boleta adicional','N.º '+x.num+(x!==b?' · Solo consulta':''),'Emisión '+date(x.created)+'\nRecepción '+date(x.received),true);
+ const a=tail9(x.history);
+ if(a){
+ cell.className='current98';cell.innerHTML='<div><small>Asignación vigente</small><strong>'+esc([a.who,a.person].filter(Boolean).join(' · '))+'</strong></div>';
+ const btn=action('',()=>history98(x),'minor hist98');
+ btn.innerHTML=svg('M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2')+'Historial ('+x.history.length+')';cell.append(btn)
+ }else cell.textContent='Sin derivaciones registradas';
+ if(x.note){const note=document.createElement('div');note.className='note98';note.textContent=x.note;cell.append(note)}
+ if(x.seq===1)for(const l of d.letters)row(l,'Carta UIA','N.º '+l.num,'Emisión '+date(l.when)).textContent=l.note||'';
+ for(const v of d.ins.filter(i=>i.billId===x.id)){
+ const info=row(v,label9(v),'Ficha N.º '+v.num,['Visita '+date(v.when),[v.who,v.person].filter(Boolean).join(' · ')].join('\n'));
+ info.innerHTML='<strong class="'+(v.result==='Sí'?'yes98':'no98')+'">Factible · '+esc(v.result||'Sin evaluar')+'</strong>'+(v.note?'\n'+esc(v.note):'')
+ }
+ }
+ const panel=document.createElement('div');panel.className='panel98';root.append(panel);
+ panel.innerHTML='<div class="head97"><b>Nueva derivación</b><strong>Boleta N.º '+esc(b.num)+'</strong></div><div class="fields98"></div>';
+ const g=panel.lastChild,o=d.assignment={when:new Date().toLocaleDateString('sv-SE',{timeZone:'America/Lima'}),who:'Contratista',tech:'',note:''};
+ const who=field(o,'who','Ejecutor',['Contratista','Hidrandina']),person=field(o,'tech','Técnico responsable',['']),day=field(o,'when','Fecha de derivación','date'),note=field(o,'note','Comentario','area',false);
+ const select=person.lastChild;select.options[0].textContent=data.staff.length?'Selecciona un técnico':'Sin técnicos habilitados';
+ data.staff.forEach(x=>select.add(new Option(x.name,x.id)));
+ note.firstChild.textContent='Comentario · Opcional';note.lastChild.placeholder='Indica el motivo de la derivación o las instrucciones para la visita.';note.lastChild.maxLength=4000;
+ g.append(who,person,day,note);
+ function sync(){
+ o.who=who.lastChild.value;const h=o.who==='Hidrandina';g.classList.toggle('three98',h);
+ person.hidden=select.disabled=!h;select.required=h;o.tech=h?select.value:'';
+ o.when=day.lastChild.value;o.note=note.lastChild.value;
+ warn(h&&!data.staff.length?'Habilita un técnico en Personal antes de derivar a Hidrandina.':'')
+ }
+ g.oninput=g.onchange=()=>{dirty98=true;sync()};sync();
+ $('save').hidden=false;$('save').innerHTML=svg('M3 12h17M14 5l7 7-7 7')+' Guardar derivación';
+}
+async function confirm98(){
+ const b=tail9(d.b),a=tail9(b.history),o=d.assignment,techName=data.staff.find(x=>x.id===o.tech)?.name;
+ if(o.who==='Hidrandina'&&!techName){warn('Selecciona un técnico habilitado en Personal.');return false}
+ if(!o.when){warn('Selecciona la fecha de derivación.');return false}
+ const min=a?a.when:b.received;
+ if(o.when<min){warn('La fecha de derivación debe ser igual o posterior al '+date(min)+' ('+(a?'última asignación':'recepción de la boleta')+').');return false}
+ if(a&&a.who===o.who&&(a.tech||'')===o.tech&&a.when===o.when&&(a.note||'').trim()===o.note.trim()){warn('Esta derivación ya está registrada. Revisa el historial antes de continuar.');return false}
+ warn('');
+ return modal98('Confirmar derivación','<b>Boleta N.º '+esc(b.num)+' · '+esc(d.id)+'</b><p>Ejecutor · '+esc(o.who)+(o.who==='Hidrandina'?'\nTécnico · '+esc(techName):'')+'\nFecha · '+date(o.when)+(o.note.trim()?'\nComentario · '+esc(o.note.trim()):'')+'</p>'+(a?'La asignación anterior se conservará en el historial.':'Se registrará la primera asignación de esta boleta.'),'Confirmar')
+}
+
 async function openRow(i,key){
  if(busy)return;
  let box=$('bodyForm');
@@ -670,13 +784,7 @@ async function openRow(i,key){
  if(!a&&b&&!exempt(d))text9(g,'Deriva la última boleta antes de registrar la visita.');
  detail9(false)
  }else if(key==='visit'){
- task='assign';save.hidden=false;save.textContent='Guardar derivación';
- const o=d.assignment={when:new Date().toLocaleDateString('sv-SE',{timeZone:'America/Lima'}),who:'Contratista',tech:''};
- const g=block('Derivar última boleta · '+b.num),who=field(o,'who','Ejecutor',['Contratista','Hidrandina']),person=field(o,'tech','Técnico',['',...data.staff.map(x=>x.id)]);
- data.staff.forEach((x,j)=>Object.assign(person.lastChild.options[j+1],{text:x.name,value:x.id}));
- who.lastChild.onchange=()=>{o.who=who.lastChild.value;person.hidden=person.lastChild.disabled=o.who!=='Hidrandina'};who.lastChild.onchange();
- g.append(who,person,field(o,'when','Fecha de derivación','date'),field(o,'note','Comentario','area',false));
- for(const x of d.b){const h=block('Boleta '+x.num+(x===b?'':' · Solo consulta'));text9(h,date(x.created),x.note);file9(x,h,false);track9(x,h)}
+ task='assign';assign98(b);
  }else detail9(false);
  if(key!=='new'&&key!=='remove'){
  for(const f of box.querySelectorAll('fieldset')){
@@ -1013,7 +1121,8 @@ if(task==='visit'){
  if(!v.result)return warn('Indica si el suministro es factible.');
  }
  if(task==='edit'&&!edit97.validate())return;
- let error=valid();if(error)return warn(error[1]);
+ if(task==='assign'&&!await confirm98())return;
+ let error=task==='assign'?null:valid();if(error)return warn(error[1]);
 for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.grid[hidden]');if(grid)grid.parentNode.querySelector('legend button')?.click()}
  if(!e.target.reportValidity())return;
  if(task==='assign'&&d.assignment.who==='Hidrandina'&&!d.assignment.tech)return warn('Selecciona un técnico habilitado en Personal.');
@@ -1027,7 +1136,7 @@ for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.g
  aviso((messages[task]||'Cambios guardados.')+(task!=='person'&&resp.id?' · '+resp.id:''));
  }catch(err){warn(err.message||String(err))}finally{stop()}
 };
-dlg.oncancel=e=>{if(busy||task==='edit'){e.preventDefault();cerrar97()}};
+dlg.oncancel=e=>{if(busy||task==='edit'||task==='assign'){e.preventDefault();cerrar97()}};
 dlg.onclose=()=>{edit97=null;urls.forEach(u=>URL.revokeObjectURL(u));urls=[]};
 $('loginLogo7').src=$('duke').querySelector('img').src;
 $('loginForm7').onsubmit=ingresar7;

@@ -266,6 +266,16 @@ dialog.modal98{width:min(470px,94vw)}.modal98 article{white-space:pre-line;max-h
 #bodyForm .principal99 button:not(.busy):hover,
 #bodyForm .principal99 button:focus-visible,
 #bodyForm .on97 .principal99 .toggle97{background:#ffffff38;border-color:white}
+
+#bodyForm .resumen910{
+ background:#731c39;color:#fff;padding:12px 16px;border-radius:10px;
+ overflow-wrap:anywhere;line-height:1.45;grid-column:1/-1
+}
+#bodyForm .resumen910 *{color:#fff!important;min-width:0}
+#bodyForm .resumen910 .pill97{background:#ffffff19;border:1px solid #ffffff75;flex:none}
+@media(max-width:560px){
+ #bodyForm .resumen910{padding:10px 12px;flex-wrap:wrap;gap:6px}
+}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -285,7 +295,7 @@ dialog.modal98{width:min(470px,94vw)}.modal98 article{white-space:pre-line;max-h
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.9</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.10</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -419,7 +429,7 @@ function cascade92(remove,op){
  if(remove)root.textContent='';
  if(remove||['view','bills','visits'].includes(task)){
  root.textContent='';
- const top=el(root,'intro92');el(top,'',d.name);el(top,'',d.addr+' · '+d.type+' · '+d.state);
+ const top=el(root,'intro92 resumen910');el(top,'',d.name);el(top,'',d.addr+' · '+d.type+' · '+d.state);
  if(!remove){
  el(top,'',[d.supply&&'Suministro '+d.supply,d.phone,d.mail,'Registro '+date(d.registered)].filter(Boolean).join(' · '));
  el(top,'',tech[k].map((l,i)=>l+' '+d.t[i]).join(' · '))}
@@ -431,7 +441,7 @@ function cascade92(remove,op){
  const group=el(root,'group92');
  function line(v,title,num,day,main,extra){
  const row=el(group,'row92 '+(main?'parent92':'child92'));
- if(main&&first&&(remove||task==='bill'))row.classList.add('principal99');
+ if(main&&first&&(remove||task==='bill'||task==='view'))row.classList.add('principal99');
  const name=el(row,'name92');el(name,'',title);el(name,'num92',num);
  const meta=el(row,'meta92');el(meta,'',day);if(extra)el(meta,'sub92',extra);
  const link=el(row,'link92');
@@ -609,7 +619,7 @@ function edicion97(){
  const [general,technical]=box.querySelectorAll('fieldset');
  const root=document.createElement('div');root.className='edit97';box.append(root);
  const el=(p,c,t)=>{const x=document.createElement('div');x.className=c;if(t)x.textContent=t;p.append(x);return x};
- const head=el(root,'head97'),identity=el(head,''),name=el(identity,'name97'),address=el(identity,'sub97'),state=el(head,'pill97');
+ const head=el(root,'head97 resumen910'),identity=el(head,''),name=el(identity,'name97'),address=el(identity,'sub97'),state=el(head,'pill97');
  const card=el(root,'card97'),parts=[],ui={dirty:false};edit97=ui;
  const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
  const lens=icon('<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>');
@@ -714,7 +724,7 @@ function history98(b){
 function assign98(b){
  const box=$('bodyForm');box.textContent='';dirty98=false;
  const root=document.createElement('div');box.append(root);root.className='assign98';
- root.innerHTML='<div class="head97"><div><div class="name97">'+esc(d.name)+'</div><div class="sub97">'+esc([d.addr,d.type].filter(Boolean).join(' · '))+'</div></div><span class="pill97">● '+esc(d.state)+'</span></div>';
+ root.innerHTML='<div class="head97 resumen910"><div><div class="name97">'+esc(d.name)+'</div><div class="sub97">'+esc([d.addr,d.type].filter(Boolean).join(' · '))+'</div></div><span class="pill97">● '+esc(d.state)+'</span></div>';
  if(!b||exempt(d)){warn('Este expediente no admite derivaciones.');return}
  const svg=shape=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+shape+'"/></svg>';
  for(const x of d.b){
@@ -783,7 +793,10 @@ async function openRow(i,key){
  $('title').textContent=titles[key]+' · '+d.id;
  const save=$('save'),b=tail9(d.b);
  save.hidden=true;save.textContent='Guardar cambios';save.previousElementSibling.textContent='Cerrar';
- if(i>=0)text9(box,d.name,d.addr,d.type,d.state);
+ if(key==='bill'){
+ const head=document.createElement('div');head.className='intro92 resumen910';
+ text9(head,d.name);text9(head,d.addr,d.type,d.state);box.append(head)
+ }else if(i>=0)text9(box,d.name,d.addr,d.type,d.state);
  if(key==='edit'||key==='new'){
  save.hidden=false;if(key==='edit')edicion97();else{registration(true);save.textContent='Registrar expediente'}
  }else if(key==='remove')opcionesEliminar();

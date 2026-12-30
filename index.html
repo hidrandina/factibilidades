@@ -255,6 +255,17 @@ dialog.modal98{width:min(470px,94vw)}.modal98 article{white-space:pre-line;max-h
 .fields98,.fields98.three98{grid-template-columns:minmax(0,1fr);padding:10px}
 #form .fields98 label>*{font-size:16px}.panel98>.head97{padding:9px}.panel98 b{font-size:15px}
 }
+
+#bodyForm .principal99{
+ background:#15599e;color:white;border-left-color:#0d427b;box-shadow:inset 4px 0 #0d427b
+}
+#bodyForm .principal99 *{color:white!important}
+#bodyForm .principal99 button:not(.busy){
+ background:#ffffff18;border-color:#ffffffa6;color:white
+}
+#bodyForm .principal99 button:not(.busy):hover,
+#bodyForm .principal99 button:focus-visible,
+#bodyForm .on97 .principal99 .toggle97{background:#ffffff38;border-color:white}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -274,7 +285,7 @@ dialog.modal98{width:min(470px,94vw)}.modal98 article{white-space:pre-line;max-h
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.8</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.9</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -420,6 +431,7 @@ function cascade92(remove,op){
  const group=el(root,'group92');
  function line(v,title,num,day,main,extra){
  const row=el(group,'row92 '+(main?'parent92':'child92'));
+ if(main&&first&&(remove||task==='bill'))row.classList.add('principal99');
  const name=el(row,'name92');el(name,'',title);el(name,'num92',num);
  const meta=el(row,'meta92');el(meta,'',day);if(extra)el(meta,'sub92',extra);
  const link=el(row,'link92');
@@ -620,7 +632,7 @@ function edicion97(){
  if(p&&dlg.open)p.wrap.scrollIntoView({block:'nearest'})
  }
  function part(parent,kind,title,summary,obj,panel){
- const wrap=el(parent,'part97 '+kind),bar=el(wrap,'bar97'),first=el(bar,'first97'),label=el(first,'label97',title);
+ const wrap=el(parent,'part97 '+kind),bar=el(wrap,'bar97'+(kind==='parent97'&&obj.seq===1?' principal99':'')),first=el(bar,'first97'),label=el(first,'label97',title);
  const sub=el(first,'sub97'),info=el(bar,'info97');
  let look,comment;
  if(obj){
@@ -708,7 +720,7 @@ function assign98(b){
  for(const x of d.b){
  const tree=document.createElement('div');tree.className='tree97';root.append(tree);
  function row(v,title,num,meta,main=false){
- const bar=document.createElement('div');bar.className='line98 '+(main?'parent98':'child98');tree.append(bar);
+ const bar=document.createElement('div');bar.className='line98 '+(main?(v.seq===1?'parent98 principal99':'parent98'):'child98');tree.append(bar);
  bar.innerHTML='<div><b>'+esc(title)+'</b>'+esc(num)+'</div><div>'+esc(meta)+'</div><div></div><div></div>';
  if(v.file?.id){
  const btn=action('',()=>abrirAdjunto7(v.file,btn),'minor look98');

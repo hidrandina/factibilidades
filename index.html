@@ -458,7 +458,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V15.0</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V15.1</small>
  </div>
 </section>
 
@@ -474,7 +474,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
  <div class="meta"><div>Autor: Ing. Johnny Camacho Mori</div><b id="enlinea">Conectando…</b><strong id="cuenta"></strong></div>
 </header>
 <dialog id="menu6"><div class="head flex"><h2>Menú principal</h2><button class="end" onclick="menu6.close()">✕</button></div>
-<article><button id="home15" class="active11" hidden type="button" onclick="menu6.close();window.scrollTo(0,0)"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18"/></svg>Mi bandeja de trabajo<span id="counter15"></span></button><button class="active11" id="home11" onclick="menu6.close();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5H10L12 8H21V20H3Z"/></svg>Gestión de expedientes</button><div id="ops11"><b>ENVÍOS AL CONTRATISTA</b><button id="make11" onclick="menu6.close();envOpen11()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11L22 2L14 22L11 13ZM11 13L22 2"/></svg>Crear paquete</button><button id="hist11" onclick="menu6.close();envOpen11(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Consultar paquetes</button></div><div id="analytics13"><b>ANÁLISIS</b><button onclick="menu6.close();dashboard13('')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M8 16v-5m5 5V4m5 12V8"/></svg>Panel ejecutivo</button></div><b>HERRAMIENTAS</b><button id="refresh" onclick="menu6.close();reloadData()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 9A9 9 0 1 0 20 17M21 3V9H15"/></svg>Actualizar</button><button hidden id="backupBtn14" onclick="menu6.close();backup14()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>Copias de seguridad</button><button id="people" onclick="menu6.close();people()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21V18Q12 10 20 18V21Z"/></svg>Personal</button><div class="menuExit146"><button type="button" id="exitMenu146" onclick="salir6()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>Salir</button></div></article></dialog>
+<article><button class="active11" id="home11" onclick="bandeja15.show(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5H10L12 8H21V20H3Z"/></svg>Gestión de expedientes</button><button id="home15"  hidden type="button" onclick="bandeja15.show(true)"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18"/></svg>Mi bandeja de trabajo<span id="counter15"></span></button><div id="ops11"><b>ENVÍOS AL CONTRATISTA</b><button id="make11" onclick="menu6.close();envOpen11()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11L22 2L14 22L11 13ZM11 13L22 2"/></svg>Crear paquete</button><button id="hist11" onclick="menu6.close();envOpen11(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Consultar paquetes</button></div><div id="analytics13"><b>ANÁLISIS</b><button onclick="menu6.close();dashboard13('')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M8 16v-5m5 5V4m5 12V8"/></svg>Panel ejecutivo</button></div><b>HERRAMIENTAS</b><button id="refresh" onclick="menu6.close();reloadData()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 9A9 9 0 1 0 20 17M21 3V9H15"/></svg>Actualizar</button><button hidden id="backupBtn14" onclick="menu6.close();backup14()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>Copias de seguridad</button><button id="people" onclick="menu6.close();people()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21V18Q12 10 20 18V21Z"/></svg>Personal</button><div class="menuExit146"><button type="button" id="exitMenu146" onclick="salir6()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>Salir</button></div></article></dialog>
 <dialog id="exit146" class="ok911" aria-labelledby="exitTitle146" aria-describedby="exitText146">
 <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fbe7e5"/><path d="M23 14H15V38H23M22 26H37M31 20L37 26L31 32" fill="none" stroke="#a04445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <h2 id="exitTitle146">Cerrar sesión</h2>
@@ -523,7 +523,14 @@ dialog#exit146{width:min(400px,92vw);border-top-color:#a04445;padding:26px;text-
 #filters15 input,#filters15 select,#filters15 button{width:100%;height:42px;padding:8px 10px;min-width:0}
 #inbox15 td{overflow-wrap:anywhere;padding:13px 10px}
 #inbox15 td:nth-child(1){width:1%;white-space:nowrap}
-#inbox15 td:nth-child(6){white-space:nowrap}
+#inbox15 td[data-field="Derivación"]{white-space:nowrap}
+#inbox15 [hidden],#menu6 #counter15:empty{display:none!important}
+#inbox15:not([hidden]) ~ div:has(> #notice){display:none}
+#inbox15 .operations15 button{flex-shrink:0}
+#inbox15 td[data-field="Técnico responsable"]{text-align:left}
+@media(min-width:1151px){#inbox15 #filters15.team151{grid-template-columns:149px 149px minmax(150px,1fr) 155px minmax(158px,1fr) auto auto}}
+@media(min-width:801px) and (max-width:1150px){#inbox15 #filters15.team151{grid-template-columns:repeat(4,minmax(0,1fr))}#ownerBox151{grid-column:span 2}}
+@media(max-width:800px){#ownerBox151{grid-column:1/-1}}
 #inbox15 .operations15{display:flex;align-items:center;gap:6px}
 #inbox15 .operations15 button{padding:8px 10px;min-height:38px}
 #inbox15 .tag{white-space:nowrap}
@@ -576,10 +583,11 @@ dialog#exit146{width:min(400px,92vw);border-top-color:#a04445;padding:26px;text-
    <label>Fin de derivación<input id="to15" type="date"></label>
    <label>Búsqueda<input type="search" id="search15" placeholder="Expediente, solicitante, dirección, boleta o ficha"></label>
    <label>Tipo de trabajo<select id="type15"><option value="">Todos los trabajos</option><option value="1">Inspección</option><option value="2">Reinspección</option></select></label>
+   <label id="ownerBox151" hidden>Técnico responsable<select id="owner151"><option value="">Todos los técnicos</option></select></label>
    <button type="submit" class="primary" id="go15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Consultar</button>
    <button type="button" id="clear15">Limpiar</button>
   </form>
-  <div class="table"><table><thead><tr><th>Acciones</th><th>Expediente</th><th>Boleta asignada</th><th>Solicitante / Dirección</th><th>Trabajo</th><th>Derivación</th><th>Estado del trabajo</th></tr></thead><tbody id="jobs15"></tbody></table></div>
+  <div class="table"><table><thead><tr><th>Acciones</th><th>Expediente</th><th>Boleta asignada</th><th>Solicitante / Dirección</th><th>Trabajo</th><th id="techHead151">Técnico responsable</th><th>Derivación</th><th>Estado del trabajo</th></tr></thead><tbody id="jobs15"></tbody></table></div>
   <div class="flex foot" id="pages15"></div>
  </div>
  <p role="status" aria-live="polite" id="status15"></p>
@@ -1972,13 +1980,13 @@ function aplicar(v,nuevo){
  }
 
  if(!v||JSON.stringify(v.tipos)!==JSON.stringify(types))throw Error('Revisa la versión del formulario y del catálogo.');
- data=v;cabecera6(v);$('backupBtn14').hidden=$('people').hidden=!v.admin;$('content').hidden=false;
+ data=v;cabecera6(v);$('backupBtn14').hidden=$('people').hidden=!v.admin;$('content').hidden=!$('inbox15').hidden;
  if(nuevo)reset();else render();
 }
 function aviso(s,err=false){$('notice').textContent=s;$('notice').className=err?'err':''}
 async function reloadData(){
  if(busy)return;
- if(data.role==='Operador')return bandeja15.consultar($('update15'));
+ if(!$('inbox15').hidden)return bandeja15.consultar($('update15'));
  if(queried102)return consult102();
  const stop=progreso($('refresh'));
  try{aplicar(await gateway7('list',{inicio102:true}),false);aviso('Datos generales actualizados. Pulsa Consultar para ver expedientes.')}
@@ -2033,12 +2041,38 @@ const bandeja15=(()=>{
  const applicable=(x,k)=>!k||(k===2)===x.done;
  const icons=['M3 6h7l3 3h8v11H3z','M12 3a9 9 0 1 0 .01 0 M12 7v5l4 2','M12 3a9 9 0 1 0 .01 0 M8 12l3 3 5-6'];
  const svg=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+ const owner=$('owner151');
+ function choices(rows){
+  const old=owner.value;
+  const names=new Map((data.staff||[]).map(t=>[t.id,t.name]));
+  for(const j of rows)names.set(j.tech,j.responsable);
+  owner.options.length=1;
+  for(const [id,name] of [...names].sort((a,b)=>a[1].localeCompare(b[1],'es')))owner.add(new Option(name,id));
+  if(old&&!names.has(old))owner.add(new Option('Sin trabajos actuales',old));
+  owner.value=old
+ }
+ function show(open){
+  if(busy||!sesion7||(!open&&operator()))return;
+  $('menu6').close();window.scrollTo(0,0);
+  const entering=open&&area.hidden;
+  area.hidden=!open;$('content').hidden=open;
+  home.classList.toggle('active11',open);$('home11').classList.toggle('active11',!open);
+  if(entering){form.reset();filter={};mode15=1;page=0;consultar($('update15'))}
+ }
  function reset15(){
+  owner.options.length=1;home.classList.remove('active11');$('home11').classList.add('active11');
   area.hidden=home.hidden=true;$('home11').hidden=false;form.reset();jobs=[];mode15=1;filter={};page=0;dirty=loaded=false;
   for(const id of ['metrics15','jobs15','pages15','status15','who15','counter15'])$(id).textContent='';
  }
  function start(){
-  reset15();if(!operator())return;
+  reset15();home.hidden=false;
+  $('ownerBox151').hidden=$('techHead151').hidden=operator();
+  form.classList.toggle('team151',!operator());
+  if(!operator()){
+   $('who15').textContent='Inspecciones y reinspecciones del equipo de Hidrandina';
+   choices([]);return
+  }
+  home.classList.add('active11');
   area.hidden=home.hidden=false;$('home11').hidden=$('content').hidden=true;
   $('who15').textContent='Boletas derivadas a '+data.sesion.nombre+' · Hidrandina';
   const session=sesion7;
@@ -2046,7 +2080,7 @@ const bandeja15=(()=>{
  }
  function matching(x){
   const f=filter;
-  return (!f.from||x.when>=f.from)&&(!f.to||x.when<=f.to)&&(!f.kind||(x.order===1?'1':'2')===f.kind)&&
+  return (!f.tech||x.tech===f.tech)&&(!f.from||x.when>=f.from)&&(!f.to||x.when<=f.to)&&(!f.kind||(x.order===1?'1':'2')===f.kind)&&
     (!f.q||[x.exp,x.addr,x.name,...x.bills,...x.sheets].some(y=>norm(y).includes(f.q)));
  }
  function render15(){
@@ -2063,7 +2097,7 @@ const bandeja15=(()=>{
   page=Math.max(0,Math.min(page,Math.ceil(selected.length/10)-1));
   const first=page*10;
   if(!selected.length){
-   const c=body.insertRow().insertCell();c.colSpan=7;c.className='empty15';
+   const c=body.insertRow().insertCell();c.colSpan=operator()?7:8;c.className='empty15';
    c.textContent=loaded?'No hay trabajos para esta selección.':'Pulsa Consultar para obtener los trabajos.';
   }
   for(const x of selected.slice(first,first+10)){
@@ -2074,13 +2108,14 @@ const bandeja15=(()=>{
    }
    const tools=cell('');tools.className='operations15';
    const view=action('',()=>open15(x,false,view));view.title='Consultar '+x.exp;view.setAttribute('aria-label',view.title);view.innerHTML=svg(paths[0]);tools.append(view);
-   if(!x.done&&!x.review){
+   if(operator()&&!x.done&&!x.review){
     const save=action('',()=>open15(x,true,save),'primary');save.innerHTML=svg(paths[1])+'Registrar descargo';tools.append(save)
    }
    const link=action(x.exp,()=>open15(x,false,link),'link');cell('Expediente').append(link);
    cell('Boleta','<b>'+esc(x.num)+'</b><small>'+(x.seq===1?'Principal':'Adicional · Principal '+esc(x.principal))+'</small>');
    cell('Solicitante','<b>'+esc(x.name)+'</b><small>'+esc(x.addr)+'</small>');
    cell('Trabajo','<b>'+esc(label9(x))+'</b><small>'+esc(x.type)+'</small>');
+   if(!operator())cell('Técnico responsable',esc(x.responsable));
    cell('Derivación',esc(date(x.when)));
    cell('Estado','<span class="tag '+(x.done?'green':'amber')+'">'+(x.done?'Con descargo':x.review?'Revisar vínculo':'Pendiente')+'</span>'+(x.done?'<small>Ficha '+esc(x.sheet)+(x.result?' · Factible '+esc(x.result):'')+'</small>':''));
   }
@@ -2092,23 +2127,23 @@ const bandeja15=(()=>{
   }
  }
  async function consultar(btn){
-  if(busy||!operator()||!form.reportValidity())return;
+  if(busy||!sesion7||area.hidden||!form.reportValidity())return;
   const from=$('from15').value,to=$('to15').value;
   if(from&&to&&from>to){resultado911('Revisa las fechas','La fecha de fin debe ser igual o posterior a la de inicio.',true);return}
   const session=sesion7;
-  filter={from,to,kind:$('type15').value,q:norm($('search15').value.trim())};
+  filter={from,to,tech:operator()?'':owner.value,kind:$('type15').value,q:norm($('search15').value.trim())};
   jobs=[];loaded=false;page=0;render15();notice.textContent='Consultando tus asignaciones…';
   const stop=progreso(btn||$('go15'));
   try{
    const rows=await gateway7('bandeja15',{op:'list'});
    if(session!==sesion7)return;
    if(!Array.isArray(rows))throw Error('Verifica la versión de Apps Script.');
-   jobs=rows;loaded=true;notice.textContent='Los filtros de fecha corresponden a la derivación de la boleta.';
+   if(!operator())choices(rows);jobs=rows;loaded=true;notice.textContent='Los filtros de fecha corresponden a la derivación de la boleta.';
   }catch(e){if(session===sesion7){notice.textContent=e.message;resultado911('No se pudo consultar la bandeja',e.message,true)}}
   finally{stop();if(session===sesion7)render15()}
  }
  async function open15(x,edit,btn){
-  if(!operator()||busy)return;
+  if(!sesion7||area.hidden||busy||(edit&&!operator()))return;
   const session=sesion7,stop=progreso(btn);
   try{
    const row=await gateway7('bandeja15',{op:'detail',exp:x.exp,id:x.id});
@@ -2129,7 +2164,7 @@ const bandeja15=(()=>{
   const group=Array.from(box.querySelectorAll('.group92')).pop();
   if(!group)return;
   if(!x.done){
-   if(edit&&!x.review){
+   if(operator()&&edit&&!x.review){
     task='visit';
     $('title').textContent=(x.order===1?'Descargo de inspección':'Descargo de reinspección')+' · '+d.id;
     const v={billId:b.id,derivacion15:x.id,order:x.order,when:d.hoy15,who:'Hidrandina',person:data.sesion.nombre};
@@ -2153,7 +2188,7 @@ const bandeja15=(()=>{
    }else{
     const line=document.createElement('div');line.className='launch15';
     line.innerHTML='<b>'+esc(label9(x))+'</b><span>'+(x.review?'Solicita al administrador revisar el vínculo de la ficha con la derivación.':'Pendiente de descargo')+'</span>';
-    if(!x.review)line.append(action('Registrar descargo',()=>show15(true),'primary'));group.append(line)
+    if(operator()&&!x.review)line.append(action('Registrar descargo',()=>show15(true),'primary'));group.append(line)
    }
   }
   if(!dlg.open)dlg.showModal();box.scrollTop=0;
@@ -2164,9 +2199,10 @@ const bandeja15=(()=>{
   jobs=jobs.map(j=>j.id===x.id?{...j,done:true,sheet:v.num,result:v.result,sheets:[...j.sheets,v.num]}:j);
   render15();notice.textContent='Descargo registrado. Puedes revisarlo en Con descargo.';
  }
+ owner.onchange=()=>{if(!busy&&loaded){filter.tech=owner.value;page=0;render15()}};
  form.onsubmit=e=>{e.preventDefault();consultar()};
  $('clear15').onclick=()=>{if(busy)return;form.reset();filter={};mode15=1;page=0;render15()};
- return {start,consultar,reset:reset15,saved,dirty:()=>dirty&&!!d?.trabajo15&&task==='visit'};
+ return {start,show,consultar,reset:reset15,saved,dirty:()=>dirty&&!!d?.trabajo15&&task==='visit'};
 })();
 
 iniciar7();

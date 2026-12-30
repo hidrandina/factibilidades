@@ -121,7 +121,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V8.4</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -212,14 +212,14 @@ let k=types.indexOf(d.type);
 if(tech[k].some((x,i)=>k===9&&i<2?!conexiones.includes(d.t[i]):!ok(d.t[i])||!Number.isFinite(+d.t[i])||+d.t[i]<0||x.startsWith('Cajas')&&!Number.isInteger(+d.t[i])))return [0,k===9?'Selecciona ambas conexiones y completa las dos potencias en kW.':'Revisa los datos técnicos.'];
 for(let b of d.b){if(!ok(b.num)||!b.created||!b.received||b.created>b.received)return [1,'Revisa el número y las fechas de cada boleta.']}
 if(new Set(d.b.map(x=>norm(x.num.trim()))).size!==d.b.length)return [1,'Hay boletas repetidas en el expediente.'];
-for(let o of d.ins)if(!d.b.some(x=>x.num===o.boleta)||!ok(o.num)||!o.when||o.who==='Hidrandina'&&!o.person)return [2,'Revisa la boleta, la ficha, la fecha y el técnico.']}
+if(['new','edit'].includes(task)&&+d.t[k===5?1:k===9?3:0]>20&&!d.letters.length)return [0,'Agrega una carta UIA.'];
+}
 const paths=['M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12','M4 16L17 3L21 7L8 20L3 21ZM14 6L18 10','M14 21H4V3H14L19 8V12M14 3V8H19M8 12H12M8 16H11M18 15V21M15 18H21','M8 5H4V21H20V5H16M8 3H16V7H8ZM8 14L11 17L16 11'];
 const exempt=r=>r.type===types[3],waiting=r=>!exempt(r)&&r.b.length>r.ins.length;
 function rowHTML(r){
 let i=data.rows.indexOf(r),b=r.b[r.b.length-1],wait=waiting(r),na=exempt(r);
-let labels=['Consultar expediente','Editar datos y estado',wait?'Registra las fichas pendientes con el botón de inspección':'Agregar boleta',na?'No aplica':wait?(r.ins.length?'Registrar reinspección':'Registrar inspección'):'Agrega una boleta para la reinspección'];
-let act=(key)=>"openRow("+i+",'"+key+"')";
-let icons=['view','edit','bill','visit'].map((key,j)=>'<span title="'+labels[j]+'"><button aria-label="'+labels[j]+'" onclick="'+act(key)+'" '+((j===2&&wait||j===3&&!wait)?'disabled':'')+'><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[j]+'"/></svg></button></span>').join('');
+let labels=['Consultar','Editar','Adicionar','Derivar'];paths[2]='M12 4V20M4 12H20';paths[3]='M3 12H20M13 5L20 12L13 19';let act=(key)=>"openRow("+i+",'"+key+"')";
+let icons=['view','edit','bill','visit'].map((key,j)=>'<span title="'+labels[j]+'"><button aria-label="'+labels[j]+'" onclick="'+act(key)+'" '+((j===3&&(na||!b))?'disabled':'')+'><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[j]+'"/></svg></button></span>').join('');
 if(data.admin)icons+='<button class="danger" title="Eliminar" aria-label="Eliminar" onclick="'+act('remove')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>';
 let link=(key,v)=>'<button class="link" onclick="'+act(key)+'">'+v+'</button>';
 return '<td><div class="tools">'+icons+'</div></td><td>'+link('view',esc(r.id))+'</td><td><b>'+esc(r.name)+'</b><small>'+esc(r.addr)+'</small></td><td>'+r.type+'</td><td>'+(b?esc(b.num):'Sin boleta')+'<small>'+(b?date(b.received):'')+'</small></td><td>'+link('bills',r.b.length)+'</td><td>'+(na?'No aplica':link('visits',r.ins.length))+'</td><td><span class="tag '+(r.state===states[0]?'amber':'green')+'">'+r.state+'</span></td>'}
@@ -228,15 +228,15 @@ function opcionesEliminar(){
  const b=d.b[d.b.length-1],f=d.ins[d.ins.length-1];
  const g=block('Selecciona qué deseas eliminar');
  g.style.gridTemplateColumns='1fr';
- function opcion(text,kind,billId){
+ function opcion(text,kind,billId,visitId){
   g.append(action(text,()=>{
    const full=kind==='exp';
    const advertencia=full?'Se borrarán los datos del expediente, todas sus boletas, fichas y vínculos. Se conservará el historial.':
-   kind==='billFile'?'Se enviará el archivo a la papelera de Drive. La boleta seguirá registrada.':kind.endsWith('File')?'Se retirará solo el adjunto seleccionado.':'El expediente quedará Pendiente.';
+   kind==='billFile'?'Se enviará el archivo a la papelera de Drive. La boleta seguirá registrada.':kind.endsWith('File')?'Se retirará solo el adjunto seleccionado.':'Se actualizará el expediente.';
    $('bodyForm').textContent='';
    const h=block(text);h.style.gridTemplateColumns='1fr';
    h.append(advertencia+(['bill','billFile'].includes(kind)?'':' Los adjuntos afectados se enviarán a la papelera de Drive.'));
-   const p={id:d.id,rev:d.rev,kind,billId:billId||'',confirmacion:''};
+   const p={id:d.id,rev:d.rev,kind,visitId,billId:billId||'',confirmacion:''};
    if(full)h.append(field(p,'confirmacion','Escribe '+d.id+' para confirmar'));
    h.append(action('Confirmar eliminación',async()=>{
      if(busy)return;
@@ -250,23 +250,18 @@ function opcionesEliminar(){
    },'danger'));
   },'danger'));
  }
- d.b.forEach(x=>{
-   const y=d.ins.find(f=>f.billId===x.id);
-   if(y){
-     opcion('Eliminar inspección · Ficha '+y.num+' · Boleta '+x.num,'visit',x.id);
-     g.append('🔒 La boleta '+x.num+' y su archivo están protegidos mientras exista la inspección '+y.num+'.');
-   }else if(x.file){
-     g.append('🔒 Para eliminar la boleta '+x.num+', primero quita su archivo.');
-   }else opcion('Eliminar boleta · '+x.num,'bill',x.id);
-   if(!y && x.file)opcion('Quitar archivo de boleta '+x.num+' · '+x.file.name,'billFile',x.id);
-   if(y&&y.file)opcion('Quitar archivo de ficha '+y.num+' · '+y.file.name,'visitFile',x.id);
- });
- if(d.ins.length)g.append('🔒 Para eliminar el expediente completo, primero elimina sus inspecciones.');
- else if(d.b.some(x=>x.file))g.append('🔒 Para eliminar el expediente completo, primero quita los archivos de las boletas.');
- else opcion('Eliminar expediente completo · '+d.id+' · Boletas '+d.b.length+' · Fichas '+d.ins.length,'exp');
+ const k=types.indexOf(d.type);
+ for(const a of d.letters)if(d.letters.length===1&&+d.t[k===5?1:k===9?3:0]>20)text9(g,'Carta '+a.num+' protegida. Debe quedar al menos una carta UIA.');else opcion('Eliminar carta UIA · '+a.num,'letter',a.id);
+ for(const x of d.b){
+ const o=tail9(d.ins.filter(y=>y.billId===x.id));
+ if(o){opcion('Eliminar '+label9(o)+' · Ficha '+o.num+' · Boleta '+x.num,'visit',x.id,o.id);text9(g,'Boleta '+x.num+' y archivo protegidos por sus visitas.')}
+ else if(x.file)opcion('Quitar archivo de boleta '+x.num,'billFile',x.id);
+ else if(x===b&&x.seq>1)opcion('Eliminar boleta '+x.num+' y sus derivaciones','bill',x.id)
+ }
+ if(!d.ins.length&&d.b.length<=1&&!b?.file)opcion('Eliminar expediente, boleta inicial, cartas UIA y derivaciones','exp');
+ else text9(g,'Para eliminar el expediente retira las visitas, los archivos de boleta y las boletas adicionales.')
 }
-
-function people(){
+function people(){$('bodyForm').oninput=$('bodyForm').onchange=null;
  if(busy||!data.admin)return;
  $('title').textContent='Personal';warn('');$('nav').hidden=true;$('bodyForm').textContent='';
  $('save').hidden=true;$('save').previousElementSibling.textContent='Cerrar';
@@ -297,25 +292,127 @@ function personForm(i){
  field(d,'tech','Es técnico',['Sí','No']),field(d,'user','Es usuario',['Sí','No']));
  $('bodyForm').append('Para ingresar, habilita Es usuario y genera su clave desde Personal. El correo registrado se utiliza como nombre de usuario, sin iniciar sesión en Google.');g.querySelector('input').focus();
 }
-function openRow(i,key){
-if(busy)return;token=uuid();idx=i;task=key;warn('');let box=$('bodyForm');box.innerHTML='';$('nav').hidden=true;
-d=i<0?{id:'Número automático',type:types[0],state:states[0],t:[],b:[{}],ins:[]}:copiarDatos8(data.rows[i]);
-let titles={remove:'Eliminar',new:'Nuevo expediente',edit:'Editar expediente',view:'Consulta de expediente',bills:'Historial de boletas',visits:'Historial de inspecciones',staff:'Personal técnico',bill:'Agregar boleta',visit:d.ins?.length?'Registrar reinspección '+d.ins.length:'Registrar inspección'};
-$('title').textContent=titles[key]+(i===-2?'':' · '+d.id);let read=['view','bills','visits'].includes(key);$('save').hidden=read;$('save').textContent=key==='new'?'Registrar expediente':'Guardar cambios';$('save').previousElementSibling.textContent=read?'Cerrar':'Cancelar';
-if(i>=0)box.innerHTML='<div class="summary"><b>'+esc(d.name)+'</b> · '+d.type+' · '+d.state+'</div>';
-if(key==='new'||key==='edit')registration(key==='new');
-if(key==='bill'){if(waiting(d))return;d.b.push({});d.state=states[0];billForm()}
-if(key==='visit'){if(!waiting(d))return;visitForm()}
-if(key==='remove'){
- $('save').hidden=true;opcionesEliminar();
-}else if(read)historyPanel(key);
-dlg.showModal();box.scrollTop=0}
+const tail9=a=>a[a.length-1], label9=x=>x.order===1?'Inspección 1':'Reinspección '+(x.order-1);
+function file9(o,g,edit){
+ if(o.file?.id){const btn=action('Ver · '+o.file.name,()=>abrirAdjunto7(o.file,btn),'minor');g.append(btn)}
+ else if(edit)attach(o,g);
+}
+function text9(g,...v){const p=document.createElement('div');p.style.cssText='grid-column:1/-1;overflow-wrap:anywhere;white-space:pre-wrap';p.textContent=v.filter(Boolean).join(' · ');g.append(p)}
+function fields9(g,o,defs,edit){
+ if(edit)for(const [k,l,t='text',req=true] of defs)g.append(field(o,k,l,t,req));
+ else for(const [k,l,t] of defs)text9(g,l+' · '+(o[k]?(t==='date'?date(o[k]):o[k]):'—'))
+}
+const note9=['note','Comentario','area',false],num9=['num','N.º de boleta'],received9=['received','Fecha de recepción','date'];
+function letters9(){
+ const g=block('Cartas UIA · obligatorias para más de 20 kW'),add=action('+ Agregar carta',()=>{const o={};d.letters.push(o);one(o)});
+ g.append(add);
+ function one(o){
+ const h=document.createElement('div');h.className='grid';h.style.cssText='grid-column:1/-1;border-top:1px solid #ccc;padding-top:12px';g.insertBefore(h,add);
+ fields9(h,o,[['num','N.º de carta UIA'],['when','Fecha de emisión','date'],note9],true);file9(o,h,true);
+ if(!o.id)h.append(action('Descartar carta',()=>{d.letters.splice(d.letters.indexOf(o),1);h.remove()},'minor'))
+ }
+ d.letters.forEach(one);
+ const update=()=>{
+ const k=types.indexOf(d.type),high=+d.t[k===5?1:k===9?3:0]>20;
+ g.parentNode.hidden=!high&&!d.letters.length;
+ if(high&&!d.letters.length)add.click();
+ if(!high&&d.letters.length===1&&!Object.keys(d.letters[0]).length){d.letters=[];g.firstElementChild.remove();g.parentNode.hidden=true}
+ };
+ $('bodyForm').oninput=update;$('bodyForm').onchange=update;update()
+}
+function track9(b,g){
+ const a=tail9(b.history);if(!a){text9(g,'Sin derivación registrada');return}
+ text9(g,a.who,a.person,date(a.when),a.note);
+ g.append(action('Historial ('+b.history.length+')',()=>{
+ const z=document.createElement('dialog');z.style.cssText='width:min(640px,92vw);padding:24px;border:0;border-radius:16px';document.body.append(z);
+ z.append(action('Cerrar historial',()=>z.close()));
+ for(const x of b.history)text9(z,x.seq+'. '+x.who,x.person,date(x.when),x.note);
+ z.onclose=()=>z.remove();z.showModal()
+ }))
+}
+function detail9(edit){
+ if(!edit){
+ const g=block('Datos del expediente');
+ text9(g,d.name,d.addr,d.phone,d.mail,d.supply&&'Suministro '+d.supply,date(d.registered));
+ tech[types.indexOf(d.type)].forEach((l,i)=>text9(g,l,d.t[i]+''));
+ for(const a of d.letters){const h=block('Carta UIA · '+a.num);text9(h,date(a.when),a.note);file9(a,h,false)}
+ }
+ for(const b of d.b){
+ const g=block((b.seq===1?'Boleta inicial':'Boleta adicional')+' · '+b.num);
+ fields9(g,b,[num9,['created','Fecha de emisión','date'],received9,note9],edit);file9(b,g,edit);track9(b,g);
+ for(const o of d.ins.filter(x=>x.billId===b.id))visit9(o,b,edit)
+ }
+}
+function visit9(o,b,edit){
+ const h=block(label9(o)+' · Boleta '+b.num);
+ text9(h,o.who,o.person);
+ fields9(h,o,[['num','N.º de ficha'],['when','Fecha de inspección','date'],received9,['result','Factible',['','Sí','No']],note9],edit);file9(o,h,edit)
+}
+async function openRow(i,key){
+ if(busy)return;
+ let box=$('bodyForm');
+ if(i>=0){
+ const row=data.rows[i],btn=document.activeElement,stop=progreso(btn?.closest('#list button')||$('refresh'));aviso('Consultando expediente…');
+ try{d=await gateway7('detail',{id:row.id});aviso('')}catch(e){aviso(e.message,true);return}finally{stop()}
+ }else d={id:'Número automático',type:types[0],state:states[0],t:[],b:[{}],ins:[],letters:[]};
+ token=uuid();idx=i;task=key;warn('');box.innerHTML='';box.oninput=box.onchange=null;$('nav').hidden=true;
+ const titles={remove:'Eliminar',new:'Nuevo expediente',edit:'Editar expediente',view:'Consultar',bills:'Boletas',visits:'Inspecciones',bill:'Adicionar',visit:'Derivar'};
+ $('title').textContent=titles[key]+' · '+d.id;
+ const save=$('save'),b=tail9(d.b);
+ save.hidden=true;save.textContent='Guardar cambios';save.previousElementSibling.textContent='Cerrar';
+ if(i>=0)text9(box,d.name,d.addr,d.type,d.state);
+ if(key==='edit'||key==='new'){
+ save.hidden=false;registration(key==='new');if(key==='edit')detail9(true);else save.textContent='Registrar expediente'
+ }else if(key==='remove')opcionesEliminar();
+ else if(key==='bill'){
+ const g=block('¿Qué deseas adicionar?'),a=tail9(b?.history||[]),vis=d.ins.filter(x=>x.billId===b?.id);
+ const ab=action('+ Boleta',()=>{g.parentNode.remove();d.b.push({});billForm();save.hidden=false});
+ const av=action('+ Inspección o reinspección',()=>{g.parentNode.remove();task='visit';const o={billId:b.id,order:vis.length+1,who:a.who,person:a.person};d.ins.push(o);visit9(o,b,true);save.hidden=false});
+ ab.disabled=!!b&&!exempt(d)&&!vis.length;av.disabled=!a||exempt(d);g.append(ab,av);
+ if(ab.disabled)text9(g,'Primero registra la inspección de la última boleta.');
+ if(!a&&b&&!exempt(d))text9(g,'Deriva la última boleta antes de registrar la visita.');
+ detail9(false)
+ }else if(key==='visit'){
+ task='assign';save.hidden=false;save.textContent='Guardar derivación';
+ const o=d.assignment={when:new Date().toLocaleDateString('sv-SE',{timeZone:'America/Lima'}),who:'Contratista',tech:''};
+ const g=block('Derivar última boleta · '+b.num),who=field(o,'who','Ejecutor',['Contratista','Hidrandina']),person=field(o,'tech','Técnico',['',...data.staff.map(x=>x.id)]);
+ data.staff.forEach((x,j)=>Object.assign(person.lastChild.options[j+1],{text:x.name,value:x.id}));
+ who.lastChild.onchange=()=>{o.who=who.lastChild.value;person.hidden=person.lastChild.disabled=o.who!=='Hidrandina'};who.lastChild.onchange();
+ g.append(who,person,field(o,'when','Fecha de derivación','date'),field(o,'note','Comentario','area',false));
+ for(const x of d.b){const h=block('Boleta '+x.num+(x===b?'':' · Solo consulta'));text9(h,date(x.created),x.note);file9(x,h,false);track9(x,h)}
+ }else detail9(false);
+ if(key!=='new'&&key!=='remove'){
+ for(const f of box.querySelectorAll('fieldset')){
+ const legend=f.querySelector('legend'),grid=f.querySelector('.grid');
+ if(!legend||!grid)continue;
+ const toggle=action('−',()=>{grid.hidden=!grid.hidden;grid.style.display=grid.hidden?'none':'';toggle.textContent=grid.hidden?'+':'−'},'minor');
+ toggle.setAttribute('aria-label','Mostrar u ocultar '+legend.textContent);toggle.style.cssText='margin-left:10px;min-height:28px;padding:1px 9px';legend.append(toggle)
+ }}
+ dlg.showModal();box.scrollTop=0
+}
+async function pack9(o){
+ const x={...o};delete x.file;delete x.history;if(o.file instanceof File)x.upload=await adjunto(o.file);return x
+}
+async function solicitud(){
+ const p={op:task,token,id:d.id,rev:d.rev,state:d.state};
+ if(task==='person')p.info=d;
+ if(task==='assign')p.item=d.assignment;
+ if(task==='new'||task==='edit'){
+ p.info={};for(const k of ['type','name','addr','supply','mail','phone','t'])p.info[k]=d[k]??'';
+ p.letters=await Promise.all(d.letters.map(pack9))
+ }
+ if(task==='edit'){p.b=await Promise.all(d.b.map(pack9));p.visits=await Promise.all(d.ins.map(pack9))}
+ if(task==='bill'||task==='new'){p.item=await pack9(tail9(d.b));p.file=p.item.upload;delete p.item.upload}
+ if(task==='visit')p.item=await pack9(tail9(d.ins));
+ return p
+}
 function registration(fresh){
 let g=block(fresh?'Datos del solicitante · Pendiente':'Datos del expediente');g.classList.add('newgrid');
 let type=field(d,'type','Petitorio',types);g.append(type,field(d,'name','Solicitante o razón social'),field(d,'addr','Dirección'),field(d,'supply','Suministro de referencia','text',false),field(d,'phone','Teléfono','tel',false),field(d,'mail','Correo electrónico','email',false));
-if(!fresh)g.append(field(d,'state','Estado del expediente',states));
+const st=field(d,'state','Estado del expediente',states);
+ if(!fresh)g.append(st);
 let h=block('Datos técnicos');h.classList.add('newgrid');
-function technical(){h.innerHTML='';let k=types.indexOf(d.type);h.parentNode.hidden=!tech[k].length;h.classList.toggle('newgrid',k!==9);
+function technical(){st.hidden=st.lastChild.disabled=!exempt(d);h.innerHTML='';let k=types.indexOf(d.type);h.parentNode.hidden=!tech[k].length;h.classList.toggle('newgrid',k!==9);
 tech[k].forEach((x,i)=>{
 const select=k===9&&i<2;
 const label=field(d.t,i,x,select?['',...conexiones]:'number');
@@ -323,34 +420,11 @@ if(select){
  const first=label.lastChild.options[0];first.value='';first.text='Selecciona una conexión';first.disabled=true;
 }
 h.append(label)})}
-type.lastChild.oninput=null;type.lastChild.onchange=e=>{if((e.target.value===types[3]&&d.ins.length)||(exempt(d)&&d.b.length>1)){e.target.value=d.type;return warn('El petitorio es incompatible con el historial registrado.')}if(d.t.some(x=>String(x??'').trim())&&!confirm('¿Cambiar el petitorio y limpiar sus datos técnicos?')){e.target.value=d.type;return}d.type=e.target.value;d.t=[];technical();warn('')};technical();if(fresh)billForm()}
+type.lastChild.oninput=null;type.lastChild.onchange=e=>{if((e.target.value===types[3]&&d.ins.length)||(exempt(d)&&d.b.length>1)){e.target.value=d.type;return warn('El petitorio es incompatible con el historial registrado.')}if(d.t.some(x=>String(x??'').trim())&&!confirm('¿Cambiar el petitorio y limpiar sus datos técnicos?')){e.target.value=d.type;return}d.type=e.target.value;d.t=[];technical();warn('')};technical();letters9();if(fresh)billForm()}
 function billForm(){
-let o=d.b[d.b.length-1],g=block(d.b.length===1?'Primera boleta':exempt(d)?'Boleta adicional':'Boleta para reinspección '+d.b[d.b.length-2].seq);
-g.classList.add('newgrid');g.append(field(o,'num','N.º de boleta'),field(o,'created','Fecha de creación','date'),field(o,'received','Fecha de recepción','date'));attach(o,g);g.lastChild.classList.add('wide');
+let o=d.b[d.b.length-1],g=block(d.b.length===1?'Primera boleta':exempt(d)?'Boleta adicional':'Boleta adicional');
+g.classList.add('newgrid');g.append(field(o,'num','N.º de boleta'),field(o,'created','Fecha de emisión','date'),field(o,'received','Fecha de recepción','date'),field(o,'note','Comentario','area',false));attach(o,g);g.lastChild.classList.add('wide');
 if(d.b.length>1)g.parentNode.after(Object.assign(document.createElement('p'),{textContent:'Al guardar, el expediente quedará Pendiente.'}))}
-function visitForm(){
-const pendientes=d.b.filter(x=>!d.ins.some(y=>y.billId===x.id));
-let b=pendientes[0],o={billId:b.id,boleta:b.num,who:'Hidrandina'};d.ins.push(o);
-$('title').textContent='Registrar ficha · '+d.id;
-let g=block('Inspección por boleta'),who=field(o,'who','Ejecutor',['Hidrandina','Contratista']),person=field(o,'person','Técnico',['']);
-
-const l=document.createElement('label'),sel=document.createElement('select');
-l.textContent='Boleta pendiente · Recepción *';
-pendientes.forEach(x=>sel.append(new Option(x.num+' · '+date(x.received)+(x.seq===1?' · Inspección':' · Reinspección'),x.id)));
-sel.onchange=()=>{b=pendientes.find(x=>x.id===sel.value);o.billId=b.id;o.boleta=b.num;warn('')};
-l.append(sel);g.append(l);
-data.staff.forEach(x=>person.lastChild.append(new Option(x.name,x.id)));
-if(!data.staff.length)person.append(data.admin?'Primero registra al técnico desde Personal.':'Solicita al administrador que registre al técnico.');
-who.lastChild.onchange=e=>{o.who=e.target.value;person.hidden=o.who!=='Hidrandina';if(person.hidden){o.person='';person.lastChild.value=''}};
-g.append(field(o,'num','N.º de ficha'),field(o,'when','Fecha de inspección','date'),who,person,field(o,'note','Comentario de la ficha','area',false));attach(o,g);g.append(field(d,'state','Estado del expediente',states))}
-function historyPanel(key){
-function info(title,pairs,o){
-let g=block(title);g.classList.add('newgrid');for(let [k,v] of pairs){let div=document.createElement('div');div.className='read';div.innerHTML='<small>'+esc(k)+'</small>'+esc(v||v===0?v:'—');g.append(div)}
-if(o){if(!o.file)g.append('Sin archivo');else{const btn=action('Ver · '+o.file.name,()=>abrirAdjunto7(o.file,btn),'minor');g.append(btn)}}}
-if(key==='view')info('Datos del expediente',[['Registro',date(d.registered)],['Dirección',d.addr],['Suministro de referencia',d.supply],['Correo',d.mail],['Teléfono',d.phone],...tech[types.indexOf(d.type)].map((k,i)=>[k,d.t[i]])]);
-if(key!=='visits')d.b.forEach((b,j)=>info(b.seq>1?(exempt(d)?'Boleta adicional ':'Boleta de reinspección ')+(b.seq-1):'Boleta inicial',[['N.º de boleta',b.num],['Creación',date(b.created)],['Recepción',date(b.received)]],b));
-if(key!=='bills'){d.ins.forEach((o,j)=>info(o.seq>1?'Reinspección '+(o.seq-1):'Inspección inicial',[['Boleta',o.boleta],['Ficha',o.num],['Fecha',date(o.when)],['Ejecutor',o.who],['Técnico',o.person],['Comentario',o.note]],o));if(exempt(d))$('bodyForm').append('Inspección no aplicable.');else if(waiting(d))$('bodyForm').append('Boletas sin ficha · '+d.b.filter(x=>!d.ins.some(y=>y.billId===x.id)).map(x=>x.num).join(', '))}}
-
 function uuid(){
  const a=crypto.getRandomValues(new Uint8Array(16));
  a[6]=a[6]&15|64;a[8]=a[8]&63|128;
@@ -593,10 +667,10 @@ async function abrirAdjunto7(f,btn){
 }
 function progreso(btn){
  busy=true;
- const txt=btn.textContent;btn.textContent='Procesando…';btn.classList.add('busy');
+ const old9=btn.innerHTML,txt=btn.textContent;btn.textContent='Procesando…';btn.classList.add('busy');
  const elements=Array.from(document.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)'));
  elements.forEach(el=>el.disabled=true);
- return ()=>{busy=false;btn.textContent=txt;btn.classList.remove('busy');elements.forEach(el=>el.disabled=false)};
+ return ()=>{busy=false;btn.innerHTML=old9;btn.classList.remove('busy');elements.forEach(el=>el.disabled=false)};
 }
 function cabecera6(v){
  const ses=v.sesion;
@@ -605,6 +679,13 @@ function cabecera6(v){
  $('settings6').hidden=!v.admin;
 }
 function aplicar(v,nuevo){
+ if(v?.changed){
+ const i=data.rows.findIndex(r=>r.id===v.changed);
+ if(i>=0){if(v.row)data.rows[i]=v.row;else data.rows.splice(i,1)}
+ else if(v.row)data.rows.unshift(v.row);
+ v=data;
+ }
+
  if(!v||JSON.stringify(v.tipos)!==JSON.stringify(types))throw Error('Revisa la versión del formulario y del catálogo.');
  data=v;cabecera6(v);$('people').hidden=!v.admin;$('content').hidden=false;
  if(nuevo)reset();else render();
@@ -626,30 +707,14 @@ function adjunto(f){
   reader.readAsDataURL(f);
  });
 }
-async function solicitud(){
- const p={op:task,token};
- if(task==='person'){p.info=d;return p}
- if(task!=='new'){p.id=d.id;p.rev=d.rev}
- p.state=d.state;
- if(task==='new'||task==='edit'){
-  p.info={};for(let k of ['type','name','addr','supply','mail','phone','t'])p.info[k]=d[k]??'';
- }
- if(task==='bill'||task==='visit'||task==='new'){
-  const b=d.b[d.b.length-1], visit=task==='visit';
-  const item=visit?d.ins[d.ins.length-1]:b;
-  p.item=visit?{billId:item.billId,num:item.num,when:item.when,who:item.who,person:item.person||'',note:item.note||''}:
-    {num:b.num,created:b.created,received:b.received};
-  if(item.file)p.file=await adjunto(item.file);
- }
- return p;
-}
 $('form').onsubmit=async e=>{
 e.preventDefault();if($('save').hidden||$('save').disabled)return;
 let error=valid();if(error)return warn(error[1]);
-if(idx!==-2){
-for(let j=0;j<d.ins.length;j++){let o=d.ins[j];const ref=d.b.find(x=>x.id===o.billId);if(!ref||o.when<ref.received)return warn('La ficha debe corresponder a su boleta y tener fecha igual o posterior a la recepción.')}
-if(task==='bill'&&d.b.length>1&&d.b[d.b.length-1].received<(d.ins.length?d.ins[d.ins.length-1].when:d.b[d.b.length-2].received))return warn('La recepción no puede ser anterior al último registro.')}
-
+for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.grid[hidden]');if(grid)grid.parentNode.querySelector('legend button')?.click()}
+ if(!e.target.reportValidity())return;
+ if(task==='assign'&&d.assignment.who==='Hidrandina'&&!d.assignment.tech)return warn('Selecciona un técnico habilitado en Personal.');
+ if((task==='new'||task==='edit')&&d.letters.some(a=>!a.file))return warn('Adjunta un archivo para cada carta UIA.');
+ 
  warn('');const stop=progreso($('save'));
  try{
   const resp=await servicio(await solicitud());

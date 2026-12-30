@@ -105,7 +105,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
 #bodyForm .intro92{margin:0 0 16px;color:#526771;overflow-wrap:anywhere}
 .intro92>div:first-child{font-weight:700;font-size:18px;color:#103f40}
 .group92{border:1px solid #bfd6d2;border-radius:12px;overflow:hidden;background:white;margin:14px 0}
-.row92{display:grid;grid-template-columns:1.15fr 1.25fr .78fr 1.15fr;gap:6px 14px;padding:15px 18px 15px 54px;align-items:center;overflow-wrap:anywhere;position:relative}
+.row92{display:grid;grid-template-columns:1.15fr 1.25fr 48px 1.55fr;gap:6px 14px;padding:15px 18px 15px 54px;align-items:center;overflow-wrap:anywhere;position:relative}
 .parent92{background:#e3f2ef;color:#0b4642;padding-left:18px;border-left:4px solid #007364}
 .parent92 .name92{padding-left:32px}
 .child92+.child92{border-top:1px solid #e5ebec}
@@ -130,6 +130,16 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
 .row92.compactUIA{padding-top:10px;padding-bottom:10px}
 .compactUIA .note92{grid-column:auto}
 @media(max-width:780px){.compactUIA .link92:last-child{grid-column:1/-1}}
+
+#bodyForm .row92 button.lupa94{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+#bodyForm .row92 .lupa94:hover{background:#eaf4ff}
+#bodyForm .row92 .lupa94.busy{font-size:0;gap:0;background:#1559ac}
+@media(max-width:780px){
+ #bodyForm .row92 button.lupa94{width:44px;height:44px}
+ .row92.compactUIA{grid-template-columns:48px 1fr 1fr}
+ .compactUIA .name92{grid-column:1/3}
+ .compactUIA .note92{grid-column:2/-1}
+}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -149,7 +159,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.3</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.4</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -273,7 +283,11 @@ function cascade92(remove,op){
  const name=el(row,'name92');el(name,'',title);el(name,'num92',num);
  const meta=el(row,'meta92');el(meta,'',day);if(extra)el(meta,'sub92',extra);
  const link=el(row,'link92');
- if(v.file){const btn=action('Ver archivo',()=>abrirAdjunto7(v.file,btn),'minor');btn.title=v.file.name;link.append(btn)}else el(link,'sub92','Sin archivo');
+ if(v.file){const btn=action('',()=>abrirAdjunto7(v.file,btn),'minor lupa94');
+  btn.title='Ver archivo · '+(v.file.name||title);
+  btn.setAttribute('aria-label','Ver archivo de '+title+' '+num);
+  btn.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>';
+  link.append(btn)}else el(link,'sub92','Sin archivo');
  const end=el(row,'end92');
  if(v.note)el(row,'note92',v.note);
  return end

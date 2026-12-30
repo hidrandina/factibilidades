@@ -458,7 +458,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V15.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V15.2</small>
  </div>
 </section>
 
@@ -555,7 +555,6 @@ dialog#exit146{width:min(400px,92vw);border-top-color:#a04445;padding:26px;text-
  #inbox15 #filters15{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
  #filters15 label:nth-child(3),#filters15 label:nth-child(4){grid-column:1/-1}
  #inbox15 .flex:first-child{flex-wrap:wrap;gap:6px}
- #inbox15 #update15{font-size:12px;padding:7px 9px}
  #inbox15 #metrics15 button{display:block;font-size:12px;min-width:0}
  #inbox15 #metrics15 b{display:block}
  #inbox15 #metrics15 .icon{display:none}
@@ -575,16 +574,16 @@ dialog#exit146{width:min(400px,92vw);border-top-color:#a04445;padding:26px;text-
 </style>
 <main hidden id="inbox15">
  <div class="flex"><div><h1>Mi bandeja de trabajo</h1><p id="who15"></p></div>
- <button class="end" id="update15" onclick="bandeja15.consultar(this)"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 9A9 9 0 1 0 20 17M21 3V9H15"/></svg>Actualizar</button></div>
+</div>
  <div id="metrics15" class="cards" aria-label="Trabajos asignados"></div>
  <div class="panel">
   <form id="filters15" role="search">
-   <label>Inicio de derivación<input id="from15" type="date"></label>
-   <label>Fin de derivación<input id="to15" type="date"></label>
+   <label>Fecha de inicio<input id="from15" type="date"></label>
+   <label>Fecha de fin<input id="to15" type="date"></label>
    <label>Búsqueda<input type="search" id="search15" placeholder="Expediente, solicitante, dirección, boleta o ficha"></label>
    <label>Tipo de trabajo<select id="type15"><option value="">Todos los trabajos</option><option value="1">Inspección</option><option value="2">Reinspección</option></select></label>
    <label id="ownerBox151" hidden>Técnico responsable<select id="owner151"><option value="">Todos los técnicos</option></select></label>
-   <button type="submit" class="primary" id="go15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Consultar</button>
+   <button type="button" class="primary" id="go15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Consultar</button>
    <button type="button" id="clear15">Limpiar</button>
   </form>
   <div class="table"><table><thead><tr><th>Acciones</th><th>Expediente</th><th>Boleta asignada</th><th>Solicitante / Dirección</th><th>Trabajo</th><th id="techHead151">Técnico responsable</th><th>Derivación</th><th>Estado del trabajo</th></tr></thead><tbody id="jobs15"></tbody></table></div>
@@ -1986,7 +1985,7 @@ function aplicar(v,nuevo){
 function aviso(s,err=false){$('notice').textContent=s;$('notice').className=err?'err':''}
 async function reloadData(){
  if(busy)return;
- if(!$('inbox15').hidden)return bandeja15.consultar($('update15'));
+ if(!$('inbox15').hidden)return;
  if(queried102)return consult102();
  const stop=progreso($('refresh'));
  try{aplicar(await gateway7('list',{inicio102:true}),false);aviso('Datos generales actualizados. Pulsa Consultar para ver expedientes.')}
@@ -2057,10 +2056,11 @@ const bandeja15=(()=>{
   const entering=open&&area.hidden;
   area.hidden=!open;$('content').hidden=open;
   home.classList.toggle('active11',open);$('home11').classList.toggle('active11',!open);
-  if(entering){form.reset();filter={};mode15=1;page=0;consultar($('update15'))}
+  $('refresh').hidden=open;
+  if(entering)clear152()
  }
  function reset15(){
-  owner.options.length=1;home.classList.remove('active11');$('home11').classList.add('active11');
+  $('refresh').hidden=false;owner.options.length=1;home.classList.remove('active11');$('home11').classList.add('active11');
   area.hidden=home.hidden=true;$('home11').hidden=false;form.reset();jobs=[];mode15=1;filter={};page=0;dirty=loaded=false;
   for(const id of ['metrics15','jobs15','pages15','status15','who15','counter15'])$(id).textContent='';
  }
@@ -2075,8 +2075,7 @@ const bandeja15=(()=>{
   home.classList.add('active11');
   area.hidden=home.hidden=false;$('home11').hidden=$('content').hidden=true;
   $('who15').textContent='Boletas derivadas a '+data.sesion.nombre+' · Hidrandina';
-  const session=sesion7;
-  setTimeout(()=>{if(operator()&&sesion7===session)consultar($('update15'))},0)
+  $('refresh').hidden=true;clear152()
  }
  function matching(x){
   const f=filter;
@@ -2086,7 +2085,7 @@ const bandeja15=(()=>{
  function render15(){
   const cards=$('metrics15'),body=$('jobs15'),pages=$('pages15');
   cards.textContent=body.textContent=pages.textContent='';
-  $('counter15').textContent=loaded?String(jobs.filter(x=>!x.done).length):'…';
+  $('counter15').textContent=loaded?String(jobs.filter(x=>!x.done).length):'';
   const filtered=jobs.filter(matching);
   ['Asignadas','Pendientes','Con descargo'].forEach((title,k)=>{
    const btn=action('',()=>{if(!busy){mode15=k;page=0;render15()}},mode15===k?'active':'');
@@ -2126,14 +2125,14 @@ const bandeja15=(()=>{
    prev.disabled=page===0;next.disabled=first+10>=selected.length;pages.append(prev,next)
   }
  }
- async function consultar(btn){
+ async function consultar(){
   if(busy||!sesion7||area.hidden||!form.reportValidity())return;
   const from=$('from15').value,to=$('to15').value;
   if(from&&to&&from>to){resultado911('Revisa las fechas','La fecha de fin debe ser igual o posterior a la de inicio.',true);return}
   const session=sesion7;
   filter={from,to,tech:operator()?'':owner.value,kind:$('type15').value,q:norm($('search15').value.trim())};
   jobs=[];loaded=false;page=0;render15();notice.textContent='Consultando tus asignaciones…';
-  const stop=progreso(btn||$('go15'));
+  const stop=progreso($('go15'));
   try{
    const rows=await gateway7('bandeja15',{op:'list'});
    if(session!==sesion7)return;
@@ -2148,7 +2147,7 @@ const bandeja15=(()=>{
   try{
    const row=await gateway7('bandeja15',{op:'detail',exp:x.exp,id:x.id});
    if(session!==sesion7)return;
-   if(!row?.trabajo15||row.trabajo15.id!==x.id)throw Error('Actualiza la bandeja y vuelve a intentarlo.');
+   if(!row?.trabajo15||row.trabajo15.id!==x.id)throw Error('Pulsa Consultar y vuelve a intentarlo.');
    d=row;token=uuid();idx=-1;
    jobs=jobs.map(j=>j.id===x.id?row.trabajo15:j);
   }catch(e){if(session===sesion7)resultado911('No se pudo abrir el trabajo',e.message,true);return}
@@ -2199,10 +2198,15 @@ const bandeja15=(()=>{
   jobs=jobs.map(j=>j.id===x.id?{...j,done:true,sheet:v.num,result:v.result,sheets:[...j.sheets,v.num]}:j);
   render15();notice.textContent='Descargo registrado. Puedes revisarlo en Con descargo.';
  }
- owner.onchange=()=>{if(!busy&&loaded){filter.tech=owner.value;page=0;render15()}};
- form.onsubmit=e=>{e.preventDefault();consultar()};
- $('clear15').onclick=()=>{if(busy)return;form.reset();filter={};mode15=1;page=0;render15()};
- return {start,show,consultar,reset:reset15,saved,dirty:()=>dirty&&!!d?.trabajo15&&task==='visit'};
+ function clear152(){
+  form.reset();owner.value='';jobs=[];filter={};loaded=false;mode15=operator()?1:0;page=0;
+  notice.textContent='Las fechas corresponden a la derivación. Déjalas vacías para consultar todos los períodos.';
+  render15()
+ }
+ form.onsubmit=e=>e.preventDefault();
+ $('go15').onclick=consultar;
+ $('clear15').onclick=()=>{if(!busy)clear152()};
+ return {start,show,reset:reset15,saved,dirty:()=>dirty&&!!d?.trabajo15&&task==='visit'};
 })();
 
 iniciar7();

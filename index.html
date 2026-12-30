@@ -303,6 +303,28 @@ dialog.ok911.warning911{border-color:#a26108}
 .pass10{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px}
 #nuevo[hidden],#people[hidden],#settings6[hidden]{display:none!important}
 @media(max-width:680px){#form .grid10,.pass10{grid-template-columns:1fr}}
+#bodyForm .pt101{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#bodyForm .pt101 input{min-width:0;flex:1}
+.pt101 button{flex:none}
+.pl101{border:1px solid #cddfdd;border-radius:12px;overflow:hidden;background:white}
+.pr101{display:grid;grid-template-columns:1.35fr 1fr 1fr 78px 158px;align-items:center;gap:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.pr101+.pr101{border-top:1px solid #dbe7e6}
+.pr101 small{display:block;color:#526671;font-size:13px}
+.ph101{background:#e4f1ef;font-weight:700;color:#124743}
+.pa101{display:flex;gap:6px}
+#form .pa101 button{font-size:13px;min-height:36px;padding:7px 9px;justify-content:center}
+.badge101{background:#eef1f4;color:#535f69;border-radius:20px;padding:4px 9px;font-size:12px;justify-self:start;font-weight:600}
+.active101{background:#dcf5e9;color:#006550}
+.pl101>div:not(.pr101){padding:14px}
+@media(max-width:780px){
+.pr101{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px}
+.ph101{display:none}
+.pr101>span:nth-child(2){grid-column:1;grid-row:2;color:#526671}
+.pr101>span:nth-child(3){grid-column:2;grid-row:1}
+.pa101{grid-column:1/-1;margin-top:6px}
+#form .pa101 button{flex:1;min-height:40px}
+}
+#form .pa101 button.minor{color:#125a89;background:#eef6fd;border-color:#c6deef}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -322,7 +344,7 @@ dialog.ok911.warning911{border-color:#a26108}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V10.0</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V10.1</small>
  </div>
 </section>
 
@@ -556,22 +578,42 @@ function opcionesEliminar(){
   },'danger'));
  }
 }
-function people(){$('bodyForm').oninput=$('bodyForm').onchange=null;
+function people(){
  if(busy||!data.admin)return;
- $('title').textContent='Personal';warn('');$('nav').hidden=true;$('bodyForm').textContent='';
+ const box=$('bodyForm');box.oninput=box.onchange=null;
+ task='people';d={};$('title').textContent='Personal';warn('');$('nav').hidden=true;box.textContent='';
  $('save').hidden=true;$('save').previousElementSibling.textContent='Cerrar';
- $('bodyForm').append(action('＋ Agregar persona',()=>personForm(-1),'primary'));
- const list=block('Técnicos y usuarios');list.id='personList';
- if(!data.personas.length)list.textContent='Agrega un técnico para asignarle inspecciones de Hidrandina.';
+ const top=document.createElement('div');top.className='pt101';
+ top.innerHTML='<input type="search" aria-label="Buscar personal" placeholder="Buscar por nombre, cargo o usuario…">';
+ top.append(action('＋ Nuevo',()=>personForm(-1),'primary'));box.append(top);
+ const list=document.createElement('div');list.className='pl101';box.append(list);
+ function draw(){
+ const q=norm(top.firstChild.value.trim());
+ list.innerHTML='<div class="pr101 ph101"><span>Nombre y cargo</span><span>Usuario</span><span>Perfil</span><span>Estado</span><span>Acciones</span></div>';
  data.personas.forEach((o,i)=>{
-   const btn=action(o.name,()=>personForm(i));
-   const tag=document.createElement('small');
-   tag.textContent=[o.login,o.role,o.status].join(' · ');
-   btn.append(tag);
-   const entry=document.createElement('div');entry.className='person-entry7';entry.append(btn);
-   list.append(entry);
+ if(q&&!norm([o.name,o.cargo,o.login,o.role].join(' ')).includes(q))return;
+ const row=document.createElement('div');row.className='pr101';
+ row.innerHTML='<div><b>'+esc(o.name)+'</b><small>'+esc(o.cargo||'Sin cargo registrado')+'</small></div><span>'+esc(o.login)+'</span><span>'+esc(o.role)+'</span><span class="badge101 '+(o.status==='Activo'?'active101':'')+'">'+esc(o.status)+'</span><div class="pa101"></div>';
+ const edit=action('Editar',()=>personForm(i),'minor'),del=action('Eliminar',()=>remove101(o,del),'danger');
+ edit.setAttribute('aria-label','Editar a '+o.name);del.setAttribute('aria-label','Eliminar a '+o.name);
+ if(o.login==='jcamachom'||o.id===data.sesion.id){del.disabled=true;del.title='Cuenta protegida';del.textContent='Protegida'}
+ row.lastChild.append(edit,del);list.append(row);
  });
- dlg.showModal();
+ if(list.children.length===1)text9(list,'No se encontraron personas.');
+ }
+ top.firstChild.oninput=draw;draw();box.scrollTop=0;
+ if(!dlg.open)dlg.showModal()
+}
+async function remove101(o,btn){
+ if(busy||!data.admin)return;
+ if(!await modal98('Eliminar persona','<b>'+esc(o.name)+'</b> · '+esc(o.login)+'<p>Se eliminarán el registro y su acceso al sistema. Si tiene actividad vinculada, se conservará el registro.</p>','Eliminar persona'))return;
+ const stop=progreso(btn);warn('');let ok=false;
+ try{
+ const res=await servicio({op:'person',remove101:true,token:uuid(),info:{id:o.id,rev:o.rev}});
+ aplicar(res.data,false);ok=true
+ }catch(e){warn(e.message||'No se pudo eliminar el registro.')}
+ finally{stop()}
+ if(ok){people();resultado911('Persona eliminada',o.name+' · '+o.login)}
 }
 function personForm(i){
  idx=-2;task='person';token=uuid();warn('');
@@ -657,6 +699,7 @@ function visit9(o,b,edit){
 let edit97=null;
 async function cerrar97(){
  if(busy)return;
+ if(task==='person'){people();return}
  if(task==='assign'&&dirty98&&!await modal98('Cambios sin guardar','¿Deseas descartar los cambios de esta derivación?','Descartar cambios'))return;
  if(task==='edit'&&edit97?.dirty&&!confirm('Hay cambios sin guardar. ¿Deseas descartarlos y cerrar el expediente?'))return;
  dlg.close()
@@ -759,7 +802,7 @@ function modal98(title,content,yes=''){
  z.innerHTML='<div class="head flex"><h2>'+esc(title)+'</h2></div><article>'+content+'</article><footer class="flex"></footer>';
  const f=z.lastChild;
  f.append(action(yes?'Cancelar':'Volver',()=>z.close(),'end'));
- if(yes)f.append(action(yes,()=>z.close('ok'),'primary'));
+ if(yes)f.append(action(yes,()=>z.close('ok'),yes==='Eliminar persona'?'danger':'primary'));
  z.onclose=()=>{z.remove();resolve(z.returnValue==='ok')};
  document.body.append(z);z.showModal()
  })
@@ -1214,8 +1257,8 @@ for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.g
  warn('');const stop=progreso($('save'));
  try{
   const resp=await servicio(await solicitud());
-  aplicar(resp.data,task==='new');dlg.close();
-  aviso('');guardado911(resp);
+  aplicar(resp.data,task==='new');if(task!=='person')dlg.close();
+  aviso('');guardado911(resp);if(task==='person')queueMicrotask(people);
  }catch(err){warn(err.message||String(err))}finally{stop()}
 };
 dlg.oncancel=e=>{if(busy||task==='edit'||task==='assign'){e.preventDefault();cerrar97()}};

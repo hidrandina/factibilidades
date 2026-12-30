@@ -392,7 +392,7 @@ dialog.env11{width:96vw;max-width:1240px;overflow-wrap:anywhere;position:fixed;t
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V12.2</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V12.3</small>
  </div>
 </section>
 
@@ -550,7 +550,7 @@ function envOpen11(hist=false,bill='',boleta=null,exp=''){
  if(busy)return;msg.textContent='';const stop=progreso(b);let res;
  try{res=await gateway7('env11',p)}
  catch(e){if(!sesion7)z.close();msg.textContent=e.message;return}finally{stop()}
- done(res)
+ await done(res)
  }
  function download(b,x){
  run(b,{op:'file',id:x.id},f=>{
@@ -629,21 +629,30 @@ function envOpen11(hist=false,bill='',boleta=null,exp=''){
    const wait=el(body,'p','','Consultando los envíos de esta boleta…');
    const assignments=boleta.history.filter(a=>a.who==='Contratista').reverse();
    const key=v=>String(v??'').trim().toLowerCase();
-   run(refresh,{op:'history',bill,exp,assignments:assignments.map(a=>a.id)},list=>{
-     wait.remove();
-     const t=grid(body,['Derivación','Trabajo','Paquete','Elaboración','Estado','Fecha de envío','Destinatario','Detalle']);
+   run(refresh,{op:'history',flat123:true,bill,exp,assignments:assignments.map(a=>a.id)},async list=>{
+     const t=grid(body,['N.º y fecha de derivación','Tipo de visita','Paquete','Elaboración','Estado','Fecha de envío','Destinatario','Detalle']);
      const groups=new Map();
      for(const x of list){
-       // Mantener visible el paquete incluso cuando el servicio devuelve solo su cabecera.
-       const links=x.links?.length?x.links:[{}];
+       let links=x.links?.length?x.links:[x];
+       if(!x.work&&!x.links?.length){
+         try{
+           const info=await gateway7('env11',{op:'items',id:x.id});
+           const matches=info.items.filter(r=>key(r[0])===key(exp)&&key(r[2])===key(boleta.num));
+           if(matches.length===1)links=[{work:matches[0][3],derived:matches[0][16]}];
+         }catch(err){msg.textContent='No se pudo leer el detalle de '+x.num+'. Actualiza la consulta.'}
+       }
        for(const l of links){
-         const id=key(l.assignment);
+         let id=key(l.assignment);
+         if(!id&&l.derived){
+           const candidates=assignments.filter(a=>a.when===l.derived);
+           if(candidates.length===1)id=key(candidates[0].id)
+         }
          if(!groups.has(id))groups.set(id,[]);
-         groups.get(id).push({...x,work:l.work})
+         groups.get(id).push({...x,work:l.work,derived:l.derived})
        }
      }
      function show(a,x){
-       const tr=row(t,[a?'N.º '+a.seq+' · '+date(a.when):'—',x?.work||'—',x?.num||'—',x?date(x.made.slice(0,10))+' · '+x.made.slice(11,16):'—',x?.state||'Sin paquete',x?.sent?date(x.sent):'—',x?.mail||'—']);
+       const tr=row(t,[a?'N.º '+a.seq+' · '+date(a.when):x?.derived?date(x.derived):'Por verificar',x?.work||(x?'Por verificar':'Sin asignar'),x?.num||'—',x?date(x.made.slice(0,10))+' · '+x.made.slice(11,16):'—',x?.state||'Sin paquete',x?.sent?date(x.sent):'—',x?.mail||'—']);
        const state=tr.children[4];state.style.fontWeight='700';state.style.color=x?.state==='Enviado'?'#006650':x?.state==='Anulado'?'#a02b25':'#845700';
        const cell=el(tr,'td');if(x)btn(cell,'Ver paquete',b=>details(b,x));else cell.textContent='—'
      }

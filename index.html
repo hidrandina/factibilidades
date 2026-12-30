@@ -102,6 +102,30 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
 #personList .person-entry7{display:grid;gap:5px}
 #duke .controls svg{display:block!important}
 @media(max-width:460px){.loginCard7{padding:22px}.loginCard7 h1{font-size:24px}#login7{padding:15px}#file7 article{padding:10px}}
+#bodyForm .intro92{margin:0 0 16px;color:#526771;overflow-wrap:anywhere}
+.intro92>div:first-child{font-weight:700;font-size:18px;color:#103f40}
+.group92{border:1px solid #bfd6d2;border-radius:12px;overflow:hidden;background:white;margin:14px 0}
+.row92{display:grid;grid-template-columns:1.15fr 1.25fr .78fr 1.15fr;gap:6px 14px;padding:15px 18px 15px 54px;align-items:center;overflow-wrap:anywhere;position:relative}
+.parent92{background:#e3f2ef;color:#0b4642;padding-left:18px;border-left:4px solid #007364}
+.parent92 .name92{padding-left:32px}
+.child92+.child92{border-top:1px solid #e5ebec}
+.child92:before{content:'';position:absolute;left:29px;top:0;height:50%;width:14px;border-left:2px solid #9bc6bf;border-bottom:2px solid #9bc6bf;border-radius:0 0 0 6px}
+.child92:not(:last-child):after{content:'';position:absolute;left:29px;top:50%;bottom:0;border-left:2px solid #9bc6bf}
+.name92{font-weight:700;color:#103f40;font-size:16px}
+.parent92 .name92{padding-left:0;font-size:17px}
+.num92,.sub92,.note92,.end92{font-size:13px;color:#506570;font-weight:400}
+.note92{grid-column:1/-1;white-space:pre-wrap}
+#bodyForm .row92 button,#bodyForm .footer92 button{width:auto;min-height:34px;padding:6px 12px;font-size:13px}
+#bodyForm .row92 .minor{color:#115c8c;background:white;border:1px solid #bed5e3}
+.lock92{font-size:13px;color:#80550c;font-weight:600}
+.footer92{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:16px 0 4px;color:#53646b;font-size:13px}
+.footer92 button{flex-shrink:0}
+#bodyForm fieldset.childEdit92{margin-left:4%;max-width:96%;border-left:3px solid #8bbdb5}
+@media(max-width:780px){
+.row92{grid-template-columns:1fr 1fr;padding:12px 10px 12px 30px;gap:8px;font-size:13px}
+.parent92{padding-left:10px}.child92:before,.child92:not(:last-child):after{left:11px;width:10px}
+.footer92{display:grid}.name92,.parent92 .name92{font-size:15px}
+}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -121,7 +145,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.2</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -224,17 +248,66 @@ if(data.admin)icons+='<button class="danger" title="Eliminar" aria-label="Elimin
 let link=(key,v)=>'<button class="link" onclick="'+act(key)+'">'+v+'</button>';
 return '<td><div class="tools">'+icons+'</div></td><td>'+link('view',esc(r.id))+'</td><td><b>'+esc(r.name)+'</b><small>'+esc(r.addr)+'</small></td><td>'+r.type+'</td><td>'+(b?esc(b.num):'Sin boleta')+'<small>'+(b?date(b.received):'')+'</small></td><td>'+link('bills',r.b.length)+'</td><td>'+(na?'No aplica':link('visits',r.ins.length))+'</td><td><span class="tag '+(r.state===states[0]?'amber':'green')+'">'+r.state+'</span></td>'}
 
-function carta91(a){
- const h=block('Carta UIA N.º '+a.num);
- h.parentNode.style.cssText='margin-inline-start:4%;border-left:4px solid #007264;max-width:96%;box-sizing:border-box';
- h.style.gridTemplateColumns='minmax(0,1fr)';
- text9(h,'Emisión '+date(a.when),a.note);file9(a,h,false);return h
+function cascade92(remove,op){
+ const root=$('bodyForm'),k=types.indexOf(d.type),last=tail9(d.b);
+ const el=(p,c,t)=>{const a=document.createElement('div');a.className=c;if(t!=null)a.textContent=t;p.append(a);return a};
+ if(remove)root.textContent='';
+ if(remove||['view','bills','visits'].includes(task)){
+ root.textContent='';
+ const top=el(root,'intro92');el(top,'',d.name);el(top,'',d.addr+' · '+d.type+' · '+d.state);
+ if(!remove){
+ el(top,'',[d.supply&&'Suministro '+d.supply,d.phone,d.mail,'Registro '+date(d.registered)].filter(Boolean).join(' · '));
+ el(top,'',tech[k].map((l,i)=>l+' '+d.t[i]).join(' · '))}
+ }
+ function lock(p,reason){el(p,'lock92',reason)}
+ function cmd(p,label,title,...args){op(p,title,...args);const btn=p.lastChild;btn.textContent=label;btn.title=title;btn.setAttribute('aria-label',title)}
+ for(const b of d.b){
+ const first=b.seq===1,letters=first?d.letters:[],vis=d.ins.filter(o=>o.billId===b.id);
+ const group=el(root,'group92');
+ function line(v,title,num,day,main,extra){
+ const row=el(group,'row92 '+(main?'parent92':'child92'));
+ const name=el(row,'name92');el(name,'',title);el(name,'num92',num);
+ const meta=el(row,'meta92');el(meta,'',day);if(extra)el(meta,'sub92',extra);
+ const link=el(row,'link92');
+ if(v.file){const btn=action('Ver archivo',()=>abrirAdjunto7(v.file,btn),'minor');btn.title=v.file.name;link.append(btn)}else el(link,'sub92','Sin archivo');
+ const end=el(row,'end92');
+ if(v.note)el(row,'note92',v.note);
+ return end
+ }
+ const a=tail9(b.history);
+ const end=line(b,first?'Boleta principal':'Boleta adicional','N.º '+b.num,'Emisión '+date(b.created),'main','Recepción '+date(b.received));
+ if(remove){
+ const reasons=[letters.length&&'cartas UIA',vis.length&&'visitas',first&&d.b.length>1&&'boletas adicionales'].filter(Boolean);
+ if(reasons.length)lock(end,'Protegida por '+reasons.join(' y '));
+ else if(b.file)cmd(end,'Quitar archivo','Quitar archivo de boleta '+b.num,'billFile',b.id);
+ else if(b===last&&!first)cmd(end,'Eliminar','Eliminar boleta '+b.num+' y sus derivaciones','bill',b.id);
+ else lock(end,first?'Se elimina con el expediente':'Retira la última boleta primero')
+ }else track9(b,end);
+ for(const l of letters){
+ const cell=line(l,'Carta UIA','N.º '+l.num,'Emisión '+date(l.when),false,'');
+ const mandatory=letters.length===1&&+d.t[k===5?1:k===9?3:0]>20;
+ if(remove&&!mandatory)cmd(cell,'Eliminar','Eliminar carta UIA '+l.num+' y su archivo','letter',l.id);
+ else if(mandatory)lock(cell,'Obligatoria por superar 20 kW');
+ else el(cell,'sub92','Carta vinculada')
+ }
+ for(const o of vis){
+ const cell=line(o,label9(o),'Ficha N.º '+o.num,'Visita '+date(o.when),false,[o.received&&'Recepción '+date(o.received),o.who,o.person].filter(Boolean).join(' · '));
+ if(o.result)el(cell,'','Factible · '+o.result);
+ if(remove){if(o===tail9(vis))cmd(cell,'Eliminar','Eliminar '+label9(o)+' · Ficha '+o.num+' · Boleta '+b.num,'visit',b.id,o.id);
+ else lock(cell,'Retira la última reinspección primero')}
+ }
+ }
+ if(remove){
+ const footer=el(root,'footer92');
+ if(d.ins.length||d.b.length>1)el(footer,'','Para eliminar el expediente, retira primero las visitas y las boletas adicionales.');
+ else if(last?.file&&!d.letters.length)el(footer,'','Para eliminar el expediente, quita primero el archivo de la boleta principal.');
+ else{el(footer,'','La eliminación completa incluye la boleta principal, sus cartas UIA, archivos y derivaciones.');cmd(footer,'Eliminar expediente completo','Eliminar expediente '+d.id,'exp')}
+ }
 }
 function opcionesEliminar(){
  const b=d.b[d.b.length-1],f=d.ins[d.ins.length-1];
- let g=block('Selecciona qué deseas eliminar');
- text9(g,'Revisa los documentos vinculados antes de eliminar.');
- function opcion(text,kind,billId,visitId){
+ cascade92(true,opcion);
+ function opcion(g,text,kind,billId,visitId){
   g.append(action(text,()=>{
    const full=kind==='exp';
    const advertencia=full?'Se eliminará todo el expediente, incluida la boleta inicial '+(b?.num||'')+', sus derivaciones y las cartas UIA ('+d.letters.map(a=>a.num).join(', ')+'). Se conservará el historial.':
@@ -256,31 +329,6 @@ function opcionesEliminar(){
    },'danger'));
   },'danger'));
  }
- const k=types.indexOf(d.type);
- for(const x of d.b){
- g=block((x.seq===1?'Boleta inicial':'Boleta adicional')+' · '+x.num);g.style.gridTemplateColumns='minmax(0,1fr)';
- text9(g,'Emisión '+date(x.created),x.note);file9(x,g,false);
- const visits=d.ins.filter(y=>y.billId===x.id),o=tail9(visits);
- const lock=x.seq===1&&(d.letters.length||d.b.length>1);
- if(lock)text9(g,'🔒 Boleta inicial y archivo protegidos por '+[d.letters.length?'cartas UIA':'',d.b.length>1?'boletas adicionales':''].filter(Boolean).join(' y ')+'.');
- if(o)text9(g,'🔒 Retira primero las visitas vinculadas.');
- else if(!lock&&x.file)opcion('Quitar archivo de boleta '+x.num,'billFile',x.id);
- else if(!lock&&x===b&&x.seq>1)opcion('Eliminar boleta '+x.num+' y sus derivaciones','bill',x.id);
- if(x.seq===1)for(const a of d.letters){
- g=carta91(a);
- if(d.letters.length===1&&+d.t[k===5?1:k===9?3:0]>20)text9(g,'🔒 Para más de 20 kW debe conservarse al menos una carta UIA.');
- else opcion('Eliminar carta UIA '+a.num+' y su archivo','letter',a.id)
- }
- for(const y of visits){
- g=block(label9(y)+' · Ficha '+y.num+' · Boleta '+x.num);g.style.gridTemplateColumns='minmax(0,1fr)';
- if(y===o)opcion('Eliminar '+label9(y)+' · Ficha '+y.num+' · Boleta '+x.num,'visit',x.id,y.id);
- else text9(g,'🔒 Elimina primero la última reinspección.')
- }
- }
- g=block('Expediente '+d.id);g.style.gridTemplateColumns='minmax(0,1fr)';
- if(d.ins.length||d.b.length>1)text9(g,'Retira primero las visitas y las boletas adicionales.');
- else if(b?.file&&!d.letters.length)text9(g,'Primero quita el archivo de la boleta inicial.');
- else opcion('Eliminar expediente completo con sus documentos y derivaciones','exp');
 }
 function people(){$('bodyForm').oninput=$('bodyForm').onchange=null;
  if(busy||!data.admin)return;
@@ -326,7 +374,7 @@ function fields9(g,o,defs,edit){
 const note9=['note','Comentario','area',false],num9=['num','N.º de boleta'],received9=['received','Fecha de recepción','date'];
 function letters9(){
  const g=block('Cartas UIA · obligatorias para más de 20 kW'),add=action('+ Agregar carta',()=>{const o={};d.letters.push(o);one(o)});
- g.append(add);
+ g.parentNode.classList.add("childEdit92");g.append(add);
  function one(o){
  const h=document.createElement('div');h.className='grid';h.style.cssText='grid-column:1/-1;border-top:1px solid #ccc;padding-top:12px';g.insertBefore(h,add);
  fields9(h,o,[['num','N.º de carta UIA'],['when','Fecha de emisión','date'],note9],true);file9(o,h,true);
@@ -352,22 +400,17 @@ function track9(b,g){
  }))
 }
 function detail9(edit){
- if(!edit){
- const g=block('Datos del expediente');
- text9(g,d.name,d.addr,d.phone,d.mail,d.supply&&'Suministro '+d.supply,date(d.registered));
- tech[types.indexOf(d.type)].forEach((l,i)=>text9(g,l,d.t[i]+''));
-
- }
+ if(!edit)return cascade92(false);
  for(const b of d.b){
- const g=block((b.seq===1?'Boleta inicial':'Boleta adicional')+' · '+b.num);
+ const g=block((b.seq===1?'Boleta principal':'Boleta adicional')+' · '+b.num);
  fields9(g,b,[num9,['created','Fecha de emisión','date'],received9,note9],edit);file9(b,g,edit);track9(b,g);
- if(b.seq===1){if(edit)letters9();else for(const a of d.letters)carta91(a)}
+ if(b.seq===1)letters9();
  for(const o of d.ins.filter(x=>x.billId===b.id))visit9(o,b,edit)
  }
 }
 function visit9(o,b,edit){
  const h=block(label9(o)+' · Boleta '+b.num);
- text9(h,o.who,o.person);
+ h.parentNode.classList.add("childEdit92");text9(h,o.who,o.person);
  fields9(h,o,[['num','N.º de ficha'],['when','Fecha de inspección','date'],received9,['result','Factible',['','Sí','No']],note9],edit);file9(o,h,edit)
 }
 async function openRow(i,key){

@@ -126,6 +126,10 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
 .parent92{padding-left:10px}.child92:before,.child92:not(:last-child):after{left:11px;width:10px}
 .footer92{display:grid}.name92,.parent92 .name92{font-size:15px}
 }
+
+.row92.compactUIA{padding-top:10px;padding-bottom:10px}
+.compactUIA .note92{grid-column:auto}
+@media(max-width:780px){.compactUIA .link92:last-child{grid-column:1/-1}}
 </style>
 <section id="login7">
  <div class="loginCard7">
@@ -145,7 +149,7 @@ button.busy,button.busy:disabled{opacity:1;background:#1559ac;color:white;min-he
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.2</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar Factibilidades</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V9.3</small>
  </div>
 </section>
 <dialog id="cred7"><div class="head flex"><h2>Acceso del usuario</h2><button class="end" onclick="$('cred7').close()">✕</button></div><article><p>Entrega la contraseña de forma privada. Se muestra solo ahora.</p><div id="credBody7"></div></article></dialog>
@@ -287,7 +291,13 @@ function cascade92(remove,op){
  const cell=line(l,'Carta UIA','N.º '+l.num,'Emisión '+date(l.when),false,'');
  const mandatory=letters.length===1&&+d.t[k===5?1:k===9?3:0]>20;
  if(remove&&!mandatory)cmd(cell,'Eliminar','Eliminar carta UIA '+l.num+' y su archivo','letter',l.id);
- else if(mandatory)lock(cell,'Obligatoria por superar 20 kW');
+ else if(mandatory){
+   const row=cell.parentNode;
+   row.classList.add('compactUIA');
+   const note=row.querySelector('.note92');
+   if(note)cell.replaceWith(note);
+   else cell.remove();
+  }
  else el(cell,'sub92','Carta vinculada')
  }
  for(const o of vis){

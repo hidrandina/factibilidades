@@ -458,7 +458,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V16.4</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V16.6.1</small>
  </div>
 </section>
 
@@ -501,17 +501,20 @@ body dialog.msg154.error,body dialog.msg154.remove{--tone:#a52c39}
 #menu6 .menuExit146{margin-top:14px;padding-top:9px;border-top:1px solid #ffffff40}
 #menu6 article #exitMenu146{color:#ffd3d3}
 #menu6 article #exitMenu146:hover{background:#ffffff15;box-shadow:inset 4px 0 #ecb2af}
- #cfg6{width:min(94vw,580px);height:auto;min-height:0;background:white}
- #cfg6 article{min-height:0;height:auto;padding:22px;background:white}
- #cfg6 h2{font:700 21px "Segoe UI",sans-serif}
- #cfg6 label{margin:0;font-size:15px;color:#10423e}
- #cfg6 textarea{font:15px/1.5 monospace;display:block;width:100%;resize:vertical;min-height:106px;border:1px solid #a5bfbb;border-radius:9px;padding:11px;margin:8px 0;word-break:break-all;background:#f6faf9;color:#123e39}
- #cfg6 small{color:#546b6a;font-size:13px}
- #cfg6 button{justify-content:center;min-height:44px}
- #cfg6 .row82{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- #info6{margin:14px 0;line-height:1.4;font-size:14px}
- #cfg6 #prev82{color:#006b5b;border:none;background:transparent;text-decoration:underline;margin:8px auto 0}
- @media(max-width:460px){#cfg6 article{padding:16px}#cfg6 .row82{grid-template-columns:1fr}#cfg6 textarea{font-size:16px}}
+ dialog#cfg6{width:min(94vw,480px);height:fit-content!important;min-height:0!important;max-height:92dvh;overflow:auto;margin:auto;background:white;border-radius:13px;grid-template-rows:auto auto}
+ #cfg6 .head{padding:9px 16px;min-height:0;height:auto}
+ #cfg6 h2{font:700 18px "Segoe UI",sans-serif;margin:0}
+ #cfg6 .head button{min-height:32px;width:32px;height:32px;padding:0;justify-content:center}
+ #cfg6 article{min-height:0!important;height:auto!important;max-height:none;padding:13px 16px 15px;background:white;display:block}
+ #cfg6 label{margin:0;font-size:14px;color:#10423e}
+ #cfg6 textarea{font:13px/18px monospace;display:block;width:100%;resize:vertical;height:58px;min-height:58px;border:1px solid #a5bfbb;border-radius:8px;padding:8px;margin:5px 0;word-break:break-all;background:#f6faf9;color:#123e39}
+ #cfg6 small{color:#546b6a;font-size:12px}
+ #cfg6 article button{justify-content:center;min-height:38px;padding:7px;font-size:14px}
+ #cfg6 .row82{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #cfg6 #info6{margin:8px 0 12px;line-height:1.35;font-size:13px}
+ #cfg6 #prev82{color:#006b5b;border:none;background:transparent;text-decoration:underline;margin:5px auto 0;padding:4px;min-height:30px}
+ @media(max-width:460px){#cfg6 article{padding:12px}#cfg6 textarea{font-size:16px;line-height:20px;height:100px}#cfg6 article button{min-height:44px;font-size:13px}}
+ @media(max-width:350px){#cfg6 .row82{grid-template-columns:1fr}}
 #form .grid10{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .pass10{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px}
 #nuevo[hidden],#people[hidden],#settings6[hidden]{display:none!important}
@@ -1862,8 +1865,8 @@ function token7(value){
 let endpoint82=FBM_DEFAULT_URL;
 const valida82=url=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,200}\/exec$/.test(url);
 function gateway7(action,payload={},auth=sesion7){
- const probe=action==='ping82';
- const target=probe?payload.url:['route82','config82','set82','check82'].includes(action)?FBM_DEFAULT_URL:endpoint82;
+ const probe=action==='ping82',rapida166=probe||action==='config82'||action==='check82';
+ const target=probe?payload.url:action==='route82'?FBM_DEFAULT_URL:endpoint82;
  if(!valida82(target))return Promise.reject(Error('Revisa la URL de Apps Script.'));
  if(probe||action==='route82')auth='';
  if(!probe&&action!=='route82'&&action!=='login'&&!auth)return Promise.reject(Error('Debes iniciar sesión.'));
@@ -1871,7 +1874,7 @@ function gateway7(action,payload={},auth=sesion7){
  const requestId='fbm_'+uuid();
  if(NATIVO8&&!probe)return new Promise((ok,bad)=>{
    let done=false;
-   const timeout=setTimeout(()=>finish({message:'Sin respuesta. Actualiza antes de repetir una operación.'}),95000);
+   const timeout=setTimeout(()=>finish({message:'Sin respuesta. Actualiza antes de repetir una operación.'}),rapida166?10000:95000);
    function finish(r){
      if(done)return;
      done=true;clearTimeout(timeout);
@@ -1892,7 +1895,7 @@ function gateway7(action,payload={},auth=sesion7){
       const el=document.createElement('input');el.type='hidden';el.name=k;el.value=v;form.append(el);
    }
    let done=false;
-   const timer=setTimeout(()=>finish(Error('Sin respuesta del servidor. Revisa la conexión y la implementación publicada. Si estabas guardando, actualiza antes de repetir.')),probe?18000:action==='route82'?9000:95000);
+   const timer=setTimeout(()=>finish(Error('Sin respuesta del servidor. Revisa la conexión y la implementación publicada. Si estabas guardando, actualiza antes de repetir.')),rapida166?10000:action==='route82'?9000:95000);
    function finish(err,data){
       if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',receive);window.removeEventListener('offline',offline);form.remove();frame.remove();
       err?bad(err):ok(data);
@@ -2011,58 +2014,81 @@ const field82=$('direct6'),dialog82=$('cfg6');
 function estado82(msg,error=false){
  $('info6').textContent=msg;$('info6').style.color=error?'#a32c22':'#006754';
 }
+let lectura166=0,vence166;
 function botones82(){
- $('save82').disabled=!ruta82||!valida82(field82.value.trim())||field82.value.trim()===ruta82.url;
- $('prev82').hidden=!(ruta82&&ruta82.anterior);
- $('test82').disabled=!ruta82;
- field82.readOnly=!ruta82;
+ const url=field82.value.trim();
+ $('save82').disabled=!(ticket82 && ruta82 && ticket82.url===url && ticket82.rev===ruta82.rev && url!==ruta82.url && Date.now()<ticket82.hasta);
+ $('prev82').hidden=!ruta82?.anterior;
+ $('test82').disabled=!valida82(url);
+ field82.readOnly=false;
 }
 dialog82.oncancel=e=>{if(busy)e.preventDefault()};
 field82.onfocus=()=>field82.select();
-field82.oninput=()=>{ticket82=null;botones82();const v=field82.value.trim();if(!ruta82)return;
- if(v===ruta82.url)estado82('Esta URL ya está guardada. No hay cambios pendientes.');
- else if(!valida82(v))estado82('Pega la URL completa de Apps Script terminada en /exec, sin parámetros.',true);
- else estado82('Nueva dirección. Al guardar se comprobará la conexión automáticamente.')};
-$('prev82').onclick=()=>{field82.value=ruta82.anterior;field82.oninput();estado82('URL anterior recuperada. Pulsa Guardar cambios para aplicarla.')};
+field82.oninput=()=>{
+ clearTimeout(vence166);ticket82=null;botones82();
+ const url=field82.value.trim();
+ if(!valida82(url))estado82('Pega una URL completa de Apps Script terminada en /exec, sin parámetros.',true);
+ else if(url===ruta82?.url)estado82('Esta dirección ya está guardada. Puedes probar su conexión.');
+ else estado82('Pulsa Probar conexión para verificar la nueva dirección.');
+};
+$('prev82').onclick=()=>{field82.value=ruta82.anterior;field82.oninput()};
+async function leerRuta166(){
+ const r=await gateway7('config82');
+ if(!r||!valida82(r.url)||!r.rev)throw Error('No se pudo verificar la configuración actual.');
+ return r;
+}
 async function config6(){
- if(busy||!data.admin)return;
- ruta82=null;ticket82=null;field82.value='';botones82();estado82('Consultando dirección actual…');dialog82.showModal();
- const boton=$('settings6');
- busy=true;boton.disabled=true;boton.setAttribute('aria-busy','true');
- const stop=()=>{busy=false;boton.disabled=false;boton.removeAttribute('aria-busy')};
- try{ruta82=await gateway7('config82');field82.value=ruta82.url;estado82('Esta URL ya está guardada. Pega una distinta para habilitar Guardar cambios.')}
- catch(e){mensaje154('error','Configuración de conexión','Revisa que la implementación original tenga la versión 8.2. '+e.message)}
- finally{stop();botones82()}
+ if(busy||!data.admin||dialog82.open)return;
+ const turno=++lectura166;
+ clearTimeout(vence166);ruta82=null;ticket82=null;field82.value='';botones82();
+ estado82('Consultando la dirección actual… Puedes pegar la nueva URL ahora.');
+ dialog82.showModal();
+ try{
+   const r=await leerRuta166();
+   if(turno!==lectura166||!dialog82.open)return;
+   ruta82=r;
+   if(!field82.value.trim())field82.value=r.url;
+   field82.oninput();
+ }catch(e){
+   if(turno===lectura166&&dialog82.open)estado82('No se pudo leer la dirección actual. Pega la URL y pulsa Probar conexión para reintentar.',true);
+ }
 }
 $('test82').onclick=async()=>{
- if(busy||!ruta82)return;
- const url=field82.value.trim();ticket82=null;botones82();
- if(!valida82(url))return revisar154('Usa una URL de script.google.com que termine en /exec, sin parámetros.',true);
- const stop=progreso($('test82'));estado82('Verificando el proyecto de FACTIBILIDADES - VENTAS…');
+ const url=field82.value.trim();
+ if(busy||!valida82(url))return;
+ ++lectura166;clearTimeout(vence166);ticket82=null;botones82();
+ const stop=progreso($('test82'));
+ estado82('Verificando la dirección y el proyecto de Factibilidades…');
  try{
-   const result=await gateway7('ping82',{url},'');
-   const check={url,ticket:result.ticket,rev:ruta82.rev};
-   await gateway7('check82',check);
-   ticket82={...check,fecha:Date.now()};resultado911('Conexión correcta',url===ruta82.url?'Esta URL ya está activa.':'Ya puedes guardar.');estado82('Conexión verificada.');
- }catch(e){mensaje154('error','Configuración de conexión','No se verificó la conexión. Revisa la URL y la publicación V8.2 del mismo proyecto.')}
+   const [r,result]=await Promise.all([leerRuta166(),gateway7('ping82',{url},'')]);
+   ruta82=r;
+   if(!result?.ticket)throw Error('La implementación no respondió a la prueba.');
+   const check={url,ticket:result.ticket,rev:r.rev};
+   if(await gateway7('check82',check)!==true)throw Error('No se pudo confirmar el proyecto.');
+   if(!dialog82.open||field82.value.trim()!==url)return;
+   if(url===r.url){estado82('Conexión correcta. Esta URL ya está guardada.');return}
+   ticket82={...check,hasta:Date.now()+240000};
+   vence166=setTimeout(()=>{
+     ticket82=null;$('save82').disabled=true;
+     if(dialog82.open)estado82('La verificación venció. Pulsa Probar conexión nuevamente.',true);
+   },240000);
+   estado82('Conexión verificada. Ya puedes guardar los cambios.');
+ }catch(e){estado82('No se pudo verificar la conexión. '+e.message,true)}
  finally{stop();botones82()}
 };
 $('save82').onclick=async()=>{
- const url=field82.value.trim();
- if(busy||!ruta82||url===ruta82.url||!valida82(url))return;
+ const url=field82.value.trim(),t=ticket82;
+ if(busy||!t||t.url!==url||t.rev!==ruta82?.rev||url===ruta82.url)return;
  if(!await modal98('Guardar dirección','¿Usar esta URL para todos los usuarios al abrir FACTIBILIDADES - VENTAS?','Guardar dirección'))return;
+ if(t!==ticket82||Date.now()>=t.hasta||!dialog82.open)return;
+ clearTimeout(vence166);
  const stop=progreso($('save82'));
- try{
- if(!ticket82||ticket82.url!==url||Date.now()-ticket82.fecha>=240000){
-   estado82('Comprobando la conexión antes de guardar…');
-   const result=await gateway7('ping82',{url},'');
-   if(!result||!result.ticket)throw Error('No se pudo verificar la nueva dirección.');
-   ticket82={url,ticket:result.ticket,rev:ruta82.rev};
- }
  estado82('Guardando la dirección…');
- ruta82=await gateway7('set82',{url,ticket:ticket82.ticket,rev:ruta82.rev});endpoint82=ruta82.url;field82.value=ruta82.url;
- estado82('Cambios guardados.');resultado911('Conexión actualizada','Se guardó la nueva dirección. Vuelve a abrir la aplicación en los demás dispositivos.')}
- catch(e){mensaje154('error','Configuración de conexión',e.message)}
+ try{
+   ruta82=await gateway7('set82',{url,ticket:t.ticket,rev:t.rev});
+   endpoint82=ruta82.url;field82.value=ruta82.url;
+   estado82('Cambios guardados.');resultado911('Conexión actualizada','Vuelve a abrir la aplicación en los demás dispositivos.');
+ }catch(e){estado82('No se confirmó el cambio. Vuelve a abrir la configuración. '+e.message,true)}
  finally{ticket82=null;stop();botones82()}
 };
 function limpiarArchivo7(){

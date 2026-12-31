@@ -458,7 +458,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V15.2</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V15.3</small>
  </div>
 </section>
 
@@ -606,7 +606,7 @@ dialog#exit146{width:min(400px,92vw);border-top-color:#a04445;padding:26px;text-
 <script>
 function copiarDatos8(v){return JSON.parse(JSON.stringify(v))}
 const $=id=>document.getElementById(id),dlg=$('dlg'),esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),date=s=>s.split('-').reverse().join('/'),opt=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+'>'+esc(x)+'</option>').join('');
-const types=['Banco de medidores','Suministro provisional individual','Suministro provisional colectivo','Contribución reembolsable','Suministros trifásicos','Ampliación de potencia','Retiro de medidor','Medidor temporal','Certificado de factibilidad','Cambio de tipo de conexión'],states=['Pendiente','Atendido'],tech=[['Potencia (kW)','Cajas monofásicas','Cajas trifásicas'],['Potencia (kW)'],['Potencia (kW)'],[],['Potencia (kW)'],['Potencia inicial (kW)','Potencia nueva (kW)'],[],['Potencia (kW)'],['Potencia (kW)'],['Conexión actual','Conexión nueva','Potencia inicial (kW)','Potencia nueva (kW)']];
+const types=['Banco de medidores','Suministro provisional individual','Suministro provisional colectivo','Contribución reembolsable','Suministros trifásicos','Ampliación de potencia','Retiro de medidor','Medidor temporal','Certificado de factibilidad','Cambio de tipo de conexión','Suministro monofásico'],states=['Pendiente','Atendido'],tech=[['Potencia (kW)','Cajas monofásicas','Cajas trifásicas'],['Potencia (kW)'],['Potencia (kW)'],[],['Potencia (kW)'],['Potencia inicial (kW)','Potencia nueva (kW)'],[],['Potencia (kW)'],['Potencia (kW)'],['Conexión actual','Conexión nueva','Potencia inicial (kW)','Potencia nueva (kW)'],['Potencia (kW)']];
 $('filter').innerHTML=opt(['Todos los petitorios',...types]);
 
 let task,data={rows:[],staff:[]},mode=0,pageN=0,idx,d,urls=[],busy=false,token;

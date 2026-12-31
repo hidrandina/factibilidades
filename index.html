@@ -458,7 +458,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.0</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.1</small>
  </div>
 </section>
 
@@ -1338,9 +1338,27 @@ function opcionesEliminar(){
    const p={id,rev,kind,visitId,billId:billId||'',confirmacion:full?id:''};
    warn('');const stop=progreso(btn154);
      try{
+       const box=$('bodyForm'),pos=box.scrollTop,session=sesion7;
        const res=await gateway7('delete',p);
-       aplicar(res.data,false);dlg.close();aviso('');resultado911(res.alerta?'Revisa el resultado de la operación':'Eliminación completada',res.mensaje||d.id,!!res.alerta);
-       $('notice').scrollIntoView({block:'nearest'});
+       if(!session||session!==sesion7)return;
+       const {detalle,...delta}=res.data;
+       aplicar(delta,false);aviso('');
+       if(!dlg.open||task!=='remove'||d?.id!==id)return;
+       if(full){
+         dlg.close();$('notice').scrollIntoView({block:'nearest'});
+       }else{
+         box.textContent='Actualizando expediente…';
+         try{
+           const nuevo=detalle||await gateway7('detail',{id});
+           if(!dlg.open||task!=='remove'||d?.id!==id||session!==sesion7)return;
+           if(nuevo?.id!==id||!nuevo.rev)throw Error();
+           d=nuevo;opcionesEliminar();box.scrollTop=pos;
+         }catch(err){
+           if(dlg.open&&task==='remove'&&d?.id===id)box.textContent='Eliminación registrada. Cierra y vuelve a abrir el expediente para consultar los cambios. '+(err.message||'');
+           return;
+         }
+       }
+       resultado911(res.alerta?'Revisa el resultado de la operación':'Eliminación completada',res.mensaje||id,!!res.alerta);
      }catch(e){warn(e.message||String(e))}finally{stop()}
   },'danger'));
  }

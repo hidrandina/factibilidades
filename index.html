@@ -460,7 +460,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.2</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.3</small>
  </div>
 </section>
 
@@ -1246,7 +1246,7 @@ function permite10(k){
 function rowHTML(r){
 let i=data.rows.indexOf(r),b=r.b[r.b.length-1],wait=waiting(r),na=exempt(r);
 let labels=['Consultar','Editar','Adicionar','Derivar'];paths[2]='M12 4V20M4 12H20';paths[3]='M3 12H20M13 5L20 12L13 19';let act=(key)=>"openRow("+i+",'"+key+"')";
-let icons=['view','edit','bill','visit'].map((key,j)=>!permite10(key)?'':'<span title="'+labels[j]+'"><button aria-label="'+labels[j]+'" onclick="'+act(key)+'" '+((j===3&&(na||!b))?'disabled':'')+'><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[j]+'"/></svg></button></span>').join('');
+let icons=['view','edit','bill','visit'].map((key,j)=>!permite10(key)?'':'<span title="'+labels[j]+'"><button aria-label="'+labels[j]+'" onclick="'+act(key)+'" '+((j>=2&&r.state==='Atendido'||j===3&&(na||!b))?'disabled':'')+'><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[j]+'"/></svg></button></span>').join('');
 if(data.admin||data.role==='Asistente')icons+='<button class="danger" title="Eliminar" aria-label="Eliminar" onclick="'+act('remove')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>';
 let link=(key,v)=>'<button class="link" onclick="'+act(key)+'">'+v+'</button>';
 return '<td><div class="tools">'+icons+'</div></td><td>'+link('view',esc(r.id))+'</td><td><b>'+esc(r.name)+'</b><small>'+esc(r.addr)+'</small></td><td>'+r.type+'</td><td>'+(b?esc(b.num):'Sin boleta')+'<small>'+(b?date(b.received):'')+'</small></td><td>'+link('bills',r.b.length)+'</td><td>'+(na?'No aplica':link('visits',r.ins.length))+'</td><td><span class="tag '+(r.state===states[0]?'amber':'green')+'">'+r.state+'</span></td>'}
@@ -1540,7 +1540,7 @@ function edicion97(){
  general.remove();technical.remove();
  const updateTech=tp.update;tp.update=()=>{tp.wrap.hidden=!tech[types.indexOf(d.type)].length;updateTech()};
  function inputs(p,o,defs){
- fields9(p.panel,o,defs,true);attach(o,p.panel);
+ fields9(p.panel,o,defs,true);if(d.state!=='Atendido'||o.file)attach(o,p.panel);
  if(defs.length===3)p.panel.classList.add('pairs97')
  }
  for(const b of d.b){
@@ -1559,8 +1559,8 @@ function edicion97(){
  },'minor'));return cp
  }
  d.letters.forEach(carta);
- add=action('+ Agregar carta UIA',()=>{const o={};d.letters.push(o);ui.dirty=true;warn('');open(carta(o))},'minor add97');
- bp.panel.append(add)
+ if(d.state!=='Atendido')add=action('+ Agregar carta UIA',()=>{const o={};d.letters.push(o);ui.dirty=true;warn('');open(carta(o))},'minor add97');
+ if(add)bp.panel.append(add)
  }
  for(const o of d.ins.filter(v=>v.billId===b.id)){
  const vp=part(group,'child97',label9(o),()=>['Ficha N.º '+o.num,['Visita '+date(o.when),[o.who,o.person].filter(Boolean).join(' · ')].join('\n'),['Factible · '+(o.result||'—'),o.note].filter(Boolean).join('\n')],o);
@@ -1568,6 +1568,7 @@ function edicion97(){
  }
  }
  ui.validate=()=>{
+ if(power()&&!d.letters.length&&!add){warn('Una potencia superior a 20 kW requiere una carta UIA. No se pueden agregar cartas a un expediente atendido.');return false}
  if(power()&&!d.letters.length&&add){add.click();warn('Registra una carta UIA y adjunta su archivo para continuar.');return false}
  for(const p of parts){
  const bad=p.panel.querySelector(':invalid');
@@ -1723,6 +1724,7 @@ async function openRow(i,key,panelId,panelBtn){
  const row=panelId?{id:panelId}:data.rows[i],btn=document.activeElement,stop=progreso(panelBtn||btn?.closest('#list button')||$('refresh'));aviso('Consultando expediente…');
  try{d=await gateway7('detail',{id:row.id});aviso('')}catch(e){if(panelBtn)mensaje154("error",e.message);else aviso(e.message,true);return}finally{stop()}
  }else d={id:'Número automático',type:types[0],state:states[0],t:[],b:[{}],ins:[],letters:[]};
+ if(d.state==='Atendido'&&['bill','visit','assign'].includes(key))return mensaje154('warn','Expediente atendido','No se pueden agregar registros ni realizar nuevas derivaciones.');
  token=uuid();idx=i;task=key;warn('');box.innerHTML='';box.oninput=box.onchange=null;$('nav').hidden=true;
  const titles={remove:'Eliminar',new:'Nuevo expediente',edit:'Editar expediente',view:'Consultar',bills:'Boletas',visits:'Inspecciones',bill:'Adicionar',visit:'Derivar'};
  $('title').textContent=titles[key]+' · '+d.id;

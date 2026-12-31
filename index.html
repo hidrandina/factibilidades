@@ -2074,6 +2074,10 @@ async function abrirAdjunto7(f,btn){
  const stop=progreso(btn);warn('');
  try{
    const out=await gateway7('file',{id:f.id});
+   if(out?.noDisponible){
+     limpiarArchivo7();
+     return mensaje154('warn','Archivo no disponible','El archivo solicitado fue eliminado o no se encuentra disponible en Google Drive.');
+   }
    const bytes=Uint8Array.from(atob(out.bytes),x=>x.charCodeAt(0));
    limpiarArchivo7();archivo7=URL.createObjectURL(new Blob([bytes],{type:out.type}));
    const dl=$('download7');dl.href=archivo7;dl.download=out.name;

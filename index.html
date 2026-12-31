@@ -460,7 +460,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.3</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.4</small>
  </div>
 </section>
 
@@ -1789,6 +1789,11 @@ if(select){
 h.append(label)})}
 // En edición, cada valor sigue al campo técnico aunque cambie su posición.
 const valores161=new Map(Object.entries(d.tecnicos161||{}));
+if(!fresh&&d.state==='Atendido'){
+ type.lastChild.disabled=true;
+ type.lastChild.title='El petitorio de un expediente atendido no se puede modificar.';
+ type.lastChild.style.cssText='background:#edf2f4;color:#36505a;opacity:1;cursor:not-allowed';
+}
 type.lastChild.oninput=null;
 type.lastChild.onchange=async e=>{
  const next=e.target.value;

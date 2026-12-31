@@ -460,7 +460,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.6</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.7</small>
  </div>
 </section>
 
@@ -957,81 +957,138 @@ function dashboard13(){
  const z=document.createElement('dialog');z.className='dash13';
  z.innerHTML='<div class="head flex"><h2>Panel ejecutivo · FACTIBILIDADES - VENTAS</h2><button class="end" aria-label="Cerrar">✕</button></div><article></article>';
  const root=z.querySelector('article').attachShadow({mode:'open'});
- root.innerHTML="<style>\n*{box-sizing:border-box}:host{display:block;margin:0;background:#f2f6f7;font:15px/1.45 'Segoe UI',Arial;color:#163e40}header,nav{background:#103e3b;color:white;padding:19px 4%;display:flex;align-items:center;justify-content:space-between;gap:10px}header b{letter-spacing:1px;font-size:13px;color:#e4c282}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:18px}main{width:min(94%,1280px);margin:20px auto}section,form,dialog{background:white;border:1px solid #d8e3e5;border-radius:13px;overflow:hidden}section,form{margin-bottom:16px;box-shadow:0 3px 9px #143c4006}form,.row,summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 18px}form{align-items:end}label{flex:1;font-size:13px;font-weight:600}input,select,button{font:inherit;border:1px solid #cadadc;border-radius:7px;background:white;color:inherit;padding:9px 13px}input,select{width:100%;margin-top:4px;height:40px;font-size:14px;font-weight:400}button{cursor:pointer;color:#086b60;font-weight:600}button:hover,button:focus-visible,.on,.go{background:#006e61!important;color:white!important}small,p{color:#577078;font-size:13px}p{margin:0 0 14px}summary{justify-content:space-between}i{font-style:normal;color:#087365;margin-right:8px;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cards{display:flex;border-top:1px solid #dae4e6}.cards button{flex:1;border:none;border-radius:0;padding:15px;border-right:1px solid #dae4e6;font-size:16px}.cards b{font-size:26px;margin-left:16px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:9px 13px;border-bottom:1px solid #e6edee}th{font-size:12px;background:#eaf1f3;color:#425c68}td button{min-width:42px;padding:5px 8px;color:#155b99;border:0;background:#edf5ff}td:nth-child(3) button,.ok{color:#087052;background:#e4f6ed}td:nth-child(4) button,.pending{color:#885709;background:#fff3d9}.grid :is(td,th):not(:first-child){text-align:center}.grid tr:last-child{background:#f4f8f9;font-weight:bold}.grid td{height:51px}.grid small,td small{display:block}#detail{border-top:4px solid #007565}#detail td button{white-space:nowrap;color:white;background:#006c60}dialog{padding:0;width:min(94%,900px);overflow:auto;max-height:91vh}dialog::backdrop{background:#092e46a8}article{padding:16px}.wine,.blue{background:#75213e;border-radius:9px;padding:15px;color:white}.blue{background:#185999;margin-top:14px}.row{border-bottom:1px solid #dae4e6;justify-content:space-between}em{font-style:normal;padding:4px 9px;font-size:13px;border-radius:14px}nav button{padding:5px 10px}#detail p{padding:14px} [hidden]{display:none!important}@media(max-width:930px){.grid{display:block}label{min-width:135px}select{max-width:220px}.cards button{font-size:13px;padding:10px 3px}.cards b{display:block;margin:0}td,th{padding:8px 5px;font-size:12px}header{font-size:12px}h1{font-size:20px}h2{font-size:16px}}\n:is(#petTable,#times) tr:last-child{font-weight:bold;background:#edf5f4}:is(#petTable,#times) :is(td,th):not(:first-child){text-align:center;width:18%}:is(#petTable,#times) td{padding-block:5px}:is(#petTable,#times) td:first-child{min-width:130px}:is(#petTable,#times) td button{min-height:34px}#detail{scroll-margin:12px}.pair summary{display:block;padding:12px 15px}.pair summary small{display:block;margin-top:3px}.pair section{min-width:0}.pair td,.pair th{padding:5px 6px;font-size:13px}.pair :is(td,th):first-child{padding-left:13px}.pair td button{padding:3px 7px}.pair th{height:42px}\n@media(min-width:931px){.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair table{table-layout:fixed}.pair td{height:48px}.pair summary{min-height:76px}.pair #petTable :is(td,th):not(:first-child){width:16%}.pair #times :is(td,th):not(:first-child){width:24%}.pair #petTable :is(td,th):nth-child(2){width:13%}.pair #petTable :is(td,th):nth-child(3){width:17%}.pair #petTable :is(td,th):nth-child(4){width:18%}}\n@media(min-width:931px) and (max-width:1140px){.pair th{font-size:11px;padding-inline:2px}.pair td{font-size:12px;height:52px}.pair summary small{font-size:12px}.pair th{height:46px}}\n#cards{gap:8px;padding:0 14px 14px;border:0}\n#cards button{border:0;background:var(--base);color:white;border-radius:9px;min-width:0}\n#cards button:first-child{--base:#175b9e;--active:#103e72}\n#cards button:nth-child(2){--base:#187649;--active:#105033}\n#cards button:last-child{--base:#ffdf94;--active:#ffcb5b;color:#603a00!important}\n#cards button:is(:hover,:focus-visible,.on){background:var(--active)!important;box-shadow:inset 0 0 0 2px currentColor}\n@media(max-width:500px){#cards{gap:4px;padding:0 6px 8px}#cards button{font-size:12px}}\nmain{width:100%;margin:0}button.busy{background:#1559ac;color:white}button.busy:before{content:'';display:inline-block;width:13px;height:13px;border:2px solid #ffffff60;border-top-color:white;border-radius:50%;margin-right:6px;animation:p16 .7s linear infinite}@keyframes p16{to{transform:rotate(360deg)}}#detail td{overflow-wrap:anywhere}#detail table{min-width:800px}#detail .scroll{max-height:53vh}#detail tr:first-child{position:sticky;top:0;background:#eaf1f4}</style>\n<main><form id=\"filters\"><label>Fecha de inicio<input type=date id=\"start\"></label><label>Fecha de fin<input type=date id=\"end\"></label><label>Petitorio<select id=\"pet\"><option value=\"\">Todos</option></select></label><button class=go>Consultar</button><button type=reset>Limpiar</button></form>\n<p id=\"hint\">Pulsa Consultar para ver todos los expedientes o filtra por fecha de registro.</p>\n<div id=\"reports\" hidden><section><summary><h2><i>01</i>Estado de los expedientes</h2><small>Un registro por expediente</small></summary><div class=cards id=\"cards\"></div></section>\n<div class=grid><section><summary><h2><i>02</i>Inspecciones y reinspecciones</h2></summary><div id=\"work\" class=scroll></div></section><section><summary><h2><i>03</i>Asignaciones por responsable</h2></summary><div id=\"team\" class=scroll></div></section></div>\n<div class=\"pair\"><section><summary><h2><i>04</i>Expedientes por petitorio</h2><small>Cada expediente se cuenta una sola vez</small></summary><div class=scroll id=petTable></div></section><section><summary><h2><i>05</i>Tiempo de recepción por petitorio</h2><small>Boletas principales y adicionales · Días calendario</small></summary><div class=scroll id=times></div><p style=\"padding:12px 16px;margin:0\">La recepción el día de emisión cuenta como 0 días. El promedio general incluye todas las boletas con fechas válidas.</p></section></div><section id=\"detail\"  hidden></section></div></main>\n";
+ root.innerHTML="<style>\n*{box-sizing:border-box}body{margin:0;background:#f0f5f5;color:#133d40;font:15px/1.35 'Segoe UI',Arial}header{background:#103e3b;color:white}main,.bar{width:min(1160px,95%);margin:auto}.bar,nav,section,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{padding:15px 0}.bar b{letter-spacing:.8px}.bar span{color:#b7ddd6}.bar small{margin-left:auto;color:#ffde92}h1,h2{margin:0;font-size:20px}h2{font-size:17px}nav h1{margin-right:14px}nav{margin:20px 0 12px}nav small{margin-left:auto}button,input,select{font:inherit;color:inherit;border-radius:7px;padding:8px 12px;border:1px solid #c6d6d6;background:white;min-height:38px;max-width:100%}button,select{cursor:pointer}button{font-weight:600;color:#01675c}button:hover,button:focus-visible,.go,button.sel{background:#006e61!important;color:white!important}article,form,dialog{border:1px solid #d6e3e2;border-radius:12px;background:white;overflow:hidden;margin-bottom:14px}form,section{padding:12px 16px}form{align-items:end}label{flex:1;font-size:13px;font-weight:600}label>*{margin-top:4px;width:100%;font-size:14px;font-weight:400}label:last-of-type{flex:2;min-width:200px}section h2{margin-right:auto}small,p{color:#547075;font-size:13px}p{margin:10px 16px 14px}.wrap{overflow:auto;max-height:49vh}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:left;padding:6px 15px;border-bottom:1px solid #e3ebeb}th{background:#e8f0f1;padding-block:10px;position:sticky;top:0}#sum td:not(:first-child),#sum th:not(:first-child){text-align:center}#sum td button{background:#eaf2ff;color:#195b93;border:none;min-width:50px;min-height:32px;padding:5px}#sum td:nth-child(3) button{background:#e1f6ed;color:#00694f}#sum td:nth-child(4) button{background:#fff2d3;color:#855600}#sum td:nth-child(5) button{background:#ffe6e4;color:#a43129}#sum tr:last-child{background:#edf6f4;font-weight:bold}#pick{font-weight:600;border:1px solid #007769;color:#006357}#detail{border-top:4px solid #007769}dialog{margin:auto;width:min(720px,95%);max-height:88vh;overflow:auto;padding:0;color:inherit}dialog::backdrop{background:#082d3bab}dialog section{background:#103e3b;color:white}dialog h2{color:white}td small{display:block}tr:hover td{background:#f5faf9}[hidden]{display:none!important}@media(max-width:720px){label{min-width:125px}nav small{margin:0}form,section{gap:7px;padding:10px}td,th{padding:7px 10px}.bar span{display:none}#pick{width:100%}.bar b{font-size:13px}.bar small{font-size:11px}}\n@media(max-width:720px){form{display:grid;grid-template-columns:1fr 1fr}form label:last-of-type{grid-column:1/-1}#sum table{white-space:normal;font-size:12px}#sum td,#sum th{padding:6px 3px}#sum td button{min-width:36px;padding:5px}#sum td:first-child{padding-left:7px}}  \n.duo{display:grid;grid-template-columns:minmax(0,1fr) 318px;border-block:1px solid #dae6e5}\n#sum{max-height: max(360px,51vh)}\n#sum table{white-space:normal}#sum td,#sum th{padding-inline:12px}\n#sum tr:last-child{position:sticky;bottom:0}\n#sum th{z-index:2}\n#chart{border-left:1px solid #dae6e5;background:#f9fcfb;display:flex;flex-direction:column;justify-content:center;padding:14px 19px;gap:10px}\n#chart h3{margin:0;text-align:center;font-size:15px}\n.ring{width:170px;max-width:100%;margin:0 auto;position:relative}\n.ring svg{display:block;width:100%;transform:rotate(-90deg)}\n.ring button{position:absolute;top:21%;left:21%;width:58%;height:58%;background:transparent;border:none;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#123e3c}\n.ring b{font-size:30px;line-height:1.1}.ring span{font-size:12px}\n.ring circle[data-i]{cursor:pointer;transition:stroke-width .12s}.ring circle[data-i]:hover{stroke-width:16}\n.legend button{border:0;background:none;font-size:13px;min-height:31px;width:100%;display:grid;grid-template-columns:10px 1fr 25px 55px;gap:6px;align-items:center;text-align:left;padding:5px;color:#244848}\n.legend strong,.legend span{text-align:right}.legend span{font-weight:400}.legend i{width:10px;height:10px;border-radius:50%}\n#chart .empty{text-align:center;color:#547075}\n@media(max-width:920px){.duo{grid-template-columns:100%}#chart{border-left:0;border-top:1px solid #dae6e5;display:grid;grid-template-columns:minmax(100px,150px) minmax(230px,320px);align-items:center}#chart h3{grid-column:1/-1}}\n@media(max-width:720px){#sum td,#sum th{padding-inline:4px}}\n@media(max-width:470px){#chart{display:flex;padding:12px;gap:5px}.legend{width:100%}.ring{width:136px}.ring b{font-size:24px}}\n#detail{border-top:0}#detail>section{background:#124981;color:white}#detail th{background:#1862a3;color:white;border-color:#1862a3}#detail>section button{background:transparent;color:white;border:1px solid #ffffffa0}#detail>section #excel{background:white!important;color:#124981!important}#detail>section button:hover,#detail>section button:focus-visible{background:#09325c!important}#detail>section #excel:hover{background:#e6f1ff!important}:host{display:block;background:#f0f5f5;color:#133d40;font:15px/1.35 'Segoe UI',Arial}\nmain{margin:auto;width:100%;max-width:1240px}\nnav{margin:0 0 12px}nav small{flex:1;text-align:right}\n#reports,#detail{background:white;border-radius:12px;border:1px solid #d6e3e2;overflow:hidden;margin-bottom:12px}\n#sum tbody tr:last-child{bottom:auto;position:static}\n#sum tbody tr:last-child td{background:#edf6f4;position:sticky;bottom:0}\n#sum td:first-child{overflow-wrap:anywhere}\n#sum thead tr:last-child{position:static}\n#detail summary{padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#124981;color:white}\n#detail summary button{background:transparent;color:white;border:1px solid #ffffffa0}\n#detail summary button.go{color:#124981!important;background:white!important}\n#detail .scroll{max-height:48vh;overflow:auto}\n#detail table{min-width:780px;white-space:normal;overflow-wrap:anywhere}\n#detail td small{display:block}#detail td button{white-space:nowrap}\n#detail th{background:#1862a3;color:white;z-index:1}\n#detail em{padding:4px 9px;border-radius:20px;font-style:normal;font-size:13px;font-weight:600}\n.ok{background:#e1f6ed;color:#00694f}.pending{background:#fff2d3;color:#855600}\nbutton.on{background:#006e61!important;color:#fff!important}\n.legend button.on{background:#deefea!important;color:#00574e!important}\n#chart circle.on{stroke-width:16}\nbutton.busy{background:#175caa!important;color:white!important}\nbutton.busy:before{content:\"\";display:inline-block;width:12px;height:12px;border:2px solid #ffffff88;border-top-color:white;border-radius:50%;margin-right:6px;animation:spin .7s linear infinite}\n@keyframes spin{to{transform:rotate(360deg)}}\n@media(max-width:720px){nav small{text-align:left}#sum td,#sum th{padding-inline:4px}#detail summary h2{width:100%}}\n#filters .go{color:white;background:#006e61}\n#filters .go.busy{background:#175caa!important}\n#sum button.on{background:#006e61!important;color:white!important}\n#detail summary button:hover{background:#09325c!important;color:white!important}\n#detail summary button.go:hover{background:#e6f1ff!important;color:#124981!important}\n#detail summary h2{margin-right:auto}\n#detail button[data-exp]{background:#006e61;color:white;border-color:#006e61}\n#detail button[data-exp]:hover{background:#024e45!important}\n#sum td:not(:first-child) button:hover{background:#006e61;color:white}\n@media(max-width:720px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}#filters label{min-width:0}#filters input,#filters select{min-width:0;padding-inline:4px}#detail summary{padding:10px 8px}#detail summary button{font-size:13px;padding:7px}#detail summary button.go{margin-left:0!important}#sum th{overflow-wrap:normal}}\n@media(min-width:721px){\n #filters{display:grid;grid-template-columns:minmax(142px,1fr) minmax(142px,1fr) minmax(140px,2fr) auto auto;align-items:end;gap:10px}\n #filters label{min-width:0}\n #filters input,#filters select{display:block;min-width:0}\n}\n</style>\n<main><nav><select id=pick aria-label=\"Seleccionar cuadro\"><option>01 · Estado de los expedientes</option><option>02 · Inspecciones y asignaciones</option><option>03 · Expedientes por petitorio</option><option>04 · Recepción de boletas</option><option selected>05 · Tiempos de atención</option></select><small id=cut role=status>Pulsa Consultar para aplicar los filtros.</small></nav>\n<form id=filters><label>Registro desde<input type=date id=start></label><label>Registro hasta<input type=date id=end></label><label>Petitorio<select id=pet><option value=\"\">Todos los petitorios</option></select></label><button class=go>Consultar</button><button type=button id=clear>Limpiar</button></form>\n<article id=reports hidden><section><h2 id=title1></h2><select id=sub aria-label=\"Agrupar por\"><option>Por trabajo y ejecutor</option><option>Por responsable</option></select><small id=hint></small></section><div class=duo><div class=wrap id=sum></div><aside id=chart></aside></div><p id=info></p></article>\n<article id=detail hidden></article></main>";
  document.body.append(z);
- z.onclose=()=>{window.removeEventListener('resize',alignPair);z.remove()};
+ z.onclose=()=>z.remove();
  z.oncancel=e=>{if(busy)e.preventDefault()};
  z.querySelector('button').onclick=()=>{if(!busy)z.close()};
- const $=id=>root.getElementById(id),fmt=d=>d?date(d):'—';
- let cases=[],bills=[],staff=[];
+ const $=id=>root.getElementById(id),el=$,fmt=d=>d?date(d):'—';
+ let cases=[],staff=[],sets=[],cut='',loaded=false;
+ $('hint').textContent='Selecciona una cifra para ver el detalle.';
+ types.forEach(t=>$('pet').add(new Option(t,t)));
+ const avg=arr=>arr.length?(arr.reduce((sum,b)=>sum+b.days,0)/arr.length).toFixed(2).replace('.',','):'—';
+ function clearAll(){
+   loaded=false;cases=[];sets=[];staff=[];
+   $('detail').hidden=$('reports').hidden=true;
+   $('cut').textContent='Pulsa Consultar para aplicar los filtros.';
+   for(const k of ['detail','sum','chart'])$(k).textContent='';
+ }
+ $('clear').onclick=()=>{$('filters').reset();clearAll()};
+ $('filters').oninput=clearAll;
+ $('filters').onchange=clearAll;
+ $('filters').onsubmit=async e=>{
+   e.preventDefault();if(busy)return;
+   clearAll();
+   const from=$('start').value,to=$('end').value,type=$('pet').value;
+   if(from&&to&&from>to){$('cut').textContent='La fecha de inicio debe ser anterior o igual a la final.';return}
+   const stop=progreso(root.querySelector('.go')),controls=Array.from($('filters').elements);
+   controls.forEach(x=>x.disabled=true);
+   try{
+     const res=await gateway7('panel13',{from,to,type});
+     if(!res.corte||!Array.isArray(res.staff))throw Error('Actualiza Dashboard.gs y publica la versión de Factibilidades.');
+     if(!z.open||!sesion7)return;
+     staff=res.staff;cases=res.rows;cut=res.corte;
+     cases.forEach((c,i)=>{
+       c.i=i;c.bills=c.b.map(b=>b.n);c.vis.forEach(v=>v.c=c);
+       c.age=(Date.parse(cut)-Date.parse(c.reg))/86400000;
+       const actual=c.vis.find(v=>!v.done);
+       c.owner=exempt(c)?-2:actual?actual.t:-1;
+       c.who=c.owner===-2?'No aplica':c.owner===-1?'Por derivar':staff[c.owner];
+     });
+     loaded=true;
+     $('cut').textContent='Corte al '+fmt(cut)+' · '+cases.length+' expedientes';
+     render177();
+   }catch(err){clearAll();mensaje154('error','No se pudo consultar el panel',err.message)}
+   finally{stop();controls.forEach(x=>x.disabled=false)}
+ };
+ $('pick').onchange=$('sub').onchange=render177;
  root.addEventListener('click',async e=>{
    const b=e.target.closest('button');if(!b||busy)return;
    if(b.hasAttribute('data-set'))showSet(+b.dataset.set,b);
    if(b.hasAttribute('data-exp'))await openRow(0,'view',cases[+b.dataset.exp].id,b);
-   if(b.hasAttribute('data-close')){ $('detail').hidden=true;root.querySelector('.on')?.classList.remove('on') }
+   if(b.hasAttribute('data-close')){$('detail').hidden=true;root.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}
  });
-types.forEach(t=>$('pet').add(new Option(t,t)));
-const avg=arr=>arr.length?(arr.reduce((sum,b)=>sum+b.days,0)/arr.length).toFixed(2).replace('.',','):'—';
-function timing(list,t){
- const all=bills.filter(b=>Number.isFinite(b.days)&&b.days>=0);
- const groups=types.map((name,i)=>[name,i]).filter(([name])=>!t||t===name).map(([name,i])=>['P'+String(i+1).padStart(2,'0')+' · '+name,all.filter(b=>b.c.type===name)]);
- groups.push(['Total general',all]);
- $('times').innerHTML='<table><tr><th>Petitorio</th><th>Boletas</th><th>Promedio (días)</th></tr>'+groups.map(([label,rows])=>{
- const k=sets.push({label,rows,time:true})-1;
- const link=v=>'<button data-set="'+k+'">'+v+'</button>';
- return '<tr><td>'+esc(label)+'</td><td>'+link(rows.length)+'</td><td>'+(rows.length?link(avg(rows)):'—')+'</td></tr>'
- }).join('')+'</table>'
-}
-let sets=[];
-function number(label,rows,exp=false,caption=''){
- const k=sets.push({label,rows,exp})-1;
- return '<button aria-label="'+esc(label)+' · '+rows.length+'" data-set="'+k+'">'+caption+'<b>'+rows.length+'</b></button>'
-}
-function decode16(name){const t=document.createElement('textarea');t.innerHTML=name;return t.value}
-function table(id,head,groups,all,exp=false){
- groups.push(['Total',all]);
- $(id).innerHTML='<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+groups.map(([name,arr])=>'<tr><td>'+name+'</td>'+[arr,arr.filter(v=>v.done),arr.filter(v=>!v.done)].map((rows,k)=>'<td>'+number((name==='Total'?({work:'Visitas',team:'Asignaciones',petTable:'Expedientes por petitorio'})[id]:decode16(name)).replace('<small>',' · ').replace('</small>','')+' · '+head[k+1],rows,exp)+'</td>').join('')+'</tr>').join('')+'</table>'
-}
-function clearAll(){sets=[];$('reports').hidden=$('detail').hidden=true;$('hint').textContent='Pulsa Consultar para aplicar los filtros. Las fechas corresponden al registro del expediente.'}
-$('filters').onreset=clearAll;$('filters').oninput=clearAll;
+ function render177(){
+   if(!loaded)return;
+   const k=$('pick').selectedIndex,by=$('sub').selectedIndex;
+   sets=[];$('detail').hidden=true;$('detail').textContent='';$('reports').hidden=false;$('sub').hidden=k!==1;
+   $('title1').textContent=['Estado de los expedientes','Inspecciones y reinspecciones','Expedientes por petitorio','De la emisión a la recepción','Antigüedad de expedientes pendientes'][k];
+   const rows=k===1?cases.flatMap(c=>c.vis):
+     k===3?cases.flatMap(c=>c.b.map((x,j)=>({...x,c,j,days:(Date.parse(x.received)-Date.parse(x.issued))/86400000}))).filter(x=>x.days>=0):
+     k===4?cases.filter(c=>!c.done).sort((a,b)=>b.age-a.age):cases;
+   const grupos=[],futuro=k===4&&rows.some(x=>x.age<0);
+   const group=(name,test)=>grupos.push([name,rows.filter(test)]);
+   if(k===1&&by)staff.forEach((s,i)=>group(s,x=>x.t===i));
+   else if(k===1)for(const kind of ['Inspección','Reinspección'])for(const who of ['Hidrandina','Contratista'])
+     group(kind+' · '+who,x=>x.kind===kind&&(x.t===0)===(who==='Contratista'));
+   if(k===4){
+     staff.forEach((s,i)=>group(s,x=>x.owner===i));
+     group('Por derivar',x=>x.owner===-1);group('No aplica',x=>x.owner===-2);
+   }
+   if(k===2||k===3)types.forEach((t,i)=>{
+     if(!$('pet').value||$('pet').value===t)group('P'+String(i+1).padStart(2,'0')+' · '+t,x=>(x.c||x).type===t)
+   });
+   grupos.push(['Total general',rows]);
+   const head=k===4?['Responsable vigente','Pendientes','0–2 días','3–5 días','Más de 5 días',...(futuro?['Fecha futura']:[])]:
+    k===3?['Petitorio','Boletas','Promedio (días)']:k===1?[by?'Responsable':'Trabajo · Ejecutor','Asignadas','Ejecutadas','Pendientes']:[k?'Petitorio':'Expedientes','Total','Atendidos','Pendientes'];
+   function link(label,arr){
+     return sets.push({label,rows:arr,exp:k!==1&&k!==3,time:k===3,age:k===4})-1
+   }
+   $('sum').innerHTML='<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+grupos.map(([name,a])=>{
+     const parts=k===4?[a,a.filter(x=>x.age>=0&&x.age<=2),a.filter(x=>x.age>=3&&x.age<=5),a.filter(x=>x.age>5),...(futuro?[a.filter(x=>x.age<0)]:[])]:
+       k===3?[a,a]:[a,a.filter(x=>x.done),a.filter(x=>!x.done)];
+     return '<tr><td>'+esc(name)+'</td>'+parts.map((arr,i)=>'<td><button data-set="'+link(name+' · '+head[i+1],arr)+'">'+(k===3&&i?avg(arr):arr.length)+'</button></td>').join('')+'</tr>'
+   }).join('')+'</tbody></table>';
+   $('sum').scrollTop=0;
+   $('info').textContent=k===4?'Días calendario desde el registro hasta el corte. Cada pendiente cuenta una vez. Por derivar incluye casos sin asignación activa tras un descargo. Los rangos no indican vencimiento.':
+     k===3?'Una boleta recibida el día de su emisión cuenta como 0 días. El promedio incluye las boletas con fechas válidas.':
+     k===1?'Una ficha registrada cuenta como ejecución, incluso si el resultado fue no factible.':'Cada expediente se cuenta una sola vez.';
+   drawChart(k,rows,by,link)
+ }
+function drawChart(k,rows,by,link){
+ const chart=el('chart'),total=rows.length;
+ const heading=['Estado de los expedientes',by?'Ejecución de trabajos':'Trabajos por ejecutor','Estado por petitorio','Tiempo de recepción','Antigüedad de pendientes'][k];
+ const unit=k===1?'trabajos':k===3?'boletas':'expedientes';
+ let items=[];
+ const add=(label,color,fn)=>items.push({label,color,b:rows.filter(fn)});
+ if(k===4||k===3){
+ const t=r=>k===3?r.days:r.age;
+ if(k===3)add('El mismo día','#078375',r=>t(r)===0);
+ add(k===3?'1–2 días':'0–2 días',k===3?'#3878ba':'#078375',r=>t(r)>=0&&t(r)<=2&&(k!==3||t(r)>0));
+ add('3–5 días','#e5a125',r=>t(r)>=3&&t(r)<=5);
+ add('Más de 5 días','#c94950',r=>t(r)>5);if(rows.some(r=>t(r)<0))add('Fecha futura','#667585',r=>t(r)<0)
+ }else if(k===1&&!by){
+ add('Hidrandina','#087c71',r=>r.t!==0);add('Contratista','#3878ba',r=>r.t===0)
+ }else if(k===2){
+ const active=types.map(t=>({t,n:rows.filter(r=>r.type===t).length})).filter(a=>a.n).sort((a,b)=>b.n-a.n);
+ const top=active.slice(0,active.length>4?3:4).map(a=>a.t);
+ top.forEach((t,i)=>add(t,['#087c71','#3878ba','#d69022','#8763ae'][i],r=>r.type===t));
+ if(active.length>4)add('Otros petitorios','#8763ae',r=>!top.includes(r.type))
+ }else{
+ add(k===1?'Ejecutados':'Atendidos','#078375',r=>r.done);add('Pendientes','#e5a125',r=>!r.done)
+ }
+ const title=k===2?'Expedientes por petitorio':heading;
+ if(!total){chart.innerHTML='<h3>'+title+'</h3><p class=empty>Sin datos para los filtros aplicados.</p>';return}
 
-$('filters').onsubmit=async e=>{
- if(busy){e.preventDefault();return}
- e.preventDefault();clearAll();const a=$('start').value,b=$('end').value,t=$('pet').value;
- if(a&&b&&a>b){$('hint').textContent='La fecha inicial debe ser anterior o igual a la final.';return}
-
- const stop=progreso(root.querySelector('.go')),controls=Array.from($('filters').elements);
- controls.forEach(x=>x.disabled=true);
- try{
- const res=await gateway7('panel13',{from:a,to:b,type:t});
- if(!Array.isArray(res.staff))throw Error('Actualiza Dashboard.gs y publica la nueva versión de Factibilidades.');
- staff=res.staff;cases=res.rows;
- cases.forEach((c,i)=>{c.i=i;c.bills=c.b.map(x=>x.n);c.vis.forEach(v=>v.c=c)});
- bills=cases.flatMap(c=>c.b.map((x,j)=>({...x,c,j,days:(Date.parse(x.received)-Date.parse(x.issued))/86400000})));
- const list=cases,all=list.flatMap(c=>c.vis);
- $('reports').hidden=false;$('hint').textContent='Registro del expediente · Selecciona una cifra para ver el detalle. Una visita con ficha cuenta como atendida, incluso si el resultado es «No factible».';
- $('cards').innerHTML=['Expedientes','Atendidos','Pendientes'].map((h,k)=>number(k?'Expedientes · '+h:h,list.filter(c=>!k||c.done===(k===1)),true,h)).join('');
- table('work',['Trabajo','Total','Atendidas','Pendientes'],['Inspección','Reinspección'].flatMap(kind=>['Hidrandina','Contratista'].map((s,j)=>[kind+'<small>'+s+'</small>',all.filter(v=>v.kind===kind&&(!v.t)===!!j)])),all);
- table('team',['Responsable','Asignadas','Ejecutadas','Pendientes'],staff.map((s,i)=>[esc(s)+(i?'<small>Hidrandina</small>':''),all.filter(v=>v.t===i)]),all)
- table('petTable',['Petitorio','Total','Atendidos','Pendientes'],types.map((name,i)=>[name,i]).filter(([name])=>!t||name===t).map(([name,i])=>['P'+String(i+1).padStart(2,'0')+' · '+name,list.filter(c=>c.type===name)]),list,true);
- timing(list,t);alignPair();
-
- }catch(err){clearAll();mensaje154('error','No se pudo consultar el panel',err.message)}
- finally{stop();controls.forEach(x=>x.disabled=false)}
-};
+ let start=0,paths='',legend='';
+ for(const {label,color,b} of items){
+ const n=b.length,part=100*n/total,percent=part.toLocaleString('es-PE',{maximumFractionDigits:1})+' %',id=link(label,b);
+ if(n)paths+='<circle data-i="'+id+'" cx="50" cy="50" r="40" stroke="'+color+'" pathLength="100" stroke-dasharray="'+(part===100?100:Math.max(part-Math.min(.55,part/5),0))+' 100" stroke-dashoffset="'+(-start)+'"><title>'+esc(label)+' · '+n+' · '+percent+'</title></circle>';
+ start+=part;
+ legend+='<button data-i="'+id+'"><i style="background:'+color+'"></i><div>'+esc(label)+'</div><strong>'+n+'</strong><span>'+percent+'</span></button>'
+ }
+ chart.innerHTML='<h3>'+title+'</h3><div class=ring><svg viewBox="0 0 100 100" fill="none" stroke-width="13" aria-hidden="true">'+paths+'</svg><button data-i="'+link('Total general',rows)+'"><b>'+total+'</b><span>'+unit+'</span></button></div><div class=legend>'+legend+'</div>';
+ chart.onclick=e=>{const btn=e.target.closest('[data-i]');if(btn)!busy&&showSet(+btn.dataset.i,btn)}
+}
 function state(o,exp){return '<em class="'+(o.done?'ok':'pending')+'">'+(o.done?(exp?'Atendido':'Atendida'):'Pendiente')+'</em>'}
-function alignPair(){
- const left=root.querySelectorAll('.pair section:first-child summary,#petTable tr'),right=root.querySelectorAll('.pair section:last-child summary,#times tr');
- if(left.length!==right.length)return;
- [...left,...right].forEach(el=>el.style.height='');
- if(innerWidth<931)return;
- const sizes=Array.from(left,(el,i)=>Math.ceil(Math.max(el.getBoundingClientRect().height,right[i].getBoundingClientRect().height)));
- sizes.forEach((h,i)=>left[i].style.height=right[i].style.height=h+'px')
-}
-window.addEventListener('resize',alignPair);
 function showSet(k,btn){
  root.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
  const {label,rows,exp}=sets[k],d=$('detail');d.hidden=false;
+ if(sets[k].age){
+   d.innerHTML='<summary><h2>'+esc(label)+' · '+rows.length+' expedientes</h2><button data-close>Cerrar detalle ×</button></summary>'+(rows.length?'<div class=scroll><table><tr><th>Expediente</th><th>Solicitante</th><th>Petitorio</th><th>Última boleta</th><th>Responsable</th><th>Registro</th><th>Días</th><th>Consulta</th></tr>'+rows.map(c=>
+   '<tr><td>'+esc(c.id)+'</td><td>'+esc(c.name)+'</td><td>'+esc(c.type)+'</td><td>'+esc(tail9(c.bills)||'—')+'</td><td>'+esc(c.who)+'</td><td>'+fmt(c.reg)+'</td><td><b>'+(c.age<0?'Futura':c.age)+'</b></td><td><button data-exp="'+c.i+'">Ver expediente</button></td></tr>').join('')+'</table></div>':'<p>No hay expedientes para esta selección.</p>');
+   addExport(d,k);d.scrollIntoView({block:'start'});return
+ }
  if(sets[k].time){
  d.innerHTML='<summary><h2>'+esc(label)+' · '+rows.length+' boletas'+(rows.length?' · Promedio de '+avg(rows)+' días':'')+'</h2><button data-close>Cerrar detalle ×</button></summary>'+(rows.length?'<div class=scroll><table><tr><th>Expediente</th><th>Solicitante / Petitorio</th><th>Boleta</th><th>Emisión</th><th>Recepción</th><th>Días</th><th>Consulta</th></tr>'+rows.map(b=>'<tr><td>'+esc(b.c.id)+'</td><td>'+esc(b.c.name)+'<small>'+esc(b.c.type)+'</small></td><td>'+esc(b.n)+'<small>'+(b.j?'Adicional':'Principal')+'</small></td><td>'+fmt(b.issued)+'</td><td>'+fmt(b.received)+'</td><td><b>'+b.days+'</b></td><td><button data-exp="'+b.c.i+'">Ver expediente</button></td></tr>').join('')+'</table></div>':'<p>Sin boletas para este petitorio.</p>');
  addExport(d,k);d.scrollIntoView({block:'start'});return
@@ -1050,10 +1107,14 @@ function workbook(set){
  const date=v=>v?Date.parse(v)/86400000+25569:'';
  const period=[$('start').value,$('end').value].map(v=>v?fmt(v):'Sin límite').join('  –  ');
  const count=time?rows.length+' boletas     /     Promedio de recepción     '+avg(rows)+' días calendario':rows.length+(exp?' expedientes':' trabajos');
- book['xl/sharedStrings.xml']=book['xl/sharedStrings.xml'].replace('XTITLE',()=>xml((time?'Recepción de boletas · ':'')+label)).replace('XFILTER',xml('Registro del expediente   '+period+'     /     '+($('pet').value||'Todos los petitorios')+'     /     Hidrandina')).replace('XCOUNT',xml(count));
+ book['xl/sharedStrings.xml']=book['xl/sharedStrings.xml'].replace('XTITLE',()=>xml((time?'Recepción de boletas · ':'')+label)).replace('XFILTER',xml('Registro del expediente   '+period+'     /     '+($('pet').value||'Todos los petitorios')+'     /     Hidrandina')).replace('XCOUNT',xml(count+(set.age?'   /   Corte al '+fmt(cut):'')));
+ if(set.age){
+   const key='xl/sharedStrings.xml';
+   book[key]=book[key].replace('>Dirección<','>Responsable<').replace('>Boletas<','>Última boleta<').replace('>Estado<','>Días<');
+ }
  const data=rows.map((r,i)=>{
  const c=exp?r:r.c;
- const values=time?[c.id,c.name,c.type,String(r.n),r.j?'Adicional':'Principal',date(r.issued),date(r.received),r.days]:exp?[c.id,date(c.reg),c.name,c.addr,c.type,c.bills.join(', '),c.done?'Atendido':'Pendiente']:[c.id,String(r.bill),r.kind+' '+r.seq,staff[r.t],date(r.day),r.num,date(r.date),r.done?'Atendida':'Pendiente',r.result||'',c.name,c.type];
+ const values=set.age?[c.id,date(c.reg),c.name,c.who,c.type,tail9(c.bills)||'',c.age<0?'Futura':c.age]:time?[c.id,c.name,c.type,String(r.n),r.j?'Adicional':'Principal',date(r.issued),date(r.received),r.days]:exp?[c.id,date(c.reg),c.name,c.addr,c.type,c.bills.join(', '),c.done?'Atendido':'Pendiente']:[c.id,String(r.bill),r.kind+' '+r.seq,staff[r.t],date(r.day),r.num,date(r.date),r.done?'Atendida':'Pendiente',r.result||'',c.name,c.type];
  return '<row r="'+(i+6)+'" ht="22" customHeight="1">'+values.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(i+6)+'" s="'+styles[i%2][j]+'" '+(typeof v==='number'?'t="n"><v>'+v+'</v>':'t="inlineStr"><is><t>'+xml(v)+'</t></is>')+'</c>').join('')+'</row>'
  }).join('');
  book['xl/workbook.xml']=book['xl/workbook.xml'].replace('$6</definedName>',()=>'$'+(rows.length+5)+'</definedName>');
@@ -1066,7 +1127,7 @@ function addExport(d,k){
  const btn=document.createElement('button');btn.className='go';btn.style.marginLeft='auto';btn.textContent='↓  Exportar a Excel';
  btn.onclick=()=>{if(busy)return;try{
  const a=document.createElement('a');a.href=URL.createObjectURL(workbook(set));
- a.download='Factibilidades_'+(set.time?'Recepcion':set.exp?'Expedientes':'Visitas')+'_'+set.label.replace(/[^a-z0-9áéíóúñ]+/gi,'_')+'.xlsx';
+ a.download='Factibilidades_'+(set.age?'Tiempos_atencion':set.time?'Recepcion':set.exp?'Expedientes':'Visitas')+'_'+set.label.replace(/[^a-z0-9áéíóúñ]+/gi,'_')+'.xlsx';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(err){mensaje154("error","No se pudo exportar el detalle",err.message)}
  };
  d.querySelector('summary button').before(btn)
@@ -1649,6 +1710,7 @@ function resultado911(title,detail,warning=false){
  return mensaje154(warning?(/^No se/.test(title)?'error':'warn'):'ok',title,detail)
 }
 function guardado911(resp){
+ if(resp.aviso177)return resultado911('Cambios guardados · Revisar adjuntos',resp.aviso177,true);
  const b=tail9(d.b||[]),v=tail9(d.ins||[]),id=resp.id||d.id||'',boleta=b?.num?'Boleta N.º '+b.num:'';
  const ref=[id,boleta].filter(Boolean).join(' · ');
  switch(task){

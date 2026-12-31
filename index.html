@@ -458,7 +458,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V16.6.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.0</small>
  </div>
 </section>
 
@@ -644,7 +644,8 @@ async function consult102(){
  clear102();
  const stop=progreso($('consult102'));
  try{
- const v=await servicio();
+ const v=await gateway7('list',{filtros17:{from:first.value,to:last.value,
+   type:$('filter').selectedIndex>0?$('filter').value:'',q:$('q').value.trim()}});
  queried102=true;aplicar(v,false)
  }catch(e){queried102=false;if(sesion7){clear102();aviso(e.message||'No se pudo completar la consulta. Intenta nuevamente.',true)}}
  finally{stop()}
@@ -663,7 +664,7 @@ if(!queried102){
  $('status').textContent='Resultados de la consulta · '+a.length+' expediente'+(a.length===1?'':'s');
  if(mode)a=a.filter(r=>r.state===states[mode-1]);pageN=Math.max(0,Math.min(p,Math.ceil(a.length/10)-1));let start=pageN*10;
 let html=a.slice(start,start+10).map(rowHTML);let rows=$('list');let sc=rows.parentNode.parentNode.scrollLeft;
-if(!html.length)rows.innerHTML='<tr><td colspan="8">'+(data.rows.length?'Sin coincidencias. Prueba con otro filtro.':(permite10('new')?'Usa Nuevo expediente para registrar la primera boleta.':'No hay expedientes disponibles.'))+'</td></tr>';
+if(!html.length)rows.innerHTML='<tr><td colspan="8">'+(data.rows.length||$('q').value.trim()||$('from102').value||$('to102').value||$('filter').selectedIndex>0?'Sin coincidencias. Prueba con otro filtro.':(permite10('new')?'Usa Nuevo expediente para registrar la primera boleta.':'No hay expedientes disponibles.'))+'</td></tr>';
 else{if(rows.querySelector('[colspan]'))rows.innerHTML='';while(rows.children.length>html.length)rows.lastChild.remove();
 html.forEach((h,i)=>{let r=rows.children[i];if(!r){r=document.createElement('tr');rows.append(r)}if(r._html!==h){r.innerHTML=h;r._html=h}})}
 rows.parentNode.parentNode.scrollLeft=sc;
@@ -2126,6 +2127,7 @@ function cabecera6(v){
  $('settings6').hidden=!v.admin;$('nuevo').hidden=!permite10('new');
 }
 function aplicar(v,nuevo){
+ if(v?.personal17)v.rows=data.rows;
  if(v?.changed){
  const i=data.rows.findIndex(r=>r.id===v.changed);
  if(i>=0){if(v.row)data.rows[i]=v.row;else data.rows.splice(i,1)}
@@ -2189,7 +2191,7 @@ $('file7').onclose=limpiarArchivo7;
 
 // Bandeja de trabajo del operador. No comparte el listado general ni guarda datos localmente.
 const bandeja15=(()=>{
- let jobs=[],mode15=1,page=0,filter={},dirty=false,loaded=false;
+ let totalPendientes17=0,jobs=[],mode15=1,page=0,filter={},dirty=false,loaded=false;
  const home=$('home15'),area=$('inbox15'),notice=$('status15'),form=$('filters15');
  const operator=()=>data.role==='Operador'&&!!sesion7;
  const applicable=(x,k)=>!k||(k===2)===x.done;
@@ -2316,7 +2318,7 @@ const bandeja15=(()=>{
   sync162();
   const cards=$('metrics15'),body=$('jobs15'),pages=$('pages15');
   cards.textContent=body.textContent=pages.textContent='';
-  $('counter15').textContent=loaded?String(jobs.filter(x=>!x.done).length):'';
+  $('counter15').textContent=loaded?String(totalPendientes17):'';
   const filtered=jobs.filter(matching);
   ['Asignadas','Pendientes','Con descargo'].forEach((title,k)=>{
    const btn=action('',()=>{if(!busy){mode15=k;page=0;render15()}},mode15===k?'active':'');
@@ -2365,10 +2367,12 @@ const bandeja15=(()=>{
   jobs=[];loaded=false;page=0;render15();notice.textContent='Consultando tus asignaciones…';
   const stop=progreso($('go15'));
   try{
-   const rows=await gateway7('bandeja15',{op:'list'});
+   const res=await gateway7('bandeja15',{op:'list',filtros17:filter});
+   const rows=Array.isArray(res)?res:res?.rows;
    if(session!==sesion7)return;
    if(!Array.isArray(rows))throw Error('Verifica la versión de Apps Script.');
-   if(!operator())choices(rows);jobs=rows;loaded=true;notice.textContent='Los filtros de fecha corresponden a la derivación de la boleta.';
+   totalPendientes17=res.pendientes??rows.filter(x=>!x.done).length;
+   if(!operator())choices(res.opciones||rows);jobs=rows;loaded=true;notice.textContent='Los filtros de fecha corresponden a la derivación de la boleta.';
   }catch(e){if(session===sesion7){notice.textContent=e.message;resultado911('No se pudo consultar la bandeja',e.message,true)}}
   finally{stop();if(session===sesion7)render15()}
  }
@@ -2380,6 +2384,7 @@ const bandeja15=(()=>{
    if(session!==sesion7)return;
    if(!row?.trabajo15||row.trabajo15.id!==x.id)throw Error('Pulsa Consultar y vuelve a intentarlo.');
    d=row;token=uuid();idx=-1;
+   totalPendientes17=Math.max(0,totalPendientes17+Number(x.done)-Number(row.trabajo15.done));
    jobs=jobs.map(j=>j.id===x.id?row.trabajo15:j);
   }catch(e){if(session===sesion7)resultado911('No se pudo abrir el trabajo',e.message,true);return}
   finally{stop()}
@@ -2426,6 +2431,7 @@ const bandeja15=(()=>{
  function saved(){
   const x=d.trabajo15,v=tail9(d.ins);
   dirty=false;
+  if(jobs.some(j=>j.id===x.id&&!j.done))totalPendientes17=Math.max(0,totalPendientes17-1);
   jobs=jobs.map(j=>j.id===x.id?{...j,done:true,sheet:v.num,result:v.result,sheets:[...j.sheets,v.num]}:j);
   render15();notice.textContent='Descargo registrado. Puedes revisarlo en Con descargo.';
  }

@@ -278,28 +278,30 @@ dialog.modal98{width:min(470px,94vw)}.modal98 article{white-space:pre-line;max-h
  #bodyForm .resumen910{padding:10px 12px;flex-wrap:wrap;gap:6px}
 }
 dialog.hist911,dialog.ok911{box-shadow:0 16px 60px #052d3940;overflow-wrap:anywhere;color:#143d42}
-dialog.hist911{width:min(610px,94vw)}
+dialog.hist911{width:min(930px,95vw)}
 .hist911 .cap911{display:flex;align-items:center;justify-content:space-between;background:#103f41;color:white;padding:16px 20px;gap:10px}
 .hist911 h2,.ok911 h2{margin:0;font-size:20px;line-height:1.25;color:inherit}
 .hist911 .cap911 small{display:block;color:#ddf4f1;font-size:13px;margin-top:4px}
 .hist911 .cap911 button{background:transparent;color:white;border:1px solid #ffffff80;width:36px;height:36px;justify-content:center;padding:0;font-size:22px;flex:none}
-.hist911 ol{margin:0;padding:18px 20px;max-height:58vh;overflow:auto;list-style:none}
-.hist911 li{position:relative;padding-left:43px}
-.hist911 li:not(:last-child){padding-bottom:20px}
-.hist911 li:not(:last-child):before{content:'';position:absolute;top:30px;bottom:0;left:15px;border-left:2px solid #cbdedb}
-.hist911 .seq911{position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;background:#edf2f4;border-radius:50%;font-weight:700;color:#43616b}
-.hist911 li:first-child .seq911{background:#006c60;color:white}
-.hist911 .date911{display:flex;align-items:center;gap:10px;min-height:32px;font-size:16px;font-weight:700;flex-wrap:wrap}
-.hist911 .date911 span{font-size:12px;background:#def4eb;color:#00604d;border-radius:18px;padding:3px 10px}
-.hist911 dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 0;border:1px solid #dbe6e7;background:#f7fafb;border-radius:10px;padding:12px 15px}
-.hist911 dt{color:#506871;font-size:13px}.hist911 dd{margin:2px 0 0;font-weight:600}
-.hist911 .note911{grid-column:1/-1;border-top:1px solid #dfe8ea;padding-top:8px}.hist911 .note911 dd{white-space:pre-wrap;font-weight:400}
+.hist911 .der172{max-height:56vh;overflow:auto;overscroll-behavior:contain}
+.hist911 table{display:table;min-width:670px;table-layout:fixed;white-space:normal;border-spacing:0;border-collapse:separate}
+.hist911 thead{display:table-header-group}.hist911 tbody{display:table-row-group}
+.hist911 tr{display:table-row}
+.hist911 tr>*{display:table-cell;width:auto;vertical-align:middle;padding:12px;text-align:left;border-bottom:1px solid #e1ebed;font-size:14px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.hist911 tr>*:first-child{width:56px;text-align:center;font-weight:700}
+.hist911 tr>*:nth-child(2){width:125px}
+.hist911 tr>*:nth-child(3){width:26%}
+.hist911 tr>th{position:sticky;top:0;background:#eaf1f3;color:#35545d;z-index:1}
+.hist911 tbody tr:nth-child(even){background:#f7fafb}
+.hist911 td:last-child{white-space:pre-wrap}
+.hist911 td small{display:block;color:#47646b;margin-top:2px;font-size:13px}
+.hist911 .vig172{display:block;width:fit-content;font-size:12px;font-weight:bold;color:#00604d;background:#def4eb;border-radius:18px;padding:2px 9px;margin-top:4px}
 .hist911 footer{display:flex;justify-content:flex-end;padding:10px 20px;border-top:1px solid #dae3e4}
 dialog.ok911{width:min(390px,92vw);padding:24px;text-align:center;border-top:5px solid #007365}
 .ok911 svg{display:block;margin:0 auto 12px}.ok911 p{margin:8px 0 20px;color:#415b64;white-space:pre-line}
 .ok911 button.primary{margin:auto;min-width:120px;justify-content:center}
 dialog.ok911.warning911{border-color:#a26108}
-@media(max-width:480px){.hist911 dl{grid-template-columns:1fr}.hist911 ol,.hist911 .cap911{padding:14px}.hist911 h2{font-size:17px}}
+@media(max-width:480px){.hist911 .cap911{padding:14px}.hist911 h2{font-size:17px}}
 #form .grid10{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .pass10{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px}
 #nuevo[hidden],#people[hidden],#settings6[hidden]{display:none!important}
@@ -458,7 +460,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.2</small>
  </div>
 </section>
 
@@ -1628,12 +1630,13 @@ function validar154(el){
 function history98(b){
  const z=document.createElement('dialog'),list=b.history.slice().reverse();
  z.className='hist911';z.setAttribute('aria-label','Derivaciones de la boleta');
- z.innerHTML='<div class="cap911"><div><h2>Derivaciones de la boleta</h2><small>'+esc(d.id)+' · Boleta N.º '+esc(b.num)+' · '+list.length+(list.length===1?' registro':' registros')+'</small></div></div><ol></ol><footer></footer>';
+ z.innerHTML='<div class="cap911"><div><h2>Derivaciones de la boleta</h2><small>'+esc(d.id)+' · Boleta N.º '+esc(b.num)+' · '+list.length+(list.length===1?' registro':' registros')+'</small></div></div><div class="der172" tabindex="0"><table aria-label="Derivaciones de la boleta"><thead><tr><th scope="col">N.º</th><th scope="col">Fecha</th><th scope="col">Ejecutor</th><th scope="col">Comentario</th></tr></thead><tbody></tbody></table></div><footer></footer>';
  const x=action('×',()=>z.close());x.setAttribute('aria-label','Cerrar derivaciones');z.firstChild.append(x);
- z.querySelector('ol').innerHTML=list.map((a,i)=>{
- const field=(label,value,cl='')=>'<div class="'+cl+'"><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>';
- return '<li><span class="seq911">'+esc(a.seq||list.length-i)+'</span><div class="date911">'+esc(a.when?date(a.when):'Fecha sin registrar')+(i?'':'<span>Vigente</span>')+'</div><dl>'+field('Ejecutor',a.who||'Sin registrar')+(a.person?field('Técnico responsable',a.person):'')+field('Comentario',a.note||'Sin comentario','note911')+'</dl></li>'
- }).join('');
+ z.querySelector('tbody').innerHTML=list.map((a,i)=>
+   '<tr><td>'+esc(a.seq||list.length-i)+'</td><td>'+esc(a.when?date(a.when):'Fecha sin registrar')+
+   (i?'':'<span class="vig172">Vigente</span>')+'</td><td><strong>'+esc(a.who||'Sin registrar')+'</strong>'+
+   (a.person?'<small>'+esc(a.person)+'</small>':'')+'</td><td>'+esc(a.note||'Sin comentario')+'</td></tr>'
+ ).join('');
  z.lastChild.append(action('Cerrar',()=>z.close(),'end'));
  z.onclose=()=>z.remove();document.body.append(z);z.showModal()
 }

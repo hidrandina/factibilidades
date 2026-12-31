@@ -458,7 +458,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V16.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V16.2</small>
  </div>
 </section>
 
@@ -581,7 +581,7 @@ body dialog.msg154.error,body dialog.msg154.remove{--tone:#a52c39}
 }
 </style>
 <main hidden id="inbox15">
- <div class="flex"><div><h1>Mi bandeja de trabajo</h1><p id="who15"></p></div>
+ <div class="flex"><div><h1>Mi bandeja de trabajo</h1><p id="who15"></p></div><button class="primary end" type="button" id="excel162" hidden disabled>Exportar pendientes a Excel</button>
 </div>
  <div id="metrics15" class="cards" aria-label="Trabajos asignados"></div>
  <div class="panel">
@@ -2122,7 +2122,7 @@ const bandeja15=(()=>{
   for(const id of ['metrics15','jobs15','pages15','status15','who15','counter15'])$(id).textContent='';
  }
  function start(){
-  reset15();home.hidden=false;
+  reset15();home.hidden=false;sync162();
   $('ownerBox151').hidden=$('techHead151').hidden=operator();
   form.classList.toggle('team151',!operator());
   if(!operator()){
@@ -2139,7 +2139,63 @@ const bandeja15=(()=>{
   return (!f.tech||x.tech===f.tech)&&(!f.from||x.when>=f.from)&&(!f.to||x.when<=f.to)&&(!f.kind||(x.order===1?'1':'2')===f.kind)&&
     (!f.q||[x.exp,x.addr,x.name,...x.bills,...x.sheets].some(y=>norm(y).includes(f.q)));
  }
+ function pendientes162(rows,day){
+  const main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const relations=items=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+items.map(([kind,target],i)=>'<Relationship Id="r'+i+'" Type="'+rel+'/'+kind+'" Target="'+target+'"/>').join('')+'</Relationships>';
+  const xml=x=>esc(x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+  const parts={'_rels/.rels':relations([['officeDocument','xl/workbook.xml']]),'xl/styles.xml':"<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><numFmts count=\"1\"><numFmt numFmtId=\"164\" formatCode=\"dd/mm/yyyy\"/></numFmts><fonts count=\"5\"><font><sz val=\"11\"/><color rgb=\"FF173C3A\"/><name val=\"Calibri\"/></font><font><b/><sz val=\"11\"/><color rgb=\"FFFFFFFF\"/><name val=\"Calibri\"/></font><font><b/><sz val=\"14\"/><color rgb=\"FFFFFFFF\"/><name val=\"Calibri\"/></font><font><b/><sz val=\"11\"/><color rgb=\"FF103F39\"/><name val=\"Calibri\"/></font><font><b/><sz val=\"11\"/><color rgb=\"FF105A96\"/><name val=\"Calibri\"/></font></fonts><fills count=\"6\"><fill><patternFill patternType=\"none\"/></fill><fill><patternFill patternType=\"gray125\"/></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF103F39\"/><bgColor indexed=\"64\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF006F61\"/><bgColor indexed=\"64\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFE4F3EF\"/><bgColor indexed=\"64\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFEFF7F6\"/><bgColor indexed=\"64\"/></patternFill></fill></fills><borders count=\"1\"><border/></borders><cellStyleXfs count=\"1\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/></cellStyleXfs><cellXfs count=\"14\"><xf xfId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"2\" fillId=\"2\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"1\" fillId=\"3\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"3\" fillId=\"4\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"3\" fillId=\"4\" borderId=\"0\" numFmtId=\"164\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"1\" fillId=\"2\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"left\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"4\" fillId=\"0\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" numFmtId=\"164\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"0\" fillId=\"5\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"0\" fillId=\"5\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"left\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"4\" fillId=\"5\" borderId=\"0\" numFmtId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf xfId=\"0\" fontId=\"0\" fillId=\"5\" borderId=\"0\" numFmtId=\"164\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf></cellXfs><cellStyles count=\"1\"><cellStyle name=\"Normal\" xfId=\"0\" builtinId=\"0\"/></cellStyles></styleSheet>"};
+  const links=[['styles','styles.xml']],sheets=[],groups=new Map();
+  for(const x of rows){
+   if(!groups.has(x.tech))groups.set(x.tech,[]);
+   groups.get(x.tech).push(x);
+  }
+  const cell=(ref,v,s)=>'<c r="'+ref+'" s="'+s+'" '+(typeof v==='number'?'t="n"><v>'+v+'</v>':'t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is>')+'</c>';
+  const row=(i,h,str)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+str+'</row>';
+  const line=(i,h,values,styles)=>row(i,h,values.map((v,k)=>cell('BCDEFGHI'[k]+i,v,styles[k])).join(''));
+  const serial=v=>Date.parse(v)/86400000+25569;
+  for(const list of groups.values()){
+   list.sort((a,b)=>a.when.localeCompare(b.when)||a.exp.localeCompare(b.exp));
+   const i=links.length,path='worksheets/sheet'+i+'.xml',name=list[0].responsable||'Sin nombre',n=list.length,ins=list.filter(x=>x.order===1).length;
+   links.push(['worksheet',path]);
+   const tab=groups.size===1?'Pendientes':i+' '+name.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ ._-]/g,' ').slice(0,25).trim();
+   sheets.push('<sheet name="'+xml(tab)+'" sheetId="'+i+'" r:id="r'+i+'"/>');
+   let body=row(2,34,cell('B2','HIDRANDINA    /    FACTIBILIDADES - VENTAS',1)+cell('H2','Inspecciones y reinspecciones sin descargo',2));
+   body+=row(3,35,cell('B3','Pendientes',3)+cell('C3','Técnico responsable    '+name,3)+cell('F3','Corte',3)+cell('G3',serial(day),4)+cell('H3','Derivación    '+(filter.from?date(filter.from):'Inicio')+'  –  '+(filter.to?date(filter.to):'Sin límite'),3));
+   body+=row(5,26,cell('B5','Trabajos pendientes',3)+cell('D5',n,2)+cell('E5','Inspecciones',3)+cell('G5',ins,2)+cell('H5','Reinspecciones',3)+cell('I5',n-ins,2));
+   body+=line(7,38,['Expediente','Petitorio','Boleta a atender','Clase de boleta','Tipo de trabajo','Fecha de derivación','Solicitante','Dirección'],Array(8).fill(5));
+   list.forEach((x,j)=>{
+    const h=Math.min(405,Math.max(43,18*Math.max(Math.ceil(x.addr.length/25),Math.ceil(x.name.length/18))));
+    body+=line(j+8,h,[x.exp,x.type,String(x.num),x.seq===1?'Principal':'Adicional N.º '+(x.seq-1),label9(x),serial(x.when),x.name,x.addr],[6,7,8,6,6,9,7,7].map(s=>s+4*(j%2)));
+   });
+   parts['xl/'+path]='<worksheet xmlns="'+main+'"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="7" topLeftCell="A8" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+[2,17,26,18,21,21,19,24,32].map((w,k)=>'<col min="'+(k+1)+'" max="'+(k+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+body+'</sheetData><autoFilter ref="B7:I'+(7+n)+'"/><mergeCells count="6">'+['B2:G2','H2:I2','C3:E3','H3:I3','B5:C5','E5:F5'].map(a=>'<mergeCell ref="'+a+'"/>').join('')+'</mergeCells><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  }
+  parts['xl/workbook.xml']='<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets>'+sheets.join('')+'</sheets></workbook>';
+  parts['xl/_rels/workbook.xml.rels']=relations(links);
+  parts['[Content_Types].xml']='<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+[['sheet.main','workbook.xml'],...links].map(([kind,path])=>'<Override PartName="/xl/'+path+'" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.'+kind+'+xml"/>').join('')+'</Types>';
+  return zip14(Object.entries(parts),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+ }
+ const excel162=$('excel162');
+ const allowed162=()=>operator()||data.admin||['Administrador','Asistente'].includes(data.role);
+ const dirty162=()=>filter.from!==$('from15').value||filter.to!==$('to15').value||filter.tech!==(operator()?'':owner.value)||filter.kind!==$('type15').value||filter.q!==norm($('search15').value.trim());
+ function sync162(){
+  excel162.hidden=!allowed162();
+  excel162.disabled=!loaded||dirty162()||!jobs.some(x=>!x.done&&matching(x));
+ }
+ form.addEventListener('input',sync162);form.addEventListener('change',sync162);
+ excel162.onclick=async()=>{
+  if(busy||!sesion7||area.hidden||!allowed162()||!loaded||dirty162())return;
+  const rows=jobs.filter(x=>!x.done&&matching(x));if(!rows.length)return;
+  const stop=progreso(excel162);
+  try{
+   const day=new Date(Date.now()-18000000).toISOString().slice(0,10);
+   const blob=pendientes162(rows,day);await validar142(blob);
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Factibilidades_Pendientes_'+day+'.xlsx';
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }catch(e){mensaje154('error','No se pudo exportar el reporte',e.message)}
+  finally{stop();sync162()}
+ };
  function render15(){
+  sync162();
   const cards=$('metrics15'),body=$('jobs15'),pages=$('pages15');
   cards.textContent=body.textContent=pages.textContent='';
   $('counter15').textContent=loaded?String(jobs.filter(x=>!x.done).length):'';

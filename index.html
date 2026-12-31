@@ -458,7 +458,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V16.2</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V16.3</small>
  </div>
 </section>
 
@@ -1789,7 +1789,68 @@ const FBM_PAGE=NATIVO8?'https://hidrandina.github.io/Factibilidad-Banco-de-Medid
 const FBM_KEY='fbm8-session';
 let sesion7='',archivo7='';
 try{sesion7=sessionStorage.getItem(FBM_KEY)||'';}catch(_){}
+// Tiempo de inactividad. No se guardan teclas, texto ni coordenadas.
+const actividad163=(()=>{
+ const hora=3600000, intervalo=300000, clave=FBM_KEY+'-last';
+ let ultima=0,notificada=0,intento=0,pendiente='',timer=0,guardada=0;
+ function guardar(t){
+   guardada=t;
+   try{if(t)sessionStorage.setItem(clave,String(t));else sessionStorage.removeItem(clave)}catch(_){}
+ }
+ function parar(){
+   clearTimeout(timer);timer=ultima=notificada=intento=0;pendiente='';guardar(0)
+ }
+ function expirar(){
+   document.querySelectorAll('dialog[open]').forEach(z=>z.close());
+   cerrarLocal7('La sesión se cerró tras una hora de inactividad. Vuelve a ingresar.')
+ }
+ function vigente(){
+   if(ultima&&Date.now()-ultima>=hora){expirar();return false}
+   return !!ultima&&!!sesion7
+ }
+ function programar(){
+   clearTimeout(timer);
+   if(!ultima||!sesion7)return;
+   let siguiente=ultima+hora;
+   if(!pendiente&&ultima>notificada)siguiente=Math.min(siguiente,intento+intervalo);
+   timer=setTimeout(revisar,Math.max(1,siguiente-Date.now()))
+ }
+ function iniciar(){
+   ultima=notificada=intento=Date.now();guardar(ultima);programar()
+ }
+ function activa(e){
+   if(!e.isTrusted||!vigente())return;
+   const primera=ultima<=notificada;
+   ultima=Date.now();
+   if(ultima-guardada>=1000)guardar(ultima);
+   if(primera)programar()
+ }
+ async function revisar(){
+   if(!vigente())return;
+   if(ultima>guardada)guardar(ultima);
+   if(!pendiente&&ultima>notificada&&Date.now()-intento>=intervalo){
+     const token=sesion7,t=ultima;pendiente=token;intento=Date.now();programar();
+     try{
+       await gateway7('actividad163',{inactivos:Math.floor((intento-t)/1000)},token);
+       if(token===sesion7)notificada=Math.max(notificada,t)
+     }catch(_){/* Sin conexión, volver a intentar mientras siga vigente. */}
+     finally{if(pendiente===token)pendiente=''}
+   }
+   programar()
+ }
+ function anteriorVencida(){
+   try{const t=Number(sessionStorage.getItem(clave));return t>0&&Date.now()-t>=hora}catch(_){return false}
+ }
+ for(const evento of ['mousemove','keydown','input','pointerdown','touchstart','touchmove','wheel'])
+   window.addEventListener(evento,activa,{capture:true,passive:true});
+ document.addEventListener('visibilitychange',revisar);
+ window.addEventListener('pageshow',revisar);
+ window.addEventListener('pagehide',()=>{if(ultima)guardar(ultima)});
+ return {iniciar,parar,anteriorVencida,expirar};
+})();
+
 function token7(value){
+ if(!value)actividad163.parar();
  sesion7=value||'';
  try{if(sesion7)sessionStorage.setItem(FBM_KEY,sesion7);else sessionStorage.removeItem(FBM_KEY);}catch(_){}
 }
@@ -1861,6 +1922,7 @@ function cerrarLocal7(msg=''){
  $('loginPass7').value='';mostrar8(false);loginMsg7(msg);
 }
 function activar7(v){
+ actividad163.iniciar();
  $('login7').hidden=true;$('duke').hidden=false;loginMsg7('');aplicar(v,true);bandeja15.start();
 }
 let pendiente8=null;
@@ -1920,6 +1982,7 @@ async function validarInicio144(){
  if(!NATIVO8&&window.top!==window.self){document.body.textContent='';return;}
  if(!NATIVO8&&location.origin!=='https://hidrandina.github.io'){cerrarLocal7('Abre el enlace publicado de FACTIBILIDADES - VENTAS para ingresar.');$('loginBtn7').disabled=true;return;}
  if(!sesion7){cerrarLocal7();return;}
+ if(actividad163.anteriorVencida()){actividad163.expirar();return;}
  $('loginForm7').hidden=true;
  loginMsg7('Validando sesión…',true);
  try{await rutaInicio83();activar7(await gateway7('list',{inicio102:true}));}

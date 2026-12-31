@@ -460,7 +460,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.9</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.10</small>
  </div>
 </section>
 
@@ -1010,7 +1010,7 @@ function dashboard13(){
        c.age=(Date.parse(cut)-Date.parse(c.reg))/86400000;
        const actual=c.vis.find(v=>!v.done);
        c.owner=exempt(c)?-2:actual?actual.t:-1;
-       c.who=c.owner===-2?'No aplica':c.owner===-1?'Por derivar':staff[c.owner];
+       c.who=c.owner===-2?'No Aplica (Contribución)':c.owner===-1?'Por derivar':staff[c.owner];
      });
      loaded=true;
      $('cut').textContent='Corte al '+fmt(cut)+' · '+cases.length+' expedientes';
@@ -1040,7 +1040,7 @@ function dashboard13(){
      group(kind+' · '+who,x=>x.kind===kind&&(x.t===0)===(who==='Contratista'));
    if(k===4){
      staff.forEach((s,i)=>group(s,x=>x.owner===i));
-     group('Por derivar',x=>x.owner===-1);group('No aplica',x=>x.owner===-2);
+     group('Por derivar',x=>x.owner===-1);group('No Aplica (Contribución)',x=>x.owner===-2);
    }
    if(k===2||k===3)types.forEach((t,i)=>{
      if(!$('pet').value||$('pet').value===t)group('P'+String(i+1).padStart(2,'0')+' · '+t,x=>(x.c||x).type===t)

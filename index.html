@@ -460,7 +460,7 @@ html:has(#conexion144:not([hidden])){overflow:hidden;background:#123e39}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.8</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#00665d;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.9</small>
  </div>
 </section>
 
@@ -1390,11 +1390,11 @@ function cascade92(remove,op){
   }else track9(b,end);
   if(task==='view'&&data.role!=='Operador'&&b.history.some(a=>a.who==='Contratista'))end.append(action('Envíos',()=>envOpen11(true,b.id,b,d.id),'minor'))}
  if(first){
-   for(const x of d.atenciones||[]){
-     const c=line(x,x.reopened?'Atención anterior · P04':'Atención · P04',x.num?'Carta N.º '+x.num:'Sin número de carta','Atención '+date(x.when),false,x.reopened?'Reapertura '+date(x.reopened):'');
+   for(const [i,x] of (d.atenciones||[]).entries()){
+     const c=line(x,'Atención '+(i+1),x.num?'Carta N.º '+x.num:'Sin número de carta','Atención '+date(x.when),false,x.reopened?'Reapertura '+date(x.reopened):'');
      el(c,'',x.author||'')
    }
-   if(exempt(d)&&d.state==='Atendido'&&!d.atenciones?.some(x=>!x.reopened))el(group,'note92','Atención P04 · Fecha sin registrar');
+   if(exempt(d)&&d.state==='Atendido'&&!d.atenciones?.some(x=>!x.reopened))el(group,'note92','Atención '+((d.atenciones||[]).length+1)+' · Fecha sin registrar');
  }
  for(const l of letters){
  const cell=line(l,'Carta UIA','N.º '+l.num,'Emisión '+date(l.when),false,'');

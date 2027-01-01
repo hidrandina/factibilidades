@@ -477,7 +477,7 @@ body #duke,body #duke .barra,body #duke .meta{background:#31235d!important}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.13</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.14</small>
  </div>
 </section>
 
@@ -645,6 +645,82 @@ body dialog.msg154.error,body dialog.msg154.remove{--tone:#a52c39}
 #form .edit97 .panel97 .c178 .grid>label{grid-column:auto;display:block;min-width:0;font-size:13px}#form .c178 .grid>label>*{width:100%;display:block;min-height:38px;height:38px;padding:7px;margin-top:4px}#form .c178 .grid>label textarea{resize:vertical}
 #form .edit97 .panel97 .c178 .upload95{grid-column:1/-1}
 @media(max-width:740px){#form .edit97 .panel97 .c178 .grid{grid-template-columns:1fr}}
+/* Nuevo expediente · modelo Menta */
+#dlg.mint14{width:min(1580px,97vw);max-height:97vh;max-height:97dvh}
+#dlg.mint14 #form{max-height:97vh;max-height:97dvh}
+#dlg.mint14 .head{padding:12px 18px;background:#145294;color:white;flex:none;gap:12px}
+#dlg.mint14 .head button{margin:0;border:1px solid #ffffff80;border-radius:50%;width:36px;height:36px;min-height:0;padding:0;justify-content:center}
+#dlg.mint14 #title{display:flex;align-items:center;gap:11px;color:white;font-size:21px;line-height:1.2;margin:0;flex:1;flex-wrap:wrap}
+#dlg.mint14 #title small{display:block;font-size:13px;color:#f0f6ff;font-weight:400;margin-top:4px}
+#dlg.mint14 svg.mico{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#dlg.mint14 #title svg{width:43px;height:43px;padding:8px;border-radius:10px;background:#ffffff12;border:1px solid #ffffff55}
+#dlg.mint14 #meter14{margin-left:auto;font-size:13px;min-width:168px}
+#meter14 i{display:block;background:#ffffff44;border-radius:5px;overflow:hidden;margin-top:6px}
+#meter14 b{display:block;background:white;height:5px}
+#dlg.mint14 .pending14{font-size:13px;border:1px solid #ffffff77;background:#ffffff18;padding:7px 12px;border-radius:24px}
+#dlg.mint14 #bodyForm{padding:11px 14px;background:#f6f8fc;min-height:0;color:#30344b}
+#new14{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+#new14 section{background:white;border:1px solid #d8e2e8;border-radius:11px;min-width:0;grid-column:1/-1}
+#new14 .mintCap{background:#d3f4e9;color:#075447;display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-radius:10px 10px 0 0;padding:6px 13px;min-height:37px;font-size:16px;font-weight:700}
+#new14 .mintCap small{margin-left:auto;font-size:12px;font-weight:500}
+#new14 .mintCap #power14{font-weight:700}
+#new14 .mintCap button,#new14 .mintCap select{background:transparent;border:1px solid #30816e;color:#075447;border-radius:7px;min-height:28px;height:28px;font-size:12px;line-height:1;padding:3px 7px;width:auto;margin:0;font-weight:600}
+#new14 .mintCap .chosen14,#new14 .mintCap button:hover,#new14 .mintCap select{background:#075447;color:white}
+#new14 .mintCap option{background:white;color:#075447}
+#new14 .tabs14{margin-left:auto;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#new14 .mintCap .drop14{color:#922738;border-color:#b27777}
+#new14 .grid{display:grid;padding:9px 13px 11px;grid-template-columns:1fr 1fr 1.2fr;gap:9px 12px;align-items:start;min-width:0}
+#new14 #technical14{grid-template-columns:repeat(var(--cols14,3),minmax(0,1fr))}
+#new14 #first14{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.55fr)}
+#new14 .letter14{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr)}
+#dlg #new14 .grid>label,#dlg #new14 .upload95{display:block;min-width:0;font-size:13px;font-weight:600;line-height:18px;margin:0}
+#new14 .grid>label>input,#new14 .grid>label>select,#new14 .grid>label>textarea,#dlg #new14 .tools95 label,#dlg #new14 .tools95 button{display:block;box-sizing:border-box;min-width:0;width:100%;height:36px;min-height:36px;font-size:14px;line-height:normal;margin:4px 0 0;border-radius:8px;padding:5px 9px}
+#new14 .grid>label>select{background-color:#f6f4ff;color:#462c80;font-weight:600}
+#new14 .grid>label>textarea{height:42px;resize:vertical}
+#new14 .tools95{margin:0;gap:4px}
+#dlg #new14 .tools95 label,#dlg #new14 .tools95 button{display:flex;justify-content:center;align-items:center;padding:4px}
+#dlg #new14 .tools95 label{background:#faf9ff;border:1px dashed #9c8bcd;gap:5px;font-size:13px}
+#dlg #new14 .tools95 button{width:34px;flex:none}
+#dlg #new14 .tools95 button:first-of-type{background:#ecf5ff}
+#new14 .tools95 svg{width:17px;height:17px}
+#new14 [hidden],#dlg #new14 .tools95 button[hidden]{display:none!important}
+#dlg.mint14 #form>footer{padding:9px 15px;gap:8px;flex:none}
+#dlg.mint14 #msg:empty:after{content:"Adjuntos · PDF o imagen de hasta 5 MB";color:#596477;font-weight:400;font-size:12px}
+#dlg.mint14 #form>footer button{min-height:38px;padding:8px 14px;font-size:14px}
+@media(min-width:1120px){
+ #new14.withUIA14 .pair14{grid-column:auto}
+ #new14.withUIA14 .pair14 .mintCap{min-height:43px}
+ #new14.withUIA14 .pair14 .grid{gap:9px 8px}
+}
+@media(max-width:850px){
+ #new14 .grid,#new14 #technical14,#new14 #first14,#new14 .letter14{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #new14 .grid>label:last-child:nth-child(odd),#new14 .letter14 .upload95{grid-column:1/-1}
+ #dlg.mint14 #msg:empty,#dlg.mint14 .pending14{display:none}
+}
+@media(max-width:600px){
+ #dlg.mint14 .head{padding:10px;gap:6px}
+ #dlg.mint14 #title{font-size:18px;gap:6px}
+ #dlg.mint14 #title svg,#new14 .pair14 .mintCap small{display:none}
+ #dlg.mint14 #meter14{margin:0;min-width:0;width:100%;font-size:12px}
+ #dlg.mint14 #bodyForm{padding:8px}
+ #new14 .grid,#new14 #first14,#new14 .letter14,#new14 #technical14{grid-template-columns:minmax(0,1fr);padding:9px}
+ #new14 .mintCap{font-size:15px;padding:7px 9px}
+ #new14 .mintCap small{font-size:11px}
+ #dlg.mint14 #form>footer{padding:8px}
+ #dlg.mint14 #form>footer button{padding:8px 10px}
+ #new14 .grid>label>input,#new14 .grid>label>textarea,#new14 .grid>label>select{font-size:16px;height:40px}
+}
+@media(min-width:1120px) and (max-width:1240px){
+ #dlg #new14.withUIA14 .pair14 .grid>label,#dlg #new14.withUIA14 .upload95{font-size:12px}
+ #new14.withUIA14 #first14{grid-template-columns:minmax(0,.86fr) minmax(0,1.12fr) minmax(0,1.12fr) minmax(0,1.45fr)}
+ #new14.withUIA14 .pair14 .grid>label>input{padding-inline:5px;font-size:13px}
+ #new14 .tabs14 button,#new14 .tabs14 select{padding:3px 4px;font-size:11px}
+}
+@supports not (aspect-ratio:1){
+ #new14 .mintCap svg,#dlg.mint14 #title svg,#new14 .tabs14>*{margin-right:6px}
+ #dlg.mint14 .pending14,#dlg.mint14 #save,#dlg #new14 .tools95 button{margin-left:6px}
+ #dlg.mint14 .pending14{margin-right:10px}
+}
 </style><dialog id="dlg"><form id="form" novalidate><div class="flex head"><h2 id="title"></h2><button class="end" type="button" aria-label="Cerrar" onclick="cerrar97()">✕</button></div><nav id="nav"></nav><article id="bodyForm"></article><footer class="flex"><span id="msg" role="alert"></span><button class="end" type="button" onclick="cerrar97()">Cancelar</button><button class="primary" id="save">Guardar cambios</button></footer></form></dialog>
 <script>
 function copiarDatos8(v){return JSON.parse(JSON.stringify(v))}
@@ -1913,7 +1989,101 @@ async function solicitud(){
  if(task==='visit')p.item=await pack9(tail9(d.ins));
  return p
 }
+// Solo altas. Los controles conservan los enlaces originales a d, d.t y d.b.
+function nuevoMenta14(app,technical,bill){
+ const root=document.createElement('div'),box=$('bodyForm');
+ root.id='new14';
+ const svg=path=>'<svg class="mico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>';
+ dlg.classList.add('mint14');
+ dlg.addEventListener('close',()=>{if(!dlg.open||!root.isConnected)dlg.classList.remove('mint14')},{once:true});
+ $('title').innerHTML=svg('M2 6V4h8l2 3h10v13H2z M9 14h6 M12 11v6')+
+ '<span>Nuevo expediente<small>El número se asigna al registrar</small></span><span id="meter14"><span></span><i><b></b></i></span><span class="pending14">● Pendiente</span>';
+ function group(title,path,extra,grid,id){
+   const section=document.createElement('section');
+   section.innerHTML='<div class="mintCap">'+svg(path)+title+extra+'</div>';
+   if(grid){
+     const old=grid.parentNode;
+     grid.id=id;section.hidden=old.hidden;section.append(grid);old.remove()
+   }
+   root.append(section);return section
+ }
+ group('Datos del solicitante','M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21v-2a8 6 0 0 1 16 0v2z','<small>* Campo obligatorio</small>',app,'applicant14');
+ group('Datos técnicos','M14 2L4 14h7l-1 8 10-12h-7z','<small id="power14"></small>',technical,'technical14');
+ group('Primera boleta','M5 3H15L20 8V21H5Z M14 3V9H20 M9 13H16 M9 17H14','<small>Datos de emisión y recepción</small>',bill,'first14').classList.add('pair14');
+ const panel=group('Cartas UIA','M2 5h20v14H2z M2 5l10 8L22 5','<div class="tabs14"></div>');
+ panel.classList.add('pair14');
+ const tabs=panel.querySelector('.tabs14'),pages=document.createElement('div');
+ panel.append(pages);box.append(root);
+ function layout(grid,required){
+   const upload=grid.querySelector('.upload95'),note=grid.querySelector('textarea').parentNode;
+   upload.classList.remove('wide');
+   upload.querySelector('strong').textContent=required?'Adjunto *':'Adjunto';
+   note.firstChild.textContent='Observación';note.classList.add('wide');
+   note.lastChild.placeholder='Observación opcional';grid.append(note)
+ }
+ layout(bill,false);
+ const cards=[];
+ let active=0;
+ function progress(){
+   const fields=Array.from(root.querySelectorAll('[required]'));
+   let total=fields.length,done=fields.filter(x=>x.value.trim()&&x.validity.valid).length;
+   total+=d.letters.length;done+=d.letters.filter(o=>o.file).length;
+   const meter=$('meter14');
+   meter.firstChild.textContent=done+' de '+total+' obligatorios';
+   meter.querySelector('b').style.width=100*done/total+'%'
+ }
+ function show(i){
+   active=i;
+   cards.forEach((c,n)=>c.grid.hidden=n!==i);
+   tabs.textContent='';
+   if(cards.length===1)tabs.innerHTML='<span class="chosen14" style="padding:5px 8px;border-radius:7px;font-size:12px">Carta 1</span>';
+   else{
+     const select=document.createElement('select');
+     select.setAttribute('aria-label','Seleccionar carta UIA');
+     cards.forEach((c,n)=>select.add(new Option('Carta '+(n+1),n)));
+     select.selectedIndex=i;select.onchange=()=>show(select.selectedIndex);
+     tabs.append(select,action('Descartar',async()=>{
+       const card=cards[i];
+       if(!await modal98('Descartar carta UIA','¿Descartar la carta '+(i+1)+' de este formulario?','Descartar'))return;
+       card.grid.remove();cards.splice(i,1);d.letters.splice(i,1);show(Math.min(i,cards.length-1))
+     },'drop14'))
+   }
+   tabs.append(action('+ Agregar carta',add));progress()
+ }
+ function add(){
+   const o={},grid=document.createElement('div');
+   grid.className='grid letter14';
+   fields9(grid,o,[['num','N.º de carta UIA'],['when','Fecha de emisión','date'],note9],true);
+   attach(o,grid);layout(grid,true);
+   cards.push({o,grid});d.letters.push(o);pages.append(grid);show(cards.length-1)
+ }
+ function update(){
+   const k=types.indexOf(d.type),high=+d.t[k===5?1:k===9?3:0]>20;
+   technical.style.setProperty('--cols14',technical.children.length||1);
+   root.classList.toggle('withUIA14',high);
+   $('power14').textContent=high?'Más de 20 kW · Carta UIA obligatoria':'';
+   panel.hidden=!high;
+   // Las cartas fuera del umbral quedan en borrador local y no se envían.
+   if(!high){
+     if(pages.isConnected)pages.remove();
+     d.letters=[]
+   }else if(!pages.isConnected){
+     panel.append(pages);d.letters=cards.map(c=>c.o);
+     if(!cards.length)add()
+   }
+   progress()
+ }
+ root.addEventListener('input',update);root.addEventListener('change',update);
+ root.addEventListener('click',e=>{if(e.target.closest('.tools95 button'))progress()});
+ root.reveal14=()=>{
+   const bad=root.querySelector(':invalid');
+   const i=bad?cards.findIndex(c=>c.grid.contains(bad)):d.letters.findIndex(o=>!o.file);
+   if(i>=0)show(i)
+ };
+ update();return update
+}
 function registration(fresh){
+let refresh14;
 let g=block(fresh?'Datos del solicitante · Pendiente':'Datos del expediente');g.classList.add('newgrid');
 let type=field(d,'type','Petitorio',types);g.append(type,field(d,'name','Solicitante o razón social'),field(d,'addr','Dirección'),field(d,'supply','Suministro de referencia','text',false),field(d,'phone','Teléfono','tel',false),field(d,'mail','Correo electrónico','email',false));
 const st=field(d,'state','Estado del expediente',states);
@@ -1949,8 +2119,8 @@ type.lastChild.onchange=async e=>{
    tech[types.indexOf(d.type)].forEach((campo,i)=>valores161.set(campo,d.t[i]??''));
    d.t=tech[types.indexOf(next)].map(campo=>valores161.get(campo)??'');
  }
- d.type=next;technical();warn('');
-};technical();if(fresh){billForm();letters9()}}
+ d.type=next;technical();if(refresh14)refresh14();warn('');
+};technical();if(fresh){billForm();refresh14=nuevoMenta14(g,h,$('bodyForm').lastElementChild.querySelector('.grid'))}}
 function billForm(){
 let o=d.b[d.b.length-1],g=block(d.b.length===1?'Primera boleta':exempt(d)?'Boleta adicional':'Boleta adicional');
 g.classList.add('newgrid');g.append(field(o,'num','N.º de boleta'),field(o,'created','Fecha de emisión','date'),field(o,'received','Fecha de recepción','date'),field(o,'note','Comentario','area',false));attach(o,g);g.lastChild.classList.add('wide');
@@ -2337,6 +2507,7 @@ if(task==='visit'){
  if(task==='assign'&&!await confirm98())return;
  let error=task==='assign'||(task==='visit'&&d.trabajo15)?null:valid();if(error)return warn(error[1]);
 for(const el of e.target.querySelectorAll(':invalid')){const grid=el.closest('.grid[hidden]');if(grid)grid.parentNode.querySelector('legend button')?.click()}
+ if(task==='new')$('new14').reveal14();
  if(!validar154(e.target))return;
  if(task==='assign'&&d.assignment.who==='Hidrandina'&&!d.assignment.tech)return warn('Selecciona un técnico habilitado en Personal.');
  if((task==='new'||task==='edit')&&d.letters.some(a=>!a.file))return warn('Adjunta un archivo para cada carta UIA.');

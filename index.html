@@ -477,7 +477,7 @@ body #duke,body #duke .barra,body #duke .meta{background:#31235d!important}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.2</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.3</small>
  </div>
 </section>
 
@@ -722,7 +722,7 @@ body dialog.msg154.error,body dialog.msg154.remove{--tone:#a52c39}
  #dlg.mint14 .pending14{margin-right:10px}
 }
 #form #bodyForm .geo180{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
-#form #bodyForm .redes180{grid-template-columns:repeat(2,minmax(0,1fr))}
+#form #bodyForm .redes180{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:980px){#form #bodyForm .redes180{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #form #bodyForm .geo180 label{display:grid;min-width:0;gap:4px;font-size:13px;font-weight:600}
 #form #bodyForm .geo180 select{height:37px;min-width:0;width:100%;padding:5px 7px;font-size:14px;background:white}
 #form #bodyForm .geo180[hidden],#form #bodyForm .geo180 label[hidden]{display:none!important}
@@ -1564,7 +1564,7 @@ function cascade92(remove,op){
  }
  for(const o of vis){
  const cell=line(o,label9(o),'Ficha N.º '+o.num,'Visita '+date(o.when),false,[o.who,o.person].filter(Boolean).join(' · '));
- if(o.result)el(cell,'','Factible · '+o.result);if(!remove&&d.type===types[8])el(cell,'sub92',o.net==='Sí'?'Red '+o.phase.toLowerCase():o.net==='No'?'Sin redes':'Redes sin registrar');
+ if(o.result)el(cell,'','Factible · '+o.result);if(!remove&&d.type===types[8])el(cell,'sub92',resumenRed183(o));
  if(remove){if(o===tail9(vis))cmd(cell,'Eliminar','Eliminar '+label9(o)+' · Ficha '+o.num+' · Boleta '+b.num,'visit',b.id,o.id);
  else lock(cell,'Retira la última reinspección primero')}
  }
@@ -2209,19 +2209,34 @@ function ubicacion180(grid,b){
  fill(0,Object.keys(peru180));refresh();
  grid.insertBefore(wrap,grid.querySelector('textarea').parentNode)
 }
+const tiposRed183=['Aérea','Subterránea','Mixta'];
+const tensiones183=['380/220 V (±5%)','380/220 V (±7.5%)','220 V (±5%)','220 V (±7.5%)'];
 function redesFicha180(grid,v){
  const wrap=document.createElement('div');wrap.className='geo180 redes180';
- const required=!v.id||!!v.net;
- const a=field(v,'net','¿Existen redes eléctricas?',['','Sí','No'],required);
- const b=field(v,'phase','Tipo de red existente',['','Monofásica','Trifásica','Ambas'],true);
- wrap.append(a,b);grid.insertBefore(wrap,grid.querySelector('textarea').parentNode);
- for(const x of [a,b]){x.lastChild.options[0].textContent='Selecciona';x.lastChild.value=v[x===a?'net':'phase']||''}
+ const original=v.phase,legacy=v.id&&v.net==='Sí'&&!v.networkType&&!v.voltage;
+ const specs=[['net','¿Existen redes eléctricas?',['Sí','No']],['phase','Fases de la red',['Monofásica','Trifásica','Ambas']],['networkType','Tipo de red',tiposRed183],['voltage','Tensión de servicio',tensiones183]];
+ const labels=specs.map(([key,title,options])=>{
+  const label=field(v,key,title,['',...options],false),select=label.lastChild;
+  select.options[0].textContent='Selecciona';select.value=v[key]||'';
+  select.oninput=select.onchange=()=>{v[key]=select.value;sync()};
+  wrap.append(label);return label
+ });
+ grid.insertBefore(wrap,grid.querySelector('textarea').parentNode);
+ const needNet=!v.id||!!v.net;
  function sync(){
-   wrap.hidden=d.type!==types[8];a.lastChild.disabled=wrap.hidden;
-   b.hidden=b.lastChild.disabled=wrap.hidden||v.net!=='Sí'
+  wrap.hidden=d.type!==types[8];
+  const optional=legacy&&original===v.phase&&!v.networkType&&!v.voltage;
+  labels.forEach((label,i)=>{
+   const select=label.lastChild;
+   label.hidden=select.disabled=wrap.hidden||(i>0&&v.net!=='Sí');
+   select.required=!select.disabled&&(i===0?needNet:i===1||!optional);
+   label.firstChild.textContent=specs[i][1]+(select.required?' *':'')
+  })
  }
- a.lastChild.onchange=()=>{v.net=a.lastChild.value;if(v.net!=='Sí')b.lastChild.value=v.phase='';sync()};
  wrap.sync180=sync;sync()
+}
+function resumenRed183(v){
+ return v.net==='Sí'?[v.phase,v.networkType,v.voltage].filter(Boolean).join(' · '):v.net==='No'?'Sin redes':'Redes sin registrar'
 }
 
 function word180(fields){
@@ -2244,8 +2259,8 @@ function certificado180(){
  <label>Fecha de emisión<input type="date" id="cday"></label>
  <label class="delivery181">Dirección del destinatario<input id="cdelivery" maxlength="900"></label><label>Firmante<input id="csign" value="Ing. Lily Magali Salazar Ruiz"></label>
  <label>Cargo<input id="cposition" value="Gerente Comercial"></label></div>
- </section><section><h3>Condiciones técnicas</h3><div class="box18"><label>Tensión de servicio<input id="cvoltage" value="380/220 V (±5%)"></label>
- <label>Frecuencia<input id="cfreq" value="60 Hz"></label><label>Tipo de red<input id="ckind" value="Aérea"></label>
+ </section><section><h3>Condiciones técnicas</h3><div class="box18"><label>Tensión de servicio<input id="cvoltage" readonly></label>
+ <label>Frecuencia<input id="cfreq" value="60 Hz"></label><label>Tipo de red<input id="ckind" readonly></label>
  <label>Fases<input readonly id="cphases"></label></div>
  <div class="box18" id="clocation"></div></section></div></div>
  <div id="cnotice" role="status"></div><div hidden id="cpreview" style="padding:0;white-space:normal"></div></article>
@@ -2300,7 +2315,7 @@ function certificado180(){
    for(const b of r.b){
      const row=document.createElement('div');row.className='row18';
      const vs=r.ins.filter(v=>v.billId===b.id);
-     row.innerHTML='<label><input type="checkbox">'+(b.seq===1?'Principal':'Adicional')+' · '+esc(b.num)+'</label><span>'+esc([b.dist,b.prov,b.dept].filter(Boolean).join(' · ')||'Ubicación por completar')+'<small>'+esc(vs.map(v=>'Ficha '+v.num+' · '+date(v.when)+' · Factible '+(v.result||'sin evaluar')+(v.net==='Sí'?' · '+v.phase:v.net==='No'?' · Sin redes':'')).join(' / ')||'Sin fichas')+'</small></span>';
+     row.innerHTML='<label><input type="checkbox">'+(b.seq===1?'Principal':'Adicional')+' · '+esc(b.num)+'</label><span>'+esc([b.dist,b.prov,b.dept].filter(Boolean).join(' · ')||'Ubicación por completar')+'<small>'+esc(vs.map(v=>'Ficha '+v.num+' · '+date(v.when)+' · Factible '+(v.result||'sin evaluar')+' · '+resumenRed183(v)).join(' / ')||'Sin fichas')+'</small></span>';
      const check=row.querySelector('input');check.checked=hits.length===1&&hits[0]===b;check.onchange=pick;bills.append(row)
    }
    pick()
@@ -2314,6 +2329,7 @@ function certificado180(){
    if(!b)reason='Selecciona una o más boletas del expediente.';
    else if(!v||v.result!=='Sí'||r.state!=='Atendido')reason='Para emitir el certificado se requiere un expediente atendido con última ficha favorable.';
    else if(v.net!=='Sí'||!v.phase)reason=v.net==='No'?'La última ficha indica que no existen redes. La carta de otorgamiento afirma lo contrario.':'Completa las redes y las fases de la última ficha en Editar expediente.';
+   else if(!tiposRed183.includes(v.networkType)||!tensiones183.includes(v.voltage))reason='Completa el tipo de red y la tensión de servicio de la ficha N.º '+v.num+' en Editar expediente.';
    else if(v.billId!==tail9(r.b).id)reason='La última boleta aún no tiene una ficha favorable.';
    else if(!b.dept||!b.prov||!b.dist)reason='Completa la ubicación de la boleta en Editar expediente.';
    else if([...selected,tail9(r.b)].some(x=>['dept','prov','dist'].some(k=>x[k]!==b[k])))reason='La ubicación de cada boleta seleccionada debe coincidir con la de la última ficha favorable. Revisa los datos en Editar expediente.';
@@ -2321,6 +2337,7 @@ function certificado180(){
    info.textContent=reason;if(reason)return;
    const delivery=$('cdelivery');
    if(!delivery.value.trim())delivery.value=[r.addr,b.dist,b.prov,b.dept].filter(Boolean).join(' · ');
+   $('ckind').value=v.networkType;$('cvoltage').value=v.voltage;
    $('cphases').value=({Ambas:'Monofásico y Trifásico','Monofásica':'Monofásico','Trifásica':'Trifásico'})[v.phase]||'';
    $('clocation').textContent=[b.dist,b.prov,b.dept].join(' · ')+' · Sustento de la última boleta · Ficha '+v.num+' del '+date(v.when);
    edit.hidden=view.disabled=word.disabled=false

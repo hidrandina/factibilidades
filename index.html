@@ -477,7 +477,7 @@ body #duke,body #duke .barra,body #duke .meta{background:#31235d!important}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.4</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.5</small>
  </div>
 </section>
 
@@ -1529,7 +1529,9 @@ function cascade92(remove,op){
   btn.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>';
   link.append(btn)}else el(link,'sub92','Sin archivo');
  const end=el(row,'end92');
- if(!remove&&v.history&&v.dist)el(row,'note92',[v.dist,v.prov,v.dept].join(' · '));if(v.note)el(row,'note92',v.note);
+ if(!remove&&main){
+   el(row,'note92',[v.billName||'Solicitante de boleta sin registrar',v.billAddr||'Dirección de boleta sin registrar',v.dist,v.prov,v.dept].filter(Boolean).join(' · '))
+ }if(v.note)el(row,'note92',v.note);
  return end
  }
  const a=tail9(b.history);
@@ -1822,7 +1824,7 @@ function edicion97(){
  }
  for(const b of d.b){
  const group=el(root,'tree97'),a=tail9(b.history);
- const bp=part(group,'parent97',b.seq===1?'Boleta principal':'Boleta adicional',()=>['N.º '+b.num,'Emisión '+date(b.created)+'\nRecepción '+date(b.received),[a?.who,a?.person,b.note].filter(Boolean).join(' · ')],b);
+ const bp=part(group,'parent97',b.seq===1?'Boleta principal':'Boleta adicional',()=>['N.º '+b.num,'Emisión '+date(b.created)+'\nRecepción '+date(b.received),[b.billName,b.billAddr,a?.who,a?.person,b.note].filter(Boolean).join(' · ')],b);
  inputs(bp,b,[num9,['created','Fecha de emisión','date'],received9,note9]);ubicacion180(bp.panel,b);
  if(b.history.length){const hist=el(bp.panel,'history97');track9(b,hist)}
  if(b.seq===1){
@@ -2218,7 +2220,7 @@ function ubicacion180(grid,b){
  name.lastChild.maxLength=300;addr.lastChild.maxLength=500;
  const must=!b.id||!!(b.billName||b.billAddr);
  function sync(){
-  dest.hidden=d.type!==types[8];
+  dest.hidden=false;
   const required=must||!!(b.billName||b.billAddr);
   for(const label of [name,addr]){
    label.lastChild.disabled=dest.hidden;

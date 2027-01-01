@@ -449,6 +449,14 @@ body #duke,body #duke .barra,body #duke .meta{background:#31235d!important}
 #cards button.active,#cards button:hover,#content input:focus,#content select:focus{border-color:#6040b6!important;box-shadow:inset 0 0 0 1px #6040b6!important;background:#eee9ff!important}
 #content th,#content .tools button:not(.danger),#cards .icon:not(.green):not(.amber){background:#eee9ff!important;color:#31235d!important}
 #content button.link{color:#6040b6!important}
+
+#content #list button.busy,
+#content #list button.busy:disabled{
+ background:#1559ac!important;color:#fff!important;border-color:#1559ac!important;
+ text-decoration:none!important;-webkit-text-fill-color:#fff!important;opacity:1!important;cursor:wait;white-space:nowrap;display:inline-flex;align-items:center;
+ justify-content:center;gap:7px;padding:6px 10px;font-weight:600;
+}
+#content #list button.busy:before{border:2px solid #ffffff70;border-top-color:white;flex:none}
 </style>
 <section id="conexion144" role="status" aria-live="polite"><img id="logo144" alt="DUKE"><span>Verificando sesión...</span></section>
 <section id="login7">
@@ -469,7 +477,7 @@ body #duke,body #duke .barra,body #duke .meta{background:#31235d!important}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.11</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V17.13</small>
  </div>
 </section>
 
@@ -1345,7 +1353,7 @@ const responsable='<td style="white-space:normal;overflow-wrap:anywhere;min-widt
  (['Contratista','Hidrandina'].includes(resp.label)?'<b>'+esc(resp.label)+'</b>':esc(resp.label))+
  (resp.detail?'<small>'+esc(resp.detail)+'</small>':'')+'</td>';
 let i=data.rows.indexOf(r),b=r.b[r.b.length-1],wait=waiting(r),na=exempt(r);
-let labels=['Consultar','Editar','Adicionar','Derivar'];paths[2]='M12 4V20M4 12H20';paths[3]='M3 12H20M13 5L20 12L13 19';let act=(key)=>"openRow("+i+",'"+key+"')";
+let labels=['Consultar','Editar','Adicionar','Derivar'];paths[2]='M12 4V20M4 12H20';paths[3]='M3 12H20M13 5L20 12L13 19';let act=(key)=>"openRow("+i+",'"+key+"',null,null,this)";
 let icons=['view','edit','bill','visit'].map((key,j)=>!permite10(key)?'':'<span title="'+labels[j]+'"><button aria-label="'+labels[j]+'" onclick="'+act(key)+'" '+((j>=2&&r.state==='Atendido'||j===3&&(na||!b))?'disabled':'')+'><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[j]+'"/></svg></button></span>').join('');
 if(data.admin||data.role==='Asistente')icons+='<button class="danger" title="Eliminar" aria-label="Eliminar" onclick="'+act('remove')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>';
 let link=(key,v)=>'<button class="link" onclick="'+act(key)+'">'+v+'</button>';
@@ -1847,12 +1855,12 @@ async function confirm98(){
  return modal98('Confirmar derivación','<b>Boleta N.º '+esc(b.num)+' · '+esc(d.id)+'</b><p>Ejecutor · '+esc(o.who)+(o.who==='Hidrandina'?'\nTécnico · '+esc(techName):'')+'\nFecha · '+date(o.when)+(o.note.trim()?'\nComentario · '+esc(o.note.trim()):'')+'</p>'+(a?'La asignación anterior se conservará en el historial.':'Se registrará la primera asignación de esta boleta.'),'Confirmar')
 }
 
-async function openRow(i,key,panelId,panelBtn){
+async function openRow(i,key,panelId,panelBtn,trigger){
  if(!permite10(key))return aviso('Tu perfil no permite realizar esta acción.',true);
  if(busy)return;
  let box=$('bodyForm');
  if(i>=0){
- const row=panelId?{id:panelId}:data.rows[i],btn=document.activeElement,stop=progreso(panelBtn||btn?.closest('#list button')||$('refresh'));aviso('Consultando expediente…');
+ const row=panelId?{id:panelId}:data.rows[i],btn=trigger||document.activeElement,stop=progreso(panelBtn||btn?.closest('#list button')||$('refresh'));aviso('Consultando expediente…');
  try{d=await gateway7('detail',{id:row.id});aviso('')}catch(e){if(panelBtn)mensaje154("error",e.message);else aviso(e.message,true);return}finally{stop()}
  }else d={id:'Número automático',type:types[0],state:states[0],t:[],b:[{}],ins:[],letters:[]};
  if(d.state==='Atendido'&&['bill','visit','assign'].includes(key))return mensaje154('warn','Expediente atendido','No se pueden agregar registros ni realizar nuevas derivaciones.');

@@ -477,7 +477,7 @@ body #duke,body #duke .barra,body #duke .meta{background:#31235d!important}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.2</small>
  </div>
 </section>
 
@@ -2248,8 +2248,8 @@ function certificado180(){
  <label>Frecuencia<input id="cfreq" value="60 Hz"></label><label>Tipo de red<input id="ckind" value="Aérea"></label>
  <label>Fases<input readonly id="cphases"></label></div>
  <div class="box18" id="clocation"></div></section></div></div>
- <div id="cnotice" role="status"></div><div hidden id="cpreview"></div></article>
- <footer class="flex"><small>Completa el número GC en Word.</small><button class="end" id="cview" disabled>Vista previa</button><button class="primary" id="cword" disabled>Descargar Word</button></footer>`;
+ <div id="cnotice" role="status"></div><div hidden id="cpreview" style="padding:0;white-space:normal"></div></article>
+ <footer class="flex"><small>Completa el número GC en Word.</small><button class="end" id="cview" disabled>Vista previa / PDF</button><button class="primary" id="cword" disabled>Descargar Word</button></footer>`;
  document.body.append(z);
  const query=$('cquery'),matches=$('cmatches'),area=$('ccase'),edit=$('cedit'),info=$('cnotice'),preview=$('cpreview'),view=$('cview'),word=$('cword'),bills=$('cbills');
  let current,selected=[],pending=false;
@@ -2338,7 +2338,7 @@ function certificado180(){
        const blob=word180(fields);
        const link=document.createElement('a');link.download='Certificado_'+r.id+'.docx';const url=URL.createObjectURL(blob);link.href=url;z.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return
      }
-     preview.textContent=texto180(fields);preview.hidden=false;preview.scrollIntoView({block:'start'})
+     mostrar182(preview,fields)
    }catch(e){info.textContent='No se pudo preparar la carta. Revisa los campos e intenta nuevamente.'}
  }
  view.onclick=()=>output(false);word.onclick=()=>output(true)
@@ -2348,11 +2348,77 @@ function plantilla180(){return ["\u003c?xml version='1.0' encoding='UTF-8' stand
 function xml180(fields){
  return plantilla180()[0].replace(/\{\{(\w+)\}\}/g,(_,k)=>esc(String(fields[k]).replace(/[\x00-\x1f]/g,' ')))
 }
-function texto180(fields){
- const doc=new DOMParser().parseFromString(xml180(fields),'application/xml');
- return Array.from(doc.getElementsByTagNameNS('*','p'),p=>Array.from(p.getElementsByTagNameNS('*','t'),n=>n.textContent).join('')).filter(x=>x.trim()).join('\n\n')
+function carta182(fields){
+ const xml=new DOMParser().parseFromString(xml180(fields),'application/xml');
+ const nodes=(a,n)=>Array.from(a.getElementsByTagNameNS('*',n));
+ const body=nodes(xml,'body')[0], blocks=[...body.children];
+ function runs(p,i){
+  return nodes(p,'r').map(r=>{
+   const flag=(key,def)=>{const a=nodes(r,key)[0];return a?!['0','false','none'].includes(a.getAttribute('w:val')):def};
+   let t=nodes(r,'t').map(x=>esc(x.textContent)).join('');
+   if(flag('b',[1,21,23].includes(i)))t='<b>'+t+'</b>';
+   if(flag('i'))t='<i>'+t+'</i>';
+   if(flag('u'))t='<u>'+t+'</u>';
+   return t
+  }).join('')
+ }
+ const html=blocks.map((p,i)=>{
+  if(p.localName==='tbl')return '<table>'+nodes(p,'tr').map(tr=>'<tr>'+nodes(tr,'tc').map(td=>'<td>'+esc(td.textContent)+'</td>').join('')+'</tr>').join('')+'</table>';
+  if(p.localName!=='p'||!p.textContent.trim())return '';
+  if(i===9||i===11)return '<div class="ref">'+nodes(p,'t').map(x=>'<b>'+esc(x.textContent)+'</b>').join('')+'</div>';
+  return '<p class="p'+i+'">'+runs(p,i)+'</p>'
+ }).join('');
+ return `<!doctype html><html lang="es"><meta charset="utf-8"><title>Certificado de factibilidad eléctrica</title><style>
+ @page{size:A4;margin:0}
+ *{box-sizing:border-box}
+ body{margin:0;background:#e6eaf1}
+ main{background:white;width:210mm;height:297mm;position:relative;margin:auto;overflow:hidden;color:black;font:9pt/12pt Tahoma,Arial,sans-serif}
+ img{position:absolute;top:35pt;left:63.75pt;width:199.5pt;height:54.3pt}
+ article{position:absolute;left:30mm;right:30mm;top:89pt;overflow-wrap:anywhere}
+ p{margin:0;text-align:justify;white-space:pre-wrap}
+ .p1{margin:12pt 0 16pt}
+ .p6{margin-bottom:24pt}
+ .ref{display:grid;grid-template-columns:25mm 1fr;white-space:pre-wrap;margin-bottom:12pt}
+ .p13{margin-bottom:24pt}
+ table{margin:14pt 0 21pt 7mm;width:135mm;border-collapse:collapse;font:inherit}
+ td{width:51.5%;padding:1pt 5pt;border:.6pt solid #000}
+ td+td{width:auto;font-weight:bold}
+ .p23,.p25,.p27,.p30{margin-top:12pt}
+ .p27,.p28{font-size:9.5pt}
+ .p30{font-size:8pt}
+ footer{position:absolute;bottom:34pt;left:15mm;right:30mm;color:#00529c;font:9pt/11pt Arial,sans-serif}
+ span{float:right}
+ @media print{body{background:white}main{margin:0;zoom:1!important}}
+ </style><main><img alt="Hidrandina" src="data:image/png;base64,${plantilla180()[1]['word/media/image1.png']}"><article>${html}</article><footer><span>www.distriluz.com.pe</span>t. (044) 481300<br>d. Jr. San Martín 831 - Trujillo – La Libertad - Perú</footer></main></html>`
 }
-
+function mostrar182(host,fields){
+ const frame=document.createElement('iframe'),bar=document.createElement('div'),print=document.createElement('button'),back=document.createElement('button');
+ frame.title='Certificado en formato A4';frame.style.cssText='width:100%;border:0;display:block;height:75vh';
+ print.textContent='Imprimir / Guardar PDF';print.className='primary';print.disabled=true;
+ back.textContent='Volver al formulario';
+ bar.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px;background:white;position:sticky;top:0;z-index:2';
+ bar.append(back,print);
+ back.onclick=()=>{host.hidden=true;$('cview').focus();host.closest('article').scrollTop=0};
+ print.onclick=()=>{frame.contentWindow.focus();frame.contentWindow.print()};
+ frame.onload=()=>{
+  const win=frame.contentWindow,doc=frame.contentDocument,page=doc.querySelector('main');
+  if(!page)return;
+  const content=doc.querySelector('article');
+  let size=9;
+  while(content.getBoundingClientRect().bottom>doc.querySelector('footer').getBoundingClientRect().top-12&&size>7){
+   size-=.1;content.style.fontSize=size+'pt';content.style.lineHeight=(size*4/3)+'pt'
+  }
+  if(content.getBoundingClientRect().bottom>doc.querySelector('footer').getBoundingClientRect().top-12||!doc.images[0].naturalWidth){
+   bar.textContent='';bar.append(back,'Revisa la extensión de los datos o descarga el Word para exportarlo a PDF.');return
+  }
+  const fit=()=>{if(host.hidden||!frame.isConnected)return;
+   const scale=Math.min(1,win.innerWidth/page.offsetWidth);
+   page.style.zoom=scale;frame.style.height=Math.ceil(page.offsetHeight*scale+2)+'px'};
+  fit();win.onresize=fit;print.disabled=false
+ };
+ frame.srcdoc=carta182(fields);
+ host.textContent='';host.append(bar,frame);host.hidden=false;host.scrollIntoView({block:'start'})
+}
 function billForm(){
 let o=d.b[d.b.length-1],g=block(d.b.length===1?'Primera boleta':exempt(d)?'Boleta adicional':'Boleta adicional');
 g.classList.add('newgrid');g.append(field(o,'num','N.º de boleta'),field(o,'created','Fecha de emisión','date'),field(o,'received','Fecha de recepción','date'),field(o,'note','Comentario','area',false));attach(o,g);g.lastChild.classList.add('wide');

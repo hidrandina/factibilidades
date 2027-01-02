@@ -2570,6 +2570,15 @@ function denegacion188(xml,f){
    par(['El predio se encuentra ', 'fuera de la zona de concesión de Hidrandina', '. Para gestionar la ampliación de las redes eléctricas en su localidad, deberá realizar las coordinaciones correspondientes con el Ministerio de Energía y Minas o con las municipalidades competentes.'])
  }
  par(['Sin otro particular, hacemos propicia la oportunidad para expresarle los sentimientos de nuestra especial consideración y estima.']);
+ // Un renglón de 12 pt antes del saludo y seis reservados para firmar.
+ const cierre=p[25].previousElementSibling;
+ cierre.getElementsByTagNameNS(ns,'spacing')[0].setAttributeNS(ns,'w:after','240');
+ const saludo=p[25].firstElementChild;
+ const jc=saludo.getElementsByTagNameNS(ns,'jc')[0];
+ saludo.insertBefore(elem('keepNext'),jc);
+ saludo.insertBefore(elem('spacing',{before:'0',after:'1440',line:'240',lineRule:'exact'}),jc);
+ p[26].remove();
+ p[27].firstElementChild.prepend(elem('keepNext'));
  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+new XMLSerializer().serializeToString(doc.documentElement)
 }
 function xml180(fields){
@@ -2595,8 +2604,8 @@ function carta182(fields){
   if(p.localName!=='p'||!p.textContent.trim())return '';
   if(i===9||i===11)return '<div class="ref">'+nodes(p,'t').map(x=>'<b>'+esc(x.textContent)+'</b>').join('')+'</div>';
   if(fields.zone&&i>=16){
-    const firma=i-(fields.zone==='dentro'?22:18);
-    const cls=firma<0?(i<18?'denPar':'denItem'):'p'+(25+firma);
+    const firma=i-(blocks.length-6);
+    const cls=firma===-1?'denCierre':firma<0?(i<18?'denPar':'denItem'):firma===0?'denSaludo':'p'+(26+firma);
     return '<p class="'+cls+'">'+runs(p,i)+'</p>'
   }
   return '<p class="p'+i+'">'+runs(p,i)+'</p>'
@@ -2613,6 +2622,7 @@ function carta182(fields){
  .p6{margin-bottom:24pt}
  .ref{display:grid;grid-template-columns:25mm 1fr;white-space:pre-wrap;margin-bottom:12pt}
  .p13{margin-bottom:24pt}
+ .denSaludo{margin:12pt 0 72pt}.denSaludo+.p27{margin-top:0}
  .denPar{margin-bottom:11pt}.denItem{padding-left:21pt;text-indent:-12pt;margin-bottom:3.5pt;text-align:left}
  table{margin:14pt 0 21pt 7mm;width:135mm;border-collapse:collapse;font:inherit}
  td{width:51.5%;padding:1pt 5pt;border:.6pt solid #000}

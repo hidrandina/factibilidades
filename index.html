@@ -1459,19 +1459,28 @@ function envOpen11(hist=false,bill='',boleta=null,exp=''){
  btn(foot,boleta?'Volver a envíos':'Volver a paquetes',()=>boleta?direct():home(true),'end');
  if(x.state!=='Preparado'||!write)return;
  el(body,'p','','Envía el Excel por correo y luego confirma el envío. La descarga no crea archivos en Drive.');
- btn(foot,'Anular paquete',()=>change(x,false,items),'danger');btn(foot,'Confirmar envío',()=>change(x,true,items),'primary')
+ btn(foot,'Eliminar paquete',async t=>{
+   const aviso='¿Eliminar definitivamente el paquete '+esc(x.num)+' y todo su detalle? No se puede deshacer.<p>Se conservarán los expedientes, boletas y derivaciones. Los trabajos pendientes volverán a estar disponibles.</p>';
+   if(!await modal98('Eliminar paquete',aviso,'Eliminar'))return;
+   run(t,{op:'delete',id:x.id,confirm:true,made:x.made,count:x.count},y=>{
+     if(!y?.deleted||y.num!==x.id){revisar154('Actualiza la consulta para verificar el paquete.');return}
+     if(boleta)direct();else home(true);
+     resultado911('Paquete eliminado',y.num)
+   })
+ },'danger');
+ btn(foot,'Confirmar envío',()=>change(x,items),'primary')
  }
- function change(x,send,items){
- clear();el(body,'h3','',x.num+' · '+(send?'Registrar correo enviado':'Anular paquete'));
- const g=el(body,'div','line11');let day,mail;
- if(send){day=field(g,'Fecha de envío *','date');day.required=true;day.min=x.made.slice(0,10);mail=field(g,'Correo destinatario *','email');mail.required=true}
- const note=field(body,send?'Comentario':'Motivo de anulación *','text');note.required=!send;
+ function change(x,items){
+ clear();el(body,'h3','',x.num+' · Registrar correo enviado');
+ const g=el(body,'div','line11'),day=field(g,'Fecha de envío *','date'),mail=field(g,'Correo destinatario *','email');
+ day.required=mail.required=true;day.min=x.made.slice(0,10);
+ const note=field(body,'Comentario','text');
  btn(foot,'Cancelar',()=>summary(x,items),'end');
- btn(foot,send?'Registrar envío':'Anular paquete',async t=>{
- if([day,mail,note].some(a=>a&&!validar154(a)))return;
- if(!await modal98(send?'Confirmar envío':'Anular paquete',esc(x.num)+(send?' · ¿Ya enviaste el Excel a '+esc(mail.value)+'?':' · Los trabajos que sigan pendientes volverán a estar disponibles.'),'Confirmar'))return;
- run(t,{op:send?'send':'void',id:x.id,date:day?.value,mail:mail?.value,note:note.value,reason:note.value},y=>{summary(y,items);resultado911(send?'Envío confirmado':'Paquete anulado',y.num)})
- },send?'primary':'danger')
+ btn(foot,'Registrar envío',async t=>{
+ if([day,mail,note].some(a=>!validar154(a)))return;
+ if(!await modal98('Confirmar envío',esc(x.num)+' · ¿Ya enviaste el Excel a '+esc(mail.value)+'?','Confirmar'))return;
+ run(t,{op:'send',id:x.id,date:day.value,mail:mail.value,note:note.value},y=>{summary(y,items);resultado911('Envío confirmado',y.num)})
+ },'primary')
  }
  function direct(){
    clear();

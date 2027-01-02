@@ -457,6 +457,16 @@ body #duke,body #duke .barra,body #duke .meta{background:#31235d!important}
  justify-content:center;gap:7px;padding:6px 10px;font-weight:600;
 }
 #content #list button.busy:before{border:2px solid #ffffff70;border-top-color:white;flex:none}
+
+#form #bodyForm .geo180.line205{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+#form #bodyForm .line205 input{width:100%;min-width:0;height:37px;min-height:37px;padding:5px 7px;font-size:14px}
+@media(max-width:830px){#form #bodyForm .geo180.line205{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){#form #bodyForm .geo180.line205{grid-template-columns:1fr}}
+
+#form #bodyForm .parent97 .dest184>.note206{align-self:start;font-size:13px}
+#form #bodyForm .note206 textarea{width:100%;height:48px;min-height:48px;resize:vertical;padding:7px;border-color:#aecbe6}
+#form #bodyForm .parent97 .dest184>.upload95{grid-column:auto;align-self:start;min-width:0;width:100%}
+#form #bodyForm .parent97 .dest184>.upload95 button{grid-column:auto}
 </style>
 <section id="conexion144" role="status" aria-live="polite"><img id="logo144" alt="DUKE"><span>Verificando sesión...</span></section>
 <section id="login7">
@@ -477,7 +487,7 @@ body #duke,body #duke .barra,body #duke .meta{background:#31235d!important}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.10.1</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.10.3</small>
  </div>
 </section>
 
@@ -1950,6 +1960,9 @@ function edicion97(){
  }
  const bp=part(group,'parent97',b.seq===1?'Boleta principal':'Boleta adicional',()=>['N.º '+b.num,'Emisión '+date(b.created)+'\nRecepción '+date(b.received),[b.billName,b.billAddr,b.phone,b.mail,a?.who,a?.person,b.note].filter(Boolean).join(' · ')],b);
  inputs(bp,b,[num9,['created','Fecha de emisión','date'],received9,note9]);datosBoleta187(bp.panel,b);
+ const line206=bp.panel.querySelector('.dest184'),note206=bp.panel.querySelector('textarea').parentElement,upload206=bp.panel.querySelector('.upload95');
+ note206.classList.add('note206');line206.append(note206);
+ if(upload206)line206.append(upload206);
  if(b.history.length){const hist=el(bp.panel,'history97');track9(b,hist)}
  if(b.seq===1){
  const source=bp.panel.querySelector('.dest184');
@@ -2321,10 +2334,14 @@ if(!fresh){
   g.append(label)
  }
 }
-g.append(field(d,'supply','Suministro de referencia','text',false));
+const supply205=field(d,'supply','Suministro de referencia','text',false);g.append(supply205);
 const st=field(d,'state','Estado del expediente',states);
 if(!fresh)g.append(st);
 ubicacion187(g,d);
+if(!fresh){
+ const row=g.querySelector('.geo180');
+ row.classList.add('line205');row.prepend(supply205);
+}
 let h=block('Datos técnicos');h.classList.add('newgrid');
 function technical(){st.hidden=st.lastChild.disabled=!exempt(d);h.innerHTML='';let k=types.indexOf(d.type);h.parentNode.hidden=!tech[k].length;h.classList.toggle('newgrid',k!==9);
 tech[k].forEach((x,i)=>{

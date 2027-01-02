@@ -477,7 +477,7 @@ body #duke,body #duke .barra,body #duke .meta{background:#31235d!important}
    <button id="back8" type="button">Cancelar</button>
   </form>
   <p id="loginMsg7" role="alert"></p>
-  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.9</small>
+  <button hidden type="button" id="install9" style="margin:14px auto 0;color:#6040b6;background:white;border:1px solid #abcac3;min-height:44px">Instalar FACTIBILIDADES - VENTAS</button><p hidden id="installHelp9">Abre el menú de Chrome y selecciona Instalar.</p><small>Ing. Johnny Camacho Mori · V18.10.1</small>
  </div>
 </section>
 
@@ -615,7 +615,7 @@ body dialog.msg154.error,body dialog.msg154.remove{--tone:#a52c39}
   <form id="filters15" role="search">
    <label>Fecha de inicio<input id="from15" type="date"></label>
    <label>Fecha de fin<input id="to15" type="date"></label>
-   <label>Búsqueda<input type="search" id="search15" placeholder="Expediente, boleta, ficha, solicitante, ubicación o contacto"></label>
+   <label>Búsqueda<input type="search" id="search15" placeholder="Expediente, boleta, ficha, solicitante, representante, dirección, teléfono o correo"></label>
    <label>Tipo de trabajo<select id="type15"><option value="">Todos los trabajos</option><option value="1">Inspección</option><option value="2">Reinspección</option></select></label>
    <label id="ownerBox151" hidden>Técnico responsable<select id="owner151"><option value="">Todos los técnicos</option></select></label>
    <button type="button" class="primary" id="go15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Consultar</button>
@@ -630,7 +630,7 @@ body dialog.msg154.error,body dialog.msg154.remove{--tone:#a52c39}
 <div class="panel"><div id="query102" role="search" aria-label="Consulta por fecha de registro">
 <label>Fecha de inicio<input id="from102" type="date" title="Inicio del registro de expedientes"></label>
 <label>Fecha de fin<input id="to102" type="date" title="Fin del registro de expedientes"></label>
-<label>Búsqueda<input type="search" id="q" placeholder="Expediente, boleta, ficha, solicitante, ubicación o contacto"></label>
+<label>Búsqueda<input type="search" id="q" placeholder="Expediente, boleta, ficha, solicitante, representante, dirección, teléfono o correo"></label>
 <label>Petitorio<select id="filter"></select></label>
 <button type="button" class="primary" id="consult102" onclick="consult102()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Consultar</button>
 <button type="button" onclick="reset()">Limpiar</button></div>
@@ -805,7 +805,7 @@ body dialog.msg154.error,body dialog.msg154.remove{--tone:#a52c39}
 @media(max-width:980px){#values187,#dlg #new14 #applicant14{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){#values187,#dlg #new14 #applicant14{grid-template-columns:1fr}#summary187 .sumTitle187{flex-wrap:wrap}}
 </style><dialog id="dlg"><form id="form" novalidate><div class="flex head"><h2 id="title"></h2><button class="end" type="button" aria-label="Cerrar" onclick="cerrar97()">✕</button></div><nav id="nav"></nav><article id="bodyForm"></article><footer class="flex"><span id="msg" role="alert"></span><button class="end" type="button" onclick="cerrar97()">Cancelar</button><button class="primary" id="save">Guardar cambios</button></footer></form></dialog>
-<script defer src="./trazabilidad.js?v=18.9.12"></script>
+<script defer src="./trazabilidad.js?v=18.10.0"></script>
 <script>
 function copiarDatos8(v){return JSON.parse(JSON.stringify(v))}
 const $=id=>document.getElementById(id),dlg=$('dlg'),esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),date=s=>s.split('-').reverse().join('/'),opt=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+'>'+esc(x)+'</option>').join('');
@@ -823,6 +823,25 @@ function reset(){
 }
 $('query102').oninput=$('query102').onchange=()=>{if(queried102)clear102();else aviso('')};
 $('q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();consult102()}};
+// Criterio común de Factibilidades. Solo se comparan campos explícitos.
+function criterio203_(q){
+ const fold=x=>String(x??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const plain=x=>fold(x).replace(/[^a-z0-9]+/g,' ').trim();
+ const code=x=>fold(x).replace(/[‐‑‒–—]/g,'-').replace(/\s+/g,'');
+ const key=code(q),parts=plain(q).split(' ').filter(Boolean);
+ const digits=/^[+()0-9.\s-]+$/.test(key)?key.replace(/\D/g,''):'';
+ const exp=key.match(/^(?:exp-?)?(\d+)$/);
+ const full=exp?'exp-'+exp[1].replace(/^0+(?=\d)/,'').padStart(4,'0'):'';
+ const exact=x=>!!key&&code(x)===key;
+ const doc=x=>!!key&&code(x).includes(key);
+ const id=x=>doc(x)||!!full&&code(x)===full;
+ const text=x=>{if(!x||!parts.length)return false;const v=plain(x);return parts.every(w=>v.includes(w))};
+ const party=(name,addr,phone,mail)=>text(name)||text(addr)||
+  (!!digits&&String(phone??'').replace(/\D/g,'').includes(digits))||doc(phone)||doc(mail);
+ const bill=b=>doc(b.num)||party(b.billName,b.billAddr,b.phone,b.mail);
+ const record=r=>!key||id(r.id)||party(r.name,r.addr)||r.b.some(bill)||r.ins.some(v=>doc(v.num));
+ return {key,exact,doc,id,party,bill,record};
+}
 async function consult102(){
  if(busy)return;
  const first=$('from102'),last=$('to102');
@@ -839,9 +858,9 @@ async function consult102(){
 }
 function render(p=pageN){
 const term912=norm($('q').value.trim());
- const match912=x=>norm(x??'').includes(term912);
+ const filtro203=criterio203_(term912);
  const from=$('from102').value,to=$('to102').value;
- let a=!queried102?[]:data.rows.filter(r=>(!from||r.registered>=from)&&(!to||r.registered<=to)&&(!$('filter').selectedIndex||r.type===$('filter').value)&&(!term912||match912(r.id)||match912(r.name)||match912(r.addr)||zona189(r).some(match912)||r.b.some(x=>[x.num,x.billName,x.billAddr,x.phone,x.mail].some(match912))||r.ins.some(x=>match912(x.num))));
+ let a=!queried102?[]:data.rows.filter(r=>(!from||r.registered>=from)&&(!to||r.registered<=to)&&(!$('filter').selectedIndex||r.type===$('filter').value)&&filtro203.record(r));
 $('cards').innerHTML=['Expedientes','Pendientes','Atendidos'].map((x,i)=>'<button class="'+(mode===i?'active':'')+'" onclick="mode='+i+';render(0)"><span class="icon '+['','amber','green'][i]+'"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+['M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M2 10H22','M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M12 6V12L16 14','M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M7 12L11 16L17 9'][i]+'"/></svg></span><div>'+x+'<b>'+a.filter(r=>!i||r.state===states[i-1]).length+'</b></div></button>').join('');
 if(!queried102){
  $('cards').querySelectorAll('button').forEach(b=>{b.disabled=true;b.querySelector('b').textContent='—'});
@@ -1435,7 +1454,7 @@ function envOpen11(hist=false,bill='',boleta=null,exp=''){
  btn(tabs,'Consultar paquetes',()=>{bill='';home(true)},h?'primary':'');
  el(body,'p','',bill?'Paquetes de la boleta seleccionada · Fecha de elaboración':'Filtrar por fecha de '+(h?'elaboración':'derivación'));
  const g=el(body,'div','filters11'),a=field(g,'Inicio','date'),b=field(g,'Fin','date'),q=field(g,'Buscar','search'),type=field(g,h?'Estado':'Petitorio','',h?['Todos','Preparado','Enviado','Anulado']:['Todos',...types]);
- q.placeholder=h?'Paquete, boleta o contacto':'Boleta, solicitante, contacto o ubicación';
+ q.placeholder=(h?'Paquete, ':'')+'Expediente, boleta, ficha, solicitante, representante, dirección, teléfono o correo';q.title=q.placeholder;
  const out=el(body,'div'),reset=()=>{out.textContent='';foot.textContent='';foot.append(msg);msg.textContent='';btn(foot,'Cerrar',()=>z.close(),'end');el(out,'p','empty11','Pulsa Consultar para ver los resultados.')};
  g.oninput=g.onchange=reset;reset();
  const consult=btn(g,'Consultar',t=>{
@@ -1586,8 +1605,9 @@ function permite10(k){
 }
 function rowHTML(r){
 const term189=norm($('q').value.trim());
-const found189=term189&&r.b.find(b=>[b.num,b.billName,b.billAddr,b.phone,b.mail].some(x=>norm(x??'').includes(term189))||r.ins.some(x=>x.seq===b.seq&&norm(x.num).includes(term189)));
-const inicial189=term189&&!found189&&[r.name,r.addr].some(x=>norm(x??'').includes(term189));
+const filtroFila203=criterio203_(term189);
+const found189=term189&&r.b.find(b=>filtroFila203.bill(b)||r.ins.some(x=>x.seq===b.seq&&filtroFila203.doc(x.num)));
+const inicial189=term189&&!found189&&filtroFila203.party(r.name,r.addr);
 const who189=inicial189?null:found189||tail9(r.b);
 const resp=r.responsable175||{label:'Sin información'};
 const responsable='<td style="white-space:normal;overflow-wrap:anywhere;min-width:135px">'+
@@ -1923,10 +1943,23 @@ function edicion97(){
  }
  for(const b of d.b){
  const group=el(root,'tree97'),a=tail9(b.history);
+ // Recuperar solo campos vacíos de una principal antigua, nunca de una adicional.
+ if(b.seq===1){
+  if(!b.billName)b.billName=d.name||'';
+  if(!b.billAddr)b.billAddr=d.addr||'';
+ }
  const bp=part(group,'parent97',b.seq===1?'Boleta principal':'Boleta adicional',()=>['N.º '+b.num,'Emisión '+date(b.created)+'\nRecepción '+date(b.received),[b.billName,b.billAddr,b.phone,b.mail,a?.who,a?.person,b.note].filter(Boolean).join(' · ')],b);
  inputs(bp,b,[num9,['created','Fecha de emisión','date'],received9,note9]);datosBoleta187(bp.panel,b);
  if(b.history.length){const hist=el(bp.panel,'history97');track9(b,hist)}
  if(b.seq===1){
+ const source=bp.panel.querySelector('.dest184');
+ const mirror204=()=>{
+  d.name=b.billName||'';d.addr=b.billAddr||'';
+  for(const input of general178.panel.querySelectorAll('[data-principal204]'))input.value=d[input.dataset.principal204];
+  name.textContent=d.name;address.textContent=[d.addr,d.type].filter(Boolean).join(' · ')
+ };
+ source.addEventListener('input',mirror204);
+ mirror204();
  const letters=el(group,'letters97');
  function carta(o){
  const cp=part(letters,'child97','Carta UIA',()=>['N.º '+(o.num||'Pendiente'),'Emisión '+(o.when?date(o.when):'—'),o.note],o);
@@ -2278,7 +2311,16 @@ function registration(fresh){
 let refresh14;
 let g=block(fresh?'Datos del solicitante · Pendiente':'Datos del expediente');g.classList.add('newgrid');
 let type=field(d,'type','Petitorio',types);g.append(type);
-if(!fresh)g.append(field(d,'name','Solicitante o razón social'),field(d,'addr','Dirección inicial'));
+if(!fresh){
+ for(const [key,title] of [['name','Solicitante o razón social'],['addr','Dirección inicial']]){
+  const label=field(d,key,title,'text',false),control=label.lastChild;
+  control.readOnly=true;control.oninput=null;control.dataset.principal204=key;
+  control.style.backgroundColor='#f1f5f9';control.style.color='#334155';
+  control.title='Se modifica en la boleta principal';
+  const hint=document.createElement('small');hint.textContent=control.title;label.append(hint);
+  g.append(label)
+ }
+}
 g.append(field(d,'supply','Suministro de referencia','text',false));
 const st=field(d,'state','Estado del expediente',states);
 if(!fresh)g.append(st);
@@ -2355,7 +2397,7 @@ function datosBoleta187(grid,b,alta=false){
  }
  const name=field(b,'billName','Solicitante / Representante','text',false),addr=field(b,'billAddr','Dirección de la boleta','text',false);
  name.lastChild.maxLength=300;addr.lastChild.maxLength=500;
- const must=!b.id||!!(b.billName||b.billAddr);
+ const must=b.seq===1||!b.id||!!(b.billName||b.billAddr);
  function sync(){
   dest.hidden=false;
   const required=must||!!(b.billName||b.billAddr);
@@ -2417,7 +2459,7 @@ function certificado180(){
  const z=document.createElement('dialog');z.id='cert180';
  z.innerHTML=`<div class="head flex"><h2>Certificados de factibilidad eléctrica</h2><button class="end" aria-label="Cerrar">✕</button></div>
  <article><section>
- <form class="box18" id="cfind"><label>Boleta principal, adicional o ficha de inspección<input id="cquery" maxlength="80" placeholder="Escribe el número completo" autocomplete="off"></label><button class="primary">Consultar</button><button type="button" id="cclear">Limpiar</button></form>
+ <form class="box18" id="cfind"><label>Expediente, boleta, ficha, solicitante, representante, dirección, teléfono o correo<input id="cquery" maxlength="200" placeholder="Escribe un número, nombre, dirección o contacto" autocomplete="off"></label><button class="primary">Consultar</button><button type="button" id="cclear">Limpiar</button></form>
  <div id="cmatches"></div></section>
  <div id="ccase" hidden><section><h3 id="cname"></h3><div class="box18" id="caddress"></div><div id="cbills"></div><label id="ref184" class="box18" hidden>Boleta para el destinatario<select id="source184"></select></label></section>
  <div id="cedit" hidden><section><h3>Datos de la carta</h3>
@@ -2456,7 +2498,7 @@ function certificado180(){
  z.showModal();query.focus();
  const day=new Date(Date.now()-5*3600000).toISOString().slice(0,10);
  $('cday').value=day;
- const key=x=>norm(String(x||'').trim());
+
  function reset(){current=null;matches.textContent='';info.textContent='';area.hidden=preview.hidden=edit.hidden=view.disabled=word.disabled=true}
  query.oninput=reset;
  $('cclear').onclick=()=>{reset();query.value='';query.focus()};
@@ -2468,33 +2510,35 @@ function certificado180(){
    catch(e){info.textContent=e.message||'No se pudo consultar el expediente.'}
    finally{stop();pending=false}
  }
- $('cfind').onsubmit=async e=>{
-   e.preventDefault();if(pending||busy)return;reset();
-   const term=query.value.trim(),match=key(term);
-   if(!term){info.textContent='Ingresa el número de boleta o ficha.';return}
-   const list=await request(e.target.querySelector('button'),'list',{filtros17:{q:term,type:types[8]}});
-   if(!list||!z.open)return;
-   const rows=list.rows.filter(r=>r.type===types[8]&&[...r.b,...r.ins].some(o=>key(o.num)===match));
-   if(!rows.length){info.textContent='Sin coincidencias exactas para Certificado de factibilidad.';return}
-   for(const r of rows){
+ $('cfind').onsubmit=e=>{e.preventDefault();buscarCert203(null,e.target.querySelector('button'))};
+ async function buscarCert203(choice,button){
+   if(pending||busy)return;
+   const numero=query.value.trim();
+   if(!choice)reset();
+   if(!numero){info.textContent='Escribe un dato para buscar el certificado.';return}
+   const out=await request(button,'list',{filtros17:{traza199:true,cert203:true,numero,choice}});
+   if(!out||!z.open||numero!==query.value.trim())return;
+   reset();
+   if(Array.isArray(out.matches)){
+    info.textContent=out.matches.length?'Selecciona una coincidencia.':'Sin coincidencias en certificados de factibilidad.';
+    for(const m of out.matches){
      const row=document.createElement('div');row.className='row18';
-     const btn=action('Seleccionar',async()=>{
-       if(pending||busy)return;
-       area.hidden=preview.hidden=edit.hidden=view.disabled=word.disabled=true;info.textContent='';
-       const result=await request(btn,'detail',{id:r.id});
-       if(!result||!z.open)return;
-       if(result.type!==types[8]||![...result.b,...result.ins].some(o=>key(o.num)===match)){info.textContent='Los datos cambiaron. Vuelve a consultar.';return}
-       load(result,match)
-     });
-     row.append(r.id+' · '+r.name+' · '+r.addr,btn);matches.append(row);
-     if(rows.length===1){row.hidden=true;btn.click()}
+     const btn=action('Seleccionar',()=>buscarCert203({id:m.id,doc:m.doc,kind:m.kind},btn));
+     row.append([m.id,m.kind===2?'Expediente':m.label+' '+m.num,m.bill?'Boleta '+m.bill:'',m.name,m.addr].filter(Boolean).join(' · '),btn);
+     matches.append(row)
+    }
+    return
    }
- };
+   if(!out.record||out.record.type!==types[8]||out.match?.id!==out.record.id){
+    info.textContent='Revisa que la versión de Apps Script esté actualizada.';return
+   }
+   load(out.record,out.match)
+ }
  function load(r,match){
    current=r;source.textContent='';$('cdelivery').value='';area.hidden=false;bills.textContent='';$('ctitle').value='';
    $('cname').textContent=r.id+' · Certificado de factibilidad eléctrica';
    $('caddress').textContent='Demanda máxima '+(r.t[0]||'—')+' kW · '+r.state;
-   const hits=r.b.filter(b=>key(b.num)===match||r.ins.some(v=>v.billId===b.id&&key(v.num)===match));
+   const hits=match.kind===2?r.b:r.b.filter(b=>match.kind===0?b.id===match.doc:r.ins.some(v=>v.billId===b.id&&v.id===match.doc));
    for(const b of r.b){
      const row=document.createElement('div');row.className='row18';
      const vs=r.ins.filter(v=>v.billId===b.id);
@@ -3150,8 +3194,7 @@ const bandeja15=(()=>{
  }
  function matching(x){
   const f=filter;
-  return (!f.tech||x.tech===f.tech)&&(!f.from||x.when>=f.from)&&(!f.to||x.when<=f.to)&&(!f.kind||(x.order===1?'1':'2')===f.kind)&&
-    (!f.q||[x.exp,x.addr,x.name,x.phone,x.mail,x.dept,x.prov,x.dist,...x.bills,...x.sheets].some(y=>norm(y).includes(f.q)));
+  return (!f.tech||x.tech===f.tech)&&(!f.from||x.when>=f.from)&&(!f.to||x.when<=f.to)&&(!f.kind||(x.order===1?'1':'2')===f.kind);
  }
  const vistas164=['Asignadas','Pendientes','Con descargo'];
  function libro164(rows,day,tabla){
@@ -3319,7 +3362,8 @@ const bandeja15=(()=>{
   notice.textContent='Las fechas corresponden a la derivación. Déjalas vacías para consultar todos los períodos.';
   render15()
  }
- form.onsubmit=e=>e.preventDefault();
+ form.onsubmit=e=>{e.preventDefault();consultar()};
+ $('search15').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();consultar()}};
  $('go15').onclick=consultar;
  $('clear15').onclick=()=>{if(!busy)clear152()};
  return {start,show,reset:reset15,saved,dirty:()=>dirty&&!!d?.trabajo15&&task==='visit'};
